@@ -1,12 +1,19 @@
 # Changelog
 
+## 0.1.1
+
+Private test build for Steam build 25907859.
+
+- Both installers include the plugin, translation and font. No separate payload directory is needed.
+- Ukrainian desktop dialogs guide setup on Windows and Linux. Use `--cli` for terminal prompts.
+- After recovering an interrupted cleanup, the installer asks before retrying removal.
+- Existing 0.1.0 installations with matching game files need no reinstall. A changed package can update the verified previous build without resetting the language choice.
+
 ## 0.1.0
 
-Not released yet. For Steam build 25907859.
+Private test builds for Steam build 25907859.
 
 - Ukrainian text for dialogue, quests, items, books and menus.
 - An «Українська» option in the game's settings. The choice is kept after a restart.
 - An installer for Steam Deck and Windows that can update, remove and recover the mod.
 - Automatic Steam library discovery, folder selection and a guided check before and after each operation.
-- Embed the plugin, translation and font in each installer so no separate payload directory is needed.
-- Open Ukrainian desktop dialogs by default and retain the guided terminal mode with `--cli`.
