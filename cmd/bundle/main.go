@@ -108,6 +108,10 @@ func main() {
 		fmt.Println("go run ./cmd/bundle (requires prepared private sources, clang++ and LLD)")
 		return
 	}
+	notices := file("NOTICES.txt")
+	if hash(notices) != "8e1107d4f038ee6758cac6bb241f56a6f8fd7eb524db4c9d2f6f8debb9c45a8c" {
+		panic("review notices and their toolchain license before bundling")
+	}
 	table := file("content/uk.tsv")
 	must(validate(table))
 	font := file("content/AlagardUA.ttf")
@@ -148,7 +152,7 @@ func main() {
 		}
 		exe := filepath.Join(tmp, name)
 		run([]string{"GOOS=" + platform, "GOARCH=amd64", "CGO_ENABLED=0", "GOPROXY=off", "GOWORK=off"}, "go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w -buildid= -X main.packageID="+id, "-o", exe, ".")
-		entries := []entry{{name, file(exe), 0755}, {"README.md", file("README.md"), 0644}, {"NOTICES.txt", file("NOTICES.txt"), 0644}}
+		entries := []entry{{name, file(exe), 0755}, {"README.md", file("README.md"), 0644}, {"NOTICES.txt", notices, 0644}}
 		b := pack(platform == "windows", append(entries, payload...))
 		must(os.WriteFile(filepath.Join(tmp, archive), b, 0644))
 		checks += hash(b) + "  " + archive + "\n"

@@ -2,6 +2,9 @@ LIBRARY KERNEL32.dll
 EXPORTS
     GetModuleFileNameW
     GetModuleHandleW
+    LoadLibraryExW
+    FreeLibrary
+    VirtualQuery
     GetProcAddress
     GetCurrentProcessId
     GetCurrentThreadId

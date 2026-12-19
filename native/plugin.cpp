@@ -16,6 +16,59 @@ __declspec(dllimport) int CloseHandle(void*);
 __declspec(dllimport) void OutputDebugStringW(const wchar_t*);
 __declspec(dllimport) __declspec(noreturn) void ExitProcess(U32);
 }
+extern "C" {
+__declspec(dllimport) void* LoadLibraryExW(const wchar_t*, void*, U32);
+__declspec(dllimport) int FreeLibrary(void*);
+__declspec(dllimport) U64 VirtualQuery(const void*, void*, U64);
+}
+static bool moduleMatches(void* provider, void* module, const char* expected) {
+    using Byte = unsigned char;
+    auto open = reinterpret_cast<int(*)(void**, const wchar_t*, const wchar_t*, U32)>(
+        GetProcAddress(provider, "BCryptOpenAlgorithmProvider"));
+    auto create = reinterpret_cast<int(*)(void*, void**, Byte*, U32, Byte*, U32, U32)>(
+        GetProcAddress(provider, "BCryptCreateHash"));
+    auto update = reinterpret_cast<int(*)(void*, Byte*, U32, U32)>(GetProcAddress(provider, "BCryptHashData"));
+    auto finish = reinterpret_cast<int(*)(void*, Byte*, U32, U32)>(GetProcAddress(provider, "BCryptFinishHash"));
+    auto destroy = reinterpret_cast<int(*)(void*)>(GetProcAddress(provider, "BCryptDestroyHash"));
+    auto close = reinterpret_cast<int(*)(void*, U32)>(GetProcAddress(provider, "BCryptCloseAlgorithmProvider"));
+    if (!open || !create || !update || !finish || !destroy || !close) return false;
+    wchar_t path[1024];
+    auto n = GetModuleFileNameW(module, path, 1024);
+    if (!n || n >= 1024) return false;
+    void* file = CreateFileW(path, 0x80000000u, 1, nullptr, 3, 0, nullptr);
+    if (file == reinterpret_cast<void*>(-1)) return false;
+    void *alg = nullptr, *hash = nullptr;
+    bool ok = open(&alg, L"SHA256", nullptr, 0) >= 0 &&
+              create(alg, &hash, nullptr, 0, nullptr, 0, 0) >= 0;
+    static Byte buffer[65536];
+    Byte result[32];
+    while (ok) {
+        U32 count = 0;
+        ok = ReadFile(file, buffer, sizeof(buffer), &count, nullptr) != 0;
+        if (!ok || !count) break;
+        ok = update(hash, buffer, count, 0) >= 0;
+    }
+    if (ok) ok = finish(hash, result, sizeof(result), 0) >= 0;
+    if (hash) destroy(hash);
+    if (alg) close(alg, 0);
+    CloseHandle(file);
+    constexpr char hex[] = "0123456789abcdef";
+    for (U32 i = 0; ok && i < sizeof(result); ++i)
+        ok = expected[2*i] == hex[result[i] >> 4] && expected[2*i+1] == hex[result[i] & 15];
+    return ok;
+}
+static bool supportedPlayer() {
+    auto player = GetModuleHandleW(L"UnityPlayer.dll");
+    auto assembly = GetModuleHandleW(L"GameAssembly.dll");
+    if (!player || !assembly) return false;
+    void* provider = LoadLibraryExW(L"bcrypt.dll", nullptr, 0x800);
+    if (!provider) return false;
+    bool ok = moduleMatches(provider, nullptr, "0125ac741a7a31eeba0f0c17cb38076f71ec25be72c8f8dca904b04acc304356") &&
+              moduleMatches(provider, player, "c444a4581d17e56dcc70a69aeac06c0b8335c02386c65877b0d9a59b183b4011") &&
+              moduleMatches(provider, assembly, "0d8fa5d4e25d58f47799679ca99ca84f588db9d98bc3d5cbcacf9d9305faf0d1");
+    FreeLibrary(provider);
+    return ok;
+}
 static bool append(const char* line, U32 length) {
     (void)line;
     (void)length;
@@ -171,7 +224,7 @@ static bool coversUkrainian(void* asset, const void* has, bool search, bool add)
     }
     return true;
 }
-[[maybe_unused]] static bool prependFont(void* base, void* extra, const void* has) {
+static bool prependFont(void* base, void* extra, const void* has) {
     auto getter = api.method(fonts.tmp, "get_fallbackFontAssetTable", 0);
     auto setter = api.method(fonts.tmp, "set_fallbackFontAssetTable", 1);
     if (!getter || !setter) return false;
@@ -473,6 +526,17 @@ static bool indexFile(void* path) {
     constexpr unsigned char entry[] = {0x48,0x8b,0xc4,0x55,0x48,0x8d,0xa8,0x18,0xff,0xff,0xff,
                                        0x48,0x81,0xec,0xe0,0x01,0,0,0x48,0x89,0x58,0x08};
     auto visit = player + 0xcc8420;
+    struct Region {
+        void *base, *allocation;
+        U32 initial, partition;
+        U64 size;
+        U32 state, protection, type, padding;
+    } region;
+    static_assert(sizeof(Region) == 48);
+    if (VirtualQuery(visit, &region, sizeof(region)) != sizeof(region) || region.allocation != player ||
+        region.state != 0x1000 || region.type != 0x1000000 || (region.protection & 0x100) ||
+        !(region.protection & 0xe0) || region.size < sizeof(entry) ||
+        U64(visit) - U64(region.base) > region.size - sizeof(entry)) return false;
     for (U32 i = 0; i < sizeof(entry); ++i) if (visit[i] != entry[i]) return false;
     static char file[1024];
     int n = api.length(path);
@@ -624,7 +688,7 @@ static bool installStaticFont() {
     if (!linkAtlas(base, asset, has)) return atlasError("atlas-fallback");
     return record("atlas-verified");
 }
-static bool installFont([[maybe_unused]] void* translated = nullptr) {
+static bool installFont() {
     void* source = namedFont(fonts.font, "alagard_by_pix3m-d6awiwp");
     void* base = namedFont(fonts.tmp, "Alagard_TMP");
     if (!source || !base) { record("font-not-loaded"); return false; }
@@ -940,6 +1004,7 @@ static bool setupSelector(void* settings, bool initial = false) {
     return record("selector-ready");
 }
 static bool pollSelector() {
+    static bool failed;
     void *settings = nullptr, *texts = nullptr;
     api.readStatic(settingsField, &settings);
     api.readStatic(textField, &texts);
@@ -966,20 +1031,27 @@ static bool pollSelector() {
     if (desired != selection.enabled) {
         bool previous = selection.enabled;
         if (!selectWorld(texts, desired)) {
-            writeProperty(copy, "SetIsOnWithoutNotify", &selection.enabled);
-            return false;
+            failed = true;
+            bool reset = writeProperty(copy, "SetIsOnWithoutNotify", &selection.enabled);
+            writeProperty(label, "set_text", api.string(u8"Помилка UA"));
+            return reset && !selection.blocked;
         }
         bool saved = false;
         if (!preference(desired, true) || !preference(saved, false) || saved != desired) {
-            preference(previous, true);
-            selectWorld(texts, previous);
-            writeProperty(copy, "SetIsOnWithoutNotify", &previous);
-            return atlasError("choice-write-error");
+            bool reverted = preference(previous, true);
+            failed = true;
+            bool restored = selectWorld(texts, previous);
+            bool reset = writeProperty(copy, "SetIsOnWithoutNotify", &selection.enabled);
+            writeProperty(label, "set_text", api.string(u8"Помилка UA"));
+            record("choice-write-error");
+            return reverted && restored && reset && !selection.blocked;
         }
+        failed = false;
         if (desired) record("uk-enabled");
         else record("uk-disabled");
         shown = false;
     }
+    if (failed) return true;
     auto currentLabel = property(label, "get_text");
     constexpr char16_t title[] = u"Українська";
     bool correct = currentLabel && api.length(currentLabel) == int(sizeof(title)/sizeof(*title))-1;
@@ -1260,15 +1332,22 @@ static bool scanUI(bool report) {
     }
     return true;
 }
-static bool instances(Items& items, void* list, bool array, U32& linked, U32& skipped) {
+static bool instances(Items& items, void* list, bool array, U32& linked, U32& skipped,
+                      [[maybe_unused]] U32 source = 0) {
     if (!list) return true;
     int n = array ? int(fonts.length(list)) : count(list);
     if (n < 0 || n > 8192) return false;
     for (int j = 0; j < n; ++j) {
         auto inst = array ? uiAt(list, j) : get(list, &j);
         auto item = read(inst, "item");
-        if (!item || !read(item, "itemID")) continue;
-        if (!contains(items.names, read(item, "itemID"))) { ++skipped; continue; }
+        auto key = read(item, "itemID");
+        if (!key) continue;
+        bool found = false;
+        if (!contains(items.names, key, found)) return atlasError("item-lookup-error");
+        if (!found) {
+            ++skipped;
+            continue;
+        }
         if (!items.bind(item)) return atlasError("item-bind-error");
         ++linked;
     }
@@ -1286,10 +1365,10 @@ static bool copies(Items& items, void* texts, bool report) {
         for (U32 j = 0; j < fonts.length(all); ++j) {
             auto obj = uiAt(all, j);
             if (t == 2) {
-                if (!instances(items, read(obj, "randomItemInstances"), true, others, skipped))
+                if (!instances(items, read(obj, "randomItemInstances"), true, others, skipped, 7))
                     return atlasError("chest-error");
             } else for (int f = 0; f < (t ? 2 : 4); ++f)
-                if (!instances(items, read(obj, fields[f]), false, others, skipped))
+                if (!instances(items, read(obj, fields[f]), false, others, skipped, 1 + 4*t + f))
                     return atlasError("shop-error");
         }
     }
@@ -1491,8 +1570,8 @@ static bool testFifth(void* texts) {
     if (used && (!old || api.length(old))) return atlasError("fifth-tag-occupied");
     auto set = api.method(api.type(store), "set_Item", 2);
     void* args[] = {key, value};
-    if (!execute(set, store, args)) return false;
-    bool a = insertKey(names, &uk, temp.names);
+    bool written = execute(set, store, args);
+    bool a = written && insertKey(names, &uk, temp.names);
     bool b = a && insertKey(descs, &uk, temp.descs);
     bool ok = false;
     if (b && get(names, &uk) == temp.names && get(descs, &uk) == temp.descs) {
@@ -1511,17 +1590,25 @@ static bool testFifth(void* texts) {
             return record("fifth-lookup-ok");
         }
     }
-    if (b && !removeKey(descs, &uk)) ok = false;
-    if (a && !removeKey(names, &uk)) ok = false;
+    bool clean = true;
+    bool inserted = false;
+    if (!contains(descs, &uk, inserted) ||
+        (inserted && (get(descs, &uk) != temp.descs || !removeKey(descs, &uk)))) clean = false;
+    if (!contains(names, &uk, inserted) ||
+        (inserted && (get(names, &uk) != temp.names || !removeKey(names, &uk)))) clean = false;
     args[1] = old;
-    if (used ? !execute(set, store, args) : !removeKey(store, key)) ok = false;
+    bool present = false;
+    if (!contains(store, key, present) ||
+        (used ? !execute(set, store, args) : present && !removeKey(store, key))) clean = false;
     int after = -1;
     api.read(data, language, &after);
-    if (after != original || read(db, "itemNameDict") != activeNames ||
-        read(db, "itemDescriptionDict") != activeDescs || (used && !equal(get(store, key), old)))
+    if (!clean || after != original || read(db, "itemNameDict") != activeNames ||
+        read(db, "itemDescriptionDict") != activeDescs || (used && !equal(get(store, key), old)) ||
+        !contains(names, &uk, present) || present || !contains(descs, &uk, present) || present) {
+        selection.blocked = true;
         return atlasError("fifth-restore-error");
-    measure("fifth-original", original);
-    return ok ? record("fifth-lookup-ok") : atlasError("fifth-lookup-error");
+    }
+    return atlasError("fifth-lookup-error");
 }
 namespace full {
 static int baseLanguage;
@@ -1593,6 +1680,12 @@ static bool worldTick(void* texts, bool visible) {
     }
     return poll();
 }
+template<class Activate, class Validate, class Restore>
+static bool activateWorld(Activate activate, Validate validate, Restore restore) {
+    if (activate() && validate()) return true;
+    if (!restore()) selection.blocked = true;
+    return false;
+}
 static bool selectWorld(void* texts, bool uk) {
     using namespace full;
     if (!texts || !setInteger) return false;
@@ -1608,19 +1701,26 @@ static bool selectWorld(void* texts, bool uk) {
         if (baseLanguage < 0 || baseLanguage >= 4 || !stockCheck(texts, true))
             return atlasError("stock-sample-error");
         if (!execute(parse, texts) || !stockCheck(texts, false)) return atlasError("world-parse-error");
-        if (!testFifth(texts) || !selection.select(texts, true)) return atlasError("world-choice-error");
-        if (!tables(texts, items, true) || !stockCheck(texts, false) || !scene(lastScene))
+        if (!testFifth(texts)) return atlasError("world-choice-error");
+        if (!activateWorld([&] { return selection.select(texts, true); },
+                           [&] { return tables(texts, items, true) && stockCheck(texts, false) && scene(lastScene); },
+                           [&] { return selectWorld(texts, false); }))
             return atlasError("world-table-error");
         nextCheck = verifyAt = GetTickCount64() + 1500;
         return record("world-ready");
     }
-    if (!worldTick(texts, true) || !selection.select(texts, false)) return false;
+    if (!worldTick(texts, true)) { selection.blocked = true; return false; }
+    if (selection.enabled && !selection.select(texts, false) && !selection.blocked) return false;
     auto db = singleton(itemType);
     int index = targetIndex;
-    if (!db || !execute(api.method(api.type(db), "UpdateItemText", 0), db) ||
-        !removeKey(read(db, "itemNameLocalizations"), &index) ||
-        !removeKey(read(db, "itemDescriptionLocalizations"), &index) ||
-        !execute(parse, texts) || !stockCheck(texts, false)) return atlasError("stock-restore-error");
+    bool active = db && execute(api.method(api.type(db), "UpdateItemText", 0), db);
+    bool names = active && removeKey(read(db, "itemNameLocalizations"), &index);
+    bool descs = active && removeKey(read(db, "itemDescriptionLocalizations"), &index);
+    bool parsed = execute(parse, texts);
+    if (!names || !descs || !parsed || selection.blocked || !stockCheck(texts, false)) {
+        selection.blocked = true;
+        return atlasError("stock-restore-error");
+    }
     items.names = read(db, "itemNameDict");
     items.descs = read(db, "itemDescriptionDict");
     auto menu = read(texts, "menuTextData");
@@ -1630,6 +1730,7 @@ static bool selectWorld(void* texts, bool uk) {
               copies(items, texts, false);
     restoring = false;
     captionCount = 0;
+    if (!ok) selection.blocked = true;
     return ok ? record("stock-restored") : atlasError("stock-copy-error");
 }
 [[maybe_unused]] static void replaceMenu(void* texts, void* menu, const void* lookup, int before) {
@@ -1725,10 +1826,16 @@ static bool sample() {
     bool uk = false;
     if (count != int(rows) || !preference(uk, false) || !readMenu(selection.table) ||
         !full::verifyRules() || !installStaticFont() || !installFamily() ||
-        !setupSelector(settings, uk) ||
-        (uk && (!selectWorld(texts, true) || !worldTick(texts, false)))) {
+        !setupSelector(settings, false)) {
         record("selector-init-error");
         return true;
+    }
+    if (uk && (!selectWorld(texts, true) || !worldTick(texts, false))) {
+        if (selection.enabled && !selectWorld(texts, false)) selection.blocked = true;
+        record("selector-init-error");
+        OutputDebugStringW(L"DelusionUA: saved choice failed. Check installation.");
+        if (selection.blocked) return true;
+        uk = false;
     }
     selectorLive = true;
     measure("choice-loaded", uk);
@@ -1780,6 +1887,12 @@ static void tick(void*, U32, U64 id, U32) {
         record("finished");
     }
     busy = false;
+}
+static void startSelector(decltype(&tick) callback) {
+    timer = api.start(nullptr, 0, 100, callback);
+    if (!timer) { record("no-timer"); return; }
+    record("timer-start");
+    callback(nullptr, 0, timer, 0);
 }
 static void observeLive(void* module, Class* settings, Class* texts) {
     if (!settings || !texts || timer) return;
@@ -1838,13 +1951,7 @@ static void observeLive(void* module, Class* settings, Class* texts) {
     owner = GetCurrentThreadId();
     began = GetTickCount64();
     seen = ~0u;
-    if (sample()) {
-        record("finished");
-        return;
-    }
-    timer = api.start(nullptr, 0, 100, tick);
-    if (!timer) record("no-timer");
-    else record("timer-start");
+    startSelector(tick);
 }
 static void inspectClasses() {
     void* module = GetModuleHandleW(L"GameAssembly.dll");
@@ -1917,6 +2024,10 @@ static void inspectClasses() {
 }
 extern "C" __declspec(dllexport) void UnityPluginLoad(IUnityInterfaces* interfaces) {
     if (!interfaces) { record("null-interface"); return; }
+    if (!supportedPlayer()) {
+        OutputDebugStringW(L"DelusionUA: unsupported or unreadable game build. Plugin disabled.");
+        return;
+    }
     if (!record("load")) return;
     inspectClasses();
 }

@@ -4,6 +4,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/binary"
 	"encoding/json"
@@ -31,9 +32,10 @@ const (
 )
 
 var game = map[string]string{
-	"Dread Delusion.exe": "0125ac741a7a31eeba0f0c17cb38076f71ec25be72c8f8dca904b04acc304356",
-	"UnityPlayer.dll":    "c444a4581d17e56dcc70a69aeac06c0b8335c02386c65877b0d9a59b183b4011",
-	"GameAssembly.dll":   "0d8fa5d4e25d58f47799679ca99ca84f588db9d98bc3d5cbcacf9d9305faf0d1",
+	data + "resources.assets": "c05186b4f7402ebc436159309607e1cb4155b868843ba6f1d8443721b7c3f1e3",
+	"Dread Delusion.exe":      "0125ac741a7a31eeba0f0c17cb38076f71ec25be72c8f8dca904b04acc304356",
+	"UnityPlayer.dll":         "c444a4581d17e56dcc70a69aeac06c0b8335c02386c65877b0d9a59b183b4011",
+	"GameAssembly.dll":        "0d8fa5d4e25d58f47799679ca99ca84f588db9d98bc3d5cbcacf9d9305faf0d1",
 }
 var names = []string{plugin + ".dll", "DelusionMenu.tsv", "AlagardUA.ttf"}
 var paths = []string{backup, plugins + names[0], plugins + names[1], plugins + names[2], choice, receipt, manager}
@@ -82,6 +84,26 @@ func checkBuild(root *os.Root) error {
 	return nil
 }
 
+// The Unity font indexer only accepts narrow ASCII paths. Validate the real
+// library path and the supplied spelling before creating any files.
+func checkLocation(dir string) error {
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		return err
+	}
+	real, err := filepath.EvalSymlinks(abs)
+	if err != nil {
+		return err
+	}
+	for _, path := range []string{abs, real} {
+		full := filepath.Join(path, plugins, names[0]+".ua-tmp-0123456789abcdef")
+		if len(full) >= 258 || strings.IndexFunc(full, func(c rune) bool { return c > 127 }) >= 0 {
+			return errors.New("use Steam to move the game to a shorter ASCII-only library path, then retry")
+		}
+	}
+	return nil
+}
+
 func stopped() error {
 	var cmd *exec.Cmd
 	switch runtime.GOOS {
@@ -103,7 +125,10 @@ func stopped() error {
 }
 
 type image map[string][]byte
-type transaction struct{ Before, After image }
+type transaction struct {
+	Before, After image
+	Detached      bool
+}
 
 func read(r *os.Root, path string) ([]byte, error) {
 	info, err := r.Lstat(path)
@@ -170,6 +195,14 @@ func validate(img image) (bool, error) {
 	return true, nil
 }
 
+// Steam may have restored the manager but left the exact package files.
+// Check ownership against this binary, never against a receipt alone.
+func detached(img image, id string) bool {
+	return id != "" && digest(img[receipt]) == id && digest(img[manager]) == stock &&
+		digest(img[backup]) == stock && bytes.Equal(img[receipt], manifest(img)) &&
+		(string(img[choice]) == "0" || string(img[choice]) == "1")
+}
+
 func plan(before image, action string, payload image, id string) (image, error) {
 	installed, err := validate(before)
 	if err != nil {
@@ -217,6 +250,31 @@ func plan(before image, action string, payload image, id string) (image, error) 
 	return after, err
 }
 
+// Tests terminate a subprocess here without running deferred cleanup.
+var stageEvent = func(path, phase string) {}
+
+func reportStages(r *os.Root) error {
+	for _, dir := range []string{data, plugins} {
+		f, err := r.Open(strings.TrimSuffix(dir, "/"))
+		if err != nil {
+			return err
+		}
+		entries, err := f.ReadDir(-1)
+		f.Close()
+		if err != nil {
+			return err
+		}
+		for _, entry := range entries {
+			for _, path := range append([]string{journal}, paths[:]...) {
+				if strings.HasPrefix(dir+entry.Name(), path+".ua-tmp") {
+					fmt.Printf("Possible interrupted write, left untouched: %q\n", dir+entry.Name())
+				}
+			}
+		}
+	}
+	return nil
+}
+
 func replace(r *os.Root, p string, old, next []byte) error {
 	current, err := read(r, p)
 	if err != nil {
@@ -231,15 +289,23 @@ func replace(r *os.Root, p string, old, next []byte) error {
 	if next == nil {
 		return r.Remove(p)
 	}
-	tmp := p + ".ua-tmp"
+	var nonce [8]byte
+	if _, err := rand.Read(nonce[:]); err != nil {
+		return err
+	}
+	tmp := fmt.Sprintf("%s.ua-tmp-%x", p, nonce)
 	f, err := r.OpenFile(tmp, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
 	if err != nil {
 		return err
 	}
 	defer r.Remove(tmp)
+	stageEvent(p, "open")
 	_, err = f.Write(next)
 	if err == nil {
 		err = f.Sync()
+		if err == nil {
+			stageEvent(p, "sync")
+		}
 	}
 	closeErr := f.Close()
 	if err != nil {
@@ -254,13 +320,21 @@ func replace(r *os.Root, p string, old, next []byte) error {
 	}
 	// Do not replace a newly appeared file between staging and committing.
 	if old == nil {
-		return r.Link(tmp, p)
+		err = r.Link(tmp, p)
+		if err == nil {
+			stageEvent(p, "link")
+		}
+		return err
 	}
 	current, err = read(r, p)
 	if err != nil || !same(current, old) {
 		return fmt.Errorf("changed while staging: %s", p)
 	}
-	return r.Rename(tmp, p)
+	err = r.Rename(tmp, p)
+	if err == nil {
+		stageEvent(p, "rename")
+	}
+	return err
 }
 
 func apply(r *os.Root, tx transaction, rollback bool, hook func(int) error) error {
@@ -324,11 +398,25 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 		if err := json.Unmarshal(raw, &tx); err != nil {
 			return err
 		}
-		if _, err := validate(tx.Before); err != nil {
-			return err
-		}
-		if _, err := validate(tx.After); err != nil {
-			return err
+		if tx.Detached {
+			if !detached(tx.Before, id) || !same(tx.Before[manager], tx.After[manager]) {
+				return errors.New("unverified cleanup journal")
+			}
+			for _, p := range paths {
+				if p != manager && tx.After[p] != nil {
+					return errors.New("unexpected cleanup payload")
+				}
+			}
+		} else {
+			if _, err := validate(tx.Before); err != nil {
+				return err
+			}
+			if _, err := validate(tx.After); err != nil {
+				return err
+			}
+			if digest(tx.Before[manager]) == registered && checkBuild(r) != nil {
+				return errors.New("changed build: recovery would enable an unverified plugin, keep backup")
+			}
 		}
 		if err := apply(r, tx, true, nil); err != nil {
 			return err
@@ -342,14 +430,20 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 	if err != nil {
 		return err
 	}
-	after, err := plan(before, action, payload, id)
+	cleanup := action == "remove" && detached(before, id)
+	var after image
+	if cleanup {
+		after = image{manager: before[manager]}
+	} else {
+		after, err = plan(before, action, payload, id)
+	}
 	if err != nil {
 		return err
 	}
 	if same(before[manager], after[manager]) && same(before[receipt], after[receipt]) {
 		return nil
 	}
-	tx := transaction{before, after}
+	tx := transaction{Before: before, After: after, Detached: cleanup}
 	raw, err := json.Marshal(tx)
 	if err != nil {
 		return err
@@ -367,15 +461,26 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 }
 
 func run(action, dir string) error {
+	if action == "install" || action == "update" {
+		if err := checkLocation(dir); err != nil {
+			return err
+		}
+	}
 	r, err := os.OpenRoot(dir)
 	if err != nil {
 		return err
 	}
 	defer r.Close()
-	if err := checkBuild(r); err != nil {
-		return err
+	buildErr := checkBuild(r)
+	if buildErr != nil && action != "status" && action != "remove" && action != "recover" {
+		return buildErr
 	}
 	if action == "status" {
+		fmt.Println("Build supported:", buildErr == nil)
+		fmt.Println("Incoming package:", packageID)
+		if err := reportStages(r); err != nil {
+			return err
+		}
 		if _, err := r.Lstat(journal); !errors.Is(err, os.ErrNotExist) {
 			return errors.New("pending operation, use recover")
 		}
@@ -383,14 +488,26 @@ func run(action, dir string) error {
 		if err != nil {
 			return err
 		}
+		if len(img[receipt]) != 0 {
+			fmt.Println("Receipt package:", digest(img[receipt]))
+		}
+		if detached(img, packageID) {
+			return errors.New("registration replaced, matching leftover files: run remove with this package")
+		}
 		ok, err := validate(img)
 		if err == nil {
 			fmt.Println("Installed:", ok)
 		}
-		return err
+		return errors.Join(err, buildErr)
 	}
 	if err := stopped(); err != nil {
 		return err
+	}
+	if buildErr != nil && action == "remove" {
+		img, err := snapshot(r)
+		if err != nil || digest(img[receipt]) != packageID {
+			return errors.New("changed build: use the exact installed package for removal")
+		}
 	}
 	payload := image{}
 	if action == "install" || action == "update" {
