@@ -90,8 +90,8 @@ jobs:
           tar -xzf DelusionUA-*-SteamDeck-x64.tar.gz -C deck
           test -s windows/DelusionUA.exe
           test -x deck/DelusionUA
-          test -s deck/payload/DelusionLanguageProbe.dll
-          diff -r windows/payload deck/payload
+          test ! -e windows/payload && test ! -e deck/payload
+          deck/DelusionUA verify
           cmp windows/README.md deck/README.md
           cmp windows/NOTICES.txt deck/NOTICES.txt
       - name: Keep verified installers in private Releases
