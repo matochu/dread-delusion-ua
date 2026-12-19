@@ -45,6 +45,7 @@ var packageID string // Set at link time. No unverified install from a developer
 var predecessors = map[string]bool{
 	"08516e64a625a657a1c58333a40324eae7d7a67be397f9d4cba16c593ec841fe": true,
 	"6d7c428b447979185b9c4f920d9e56fdcbd765cbccaa9683d73c4352baf0fc07": true,
+	"4c30ca8a94749fb9a851ea3d30839c6c62c7419e504d320684c25c804cb5f671": true,
 }
 
 func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
