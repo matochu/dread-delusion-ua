@@ -7,7 +7,8 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 - **Supported game:** Steam build 25907859 on Windows x64 or Steam Deck.
 - **Tested:** earlier builds of this mod on Steam Deck at 1280 × 800, covering switching with a pointer, restart and removal.
 - **Not tested yet:** native Windows, controller input in the menu, other resolutions and every translated line on screen.
-- **Status:** private test version. Do not redistribute. Credits and licences are in [NOTICES.txt](NOTICES.txt).
+- **Status:** not released yet. Please do not share the packages: permission for the translated text of the game is pending.
+- **Licence:** the project's own work is under the MIT License. It does not cover the original game or its text. The font has its own licences. See [NOTICES.txt](NOTICES.txt).
 
 ## Про переклад
 

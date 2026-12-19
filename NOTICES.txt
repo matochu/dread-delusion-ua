@@ -1,5 +1,9 @@
-Unofficial Ukrainian localization for Dread Delusion. Private test material.
-No endorsement by Lovely Hellplace or DreadXP is claimed. Rights in the original game remain with their respective owners. Translation distribution and project licensing are pending review.
+Unofficial Ukrainian localization for Dread Delusion.
+No endorsement by Lovely Hellplace or DreadXP is claimed. Rights in the original game and its text remain with their respective owners.
+
+Project code, documents and the translators' own work on the Ukrainian text
+Copyright (c) 2026 Dread Delusion UA contributors
+MIT License, the same terms as printed below for RailCollaps. They grant no rights in the original game or its text.
 
 Alagard by Hewett Tsoi (Pix3M)
 https://opengameart.org/content/pixel-fonts-by-pix3m
