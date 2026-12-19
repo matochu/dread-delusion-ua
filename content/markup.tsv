@@ -1,0 +1,5242 @@
+GEN	BINDING_X	_	{0}
+GEN	PRESS_X_TO_CANCEL	_	{0}
+GEN	CHAR_PRELUDE	_	##=2
+GEN	MSG_REST_MUGGED	_	##=1
+GEN	NOTE_PILFERED_COIN	_	{0}
+GEN	NOTE_PILFERED_COINS	_	{0}
+GEN	NOTE_PILFERED_PICK	_	{0}
+GEN	NOTE_PILFERED_PICKS	_	{0}
+GEN	NOTE_LOST_COIN	_	{0}
+GEN	NOTE_LOST_COINS	_	{0}
+GEN	NOTE_BARGAIN_COIN	_	{0}
+GEN	NOTE_BARGAIN_COINS	_	{0}
+GEN	TUT_EQUIP	_	((=3 ))=3 ##=2
+GEN	TUT_USABLES	_	[[=4 ]]=4 ((=1 ))=1 ##=2
+GEN	TUT_ATTRIBUTES	_	((=4 ))=4 ##=1
+GEN	TUT_SKILLS	_	((=6 ))=6 ##=3
+GEN	TUT_LOCKPICK	_	((=2 ))=2 ##=2
+GEN	TUT_LORE	_	((=2 ))=2 ##=1
+GEN	TUT_CHARM	_	((=2 ))=2 ##=2
+GEN	TUT_COMBAT	_	[[=1 ]]=1 ##=1
+GEN	TUT_STEALTH	_	[[=1 ]]=1 ##=1
+GEN	TUT_STAMINA	_	((=2 ))=2 ##=2
+GEN	TUT_BLOCKING	_	[[=1 ]]=1 ((=1 ))=1 ##=2
+GEN	TUT_CRAFTING	_	##=2
+GEN	TUT_ALCHEMY	_	##=2
+GEN	TUT_CRYSTALS	_	((=2 ))=2 ##=1
+GEN	TUT_THIEF	_	[[=2 ]]=2 ((=1 ))=1 ##=2
+GEN	TUT_MERC	_	[[=1 ]]=1 ((=1 ))=1 ##=2
+GEN	TUT_CASTER	_	[[=2 ]]=2 ((=1 ))=1 ##=2
+GEN	TUT_NOBLE	_	[[=3 ]]=3 ((=1 ))=1 ##=2
+GEN	TUT_STATUS	_	((=3 ))=3 ##=1
+GEN	TUT_DEATH	_	((=1 ))=1 ##=1
+GEN	TUT_REGIONS	_	((=1 ))=1 ##=1
+GEN	TUT_SAVING	_	((=1 ))=1
+GEN	TUT_DELUSIONS	_	((=4 ))=4 ##=2
+GEN	TUT_DAY	_	##=2
+GEN	TUT_BEDS	_	##=2
+GEN	TUT_PLAYERHOUSE	_	((=1 ))=1
+GEN	TUT_AIRSHIP	_	[[=8 ]]=8 ##=4
+GEN	DEMO_START	_	##=1
+GEN	DEMO_END	_	##=2
+GEN	SIGN_RUSTBURG_WELCOME	_	##=1
+GEN	SIGN_RUSTBURG_WANING	_	##=1
+GEN	SIGN_CADAVER_WELCOME	_	##=1
+GEN	SIGN_CADAVER_CRUSADE	_	##=1
+GEN	SIGN_MANOR_MINE	_	[[=2 ]]=2 ##=2
+GEN	SIGN_MANOR_CHAPEL	_	[[=2 ]]=2 ##=2
+GEN	SIGN_MANOR_CAVE	_	[[=2 ]]=2 ##=2
+GEN	SIGN_CWK_MAIN1	_	##=3
+GEN	SIGN_CWK_MAIN2	_	##=6
+GEN	SIGN_CWK_OLEG	_	##=3
+GEN	SIGN_CWK_PROG_AD	_	((=2 ))=2 ##=7
+GEN	SIGN_CWK_SCHOOLHOUSE	_	##=5
+GEN	SIGN_PWYLL_LIFT	_	[[=1 ]]=1 ##=1
+GEN	MANOR_SALE	_	##=2
+GEN	MANOR_CLUE_PAPERS	_	##=1
+GEN	PWYLL_RITUAL	_	##=1
+GEN	PWYLL_NAUTILOB	_	##=1
+GEN	PWYLL_SACREDSHROOM	_	((=1 ))=1 ##=2
+GEN	DREAM_VAMP1	_	##=2
+GEN	DREAM_VAMP2	_	##=2
+GEN	DREAM_VAMP3	_	##=1
+GEN	DIRECTION_BL	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_PWYLL	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_PWYLLVILLAGE	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_ONIONS	_	[[=1 ]]=1 ((=1 ))=1 ##=3
+GEN	DIRECTION_SACREDSHROOM_NOTE	_	[[=1 ]]=1 ((=2 ))=2 ##=2
+GEN	DIRECTION_SACREDSHROOM	_	[[=1 ]]=1 ##=1
+GEN	DIRECTION_NOGGIN	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_HALLOWSHIRE	_	[[=1 ]]=1 ((=1 ))=1 ##=3
+GEN	DIRECTION_HALLOWTOWN	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_RUSTBURG	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_THORNWOOD	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_BELLTOWER	_	[[=1 ]]=1 ((=1 ))=1 ##=2
+GEN	DIRECTION_HALLOWCASTLE	_	[[=1 ]]=1 ((=2 ))=2 ##=2
+GEN	DIRECTION_HALLOWMINES	_	[[=1 ]]=1 ((=2 ))=2 ##=2
+GEN	DIRECTION_PAEGUTHRUINS	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_SKIFF	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_ENDLESS	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_SEPULCHRE	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_CADAVERKEEP	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_FLESHFARM	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_ENDLESSMINES	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_MINES	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_MAUSOLEUM	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_MAUSOLEUM2	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_RHYDDER	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_DUCHESS	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_EMBERIANRUIN	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_CWK	_	[[=1 ]]=1 ((=1 ))=1 ##=2
+GEN	DIRECTION_FER	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_VISIONWORKS	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_MOROZOV	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_FROST	_	[[=1 ]]=1 ((=1 ))=1 ##=3
+GEN	DIRECTION_CORRUPTED	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_PROGRESS	_	[[=1 ]]=1 ((=1 ))=1 ##=2
+GEN	DIRECTION_OBJGRAVE	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_BEACON	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_LIBUNTRUTH	_	[[=1 ]]=1 ##=2
+GEN	DIRECTION_CLEANUP	_	[[=1 ]]=1 ##=2
+AcademyD	pwyllCarto1	_	<<=1 >>=1 ##=1
+AcademyD	pwyllCarto2	_	((=1 ))=1 <<=1 >>=1 ##=1
+AcademyD	pwyllCarto3	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+AcademyD	pwyllCarto4	_	<<=1 >>=1
+AcademyD	pwyllCarto5	_	[[=1 ]]=1 ((=2 ))=2 <<=2 >>=2 ##=1
+AcademyD	pwyllCarto6	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+AcademyD	pwyllCarto7	_	[[=1 ]]=1 ((=1 ))=1
+AcademyD	pwyllCarto8	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+AcademyD	pwyllCarto9	_	<<=1 >>=1
+AcademyD	pwyllCarto10	_	[[=1 ]]=1
+AcademyD	pwyllCarto11	_	[[=2 ]]=2 ((=2 ))=2
+AcademyD	pwyllCarto12	_	((=1 ))=1
+AcademyD	pwyllCarto13	_	((=1 ))=1 <<=1 >>=1 ##=1
+AcademyD	explorer1	_	<<=1 >>=1 ##=1
+AcademyD	explorer2	_	((=1 ))=1 <<=1 >>=1 ##=1
+AcademyD	explorer3	_	<<=1 >>=1 ##=1
+AcademyD	explorer4	_	((=1 ))=1
+AcademyD	explorer5	_	((=1 ))=1
+AcademyD	explorer7	_	[[=4 ]]=4 ((=2 ))=2 ##=1
+AcademyD	explorer8	_	[[=3 ]]=3 ((=2 ))=2 ##=1
+AcademyD	explorer9	_	[[=4 ]]=4
+AcademyD	explorer10	_	[[=2 ]]=2
+AcademyD	explorer11	_	[[=2 ]]=2
+AcademyD	explorer12	_	[[=1 ]]=1
+AcademyD	explorer13	_	[[=3 ]]=3
+AcademyD	explorer16	_	##=1
+AcademyD	explorer16b	_	##=1
+AcademyD	explorer17	_	[[=2 ]]=2 ##=1
+AcademyD	explorer18	_	[[=1 ]]=1
+AcademyD	newCarto1	_	[[=3 ]]=3
+AcademyD	explorer19	_	[[=1 ]]=1
+AcademyD	explorer20	_	[[=1 ]]=1
+AcademyD	explorer21	_	[[=1 ]]=1 ((=1 ))=1
+AcademyD	explorer22	_	[[=1 ]]=1
+AcademyD	explorer23	_	[[=2 ]]=2 <<=1 >>=1
+AcademyD	explorer27	_	((=1 ))=1
+AcademyD	explorer28	_	((=1 ))=1 ##=1
+AcademyD	expEndless1	_	<<=1 >>=1 ##=1
+AcademyD	expEndless2	_	((=1 ))=1
+AcademyD	expEndless3	_	((=1 ))=1
+AcademyD	expEndless4	_	((=1 ))=1
+AcademyD	expEndless5	_	[[=1 ]]=1
+AcademyD	expEndless6	_	[[=2 ]]=2
+AcademyD	expEndless7	_	[[=1 ]]=1
+AcademyD	expEndless8	_	[[=1 ]]=1 <<=1 >>=1
+AcademyD	expEndless9	_	((=1 ))=1
+AcademyD	expEndless10	_	((=1 ))=1
+AcademyD	expEndless11	_	((=2 ))=2
+AcademyD	cwkCarto1	_	<<=1 >>=1 ##=1
+AcademyD	cwkCarto3	_	((=1 ))=1
+AcademyD	cwkCarto4	_	((=1 ))=1
+AcademyD	cwkCarto5	_	((=1 ))=1
+AcademyD	cwkCarto6	_	[[=1 ]]=1 ((=1 ))=1
+AcademyD	cwkCarto7	_	[[=1 ]]=1
+AcademyD	cwkCarto8	_	[[=1 ]]=1 ((=2 ))=2
+AcademyD	cwkCarto9	_	[[=1 ]]=1
+AcademyD	cwkCarto10	_	[[=1 ]]=1
+AcademyD	cwkCarto13	_	((=2 ))=2
+AcademyD	cwkCarto14	_	((=1 ))=1
+AcademyD	mapHinter1	_	((=1 ))=1
+AcademyD	mapHinter2	_	[[=1 ]]=1 <<=1 >>=1
+AcademyD	mapHinter3	_	[[=1 ]]=1
+AcademyD	mapHinter4	_	[[=2 ]]=2
+AcademyD	mapHinter5	_	[[=3 ]]=3
+AcademyD	mapHinter7	_	[[=1 ]]=1
+AcademyD	mapHinter10	_	<<=1 >>=1
+AcademyD	mapHinterEnd1	_	((=2 ))=2
+AcademyD	mapHinterEnd2	_	[[=1 ]]=1 ((=1 ))=1
+AcademyD	mapHinterEnd4	_	[[=1 ]]=1 ((=1 ))=1
+AcademyD	door1	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+AcademyD	door2	_	<<=1 >>=1 ##=1
+AcademyD	door3	_	<<=1 >>=1 ##=1
+AcademyD	wannabe1	_	<<=2 >>=2 ##=1
+AcademyD	wannabe4	_	((=1 ))=1
+AcademyD	wannabe5	_	<<=1 >>=1
+AcademyD	wannabe6	_	((=1 ))=1
+AcademyD	wannabe8	_	<<=1 >>=1
+AcademyD	p35	_	((=1 ))=1
+AcademyD	wannabe9	_	((=2 ))=2 <<=1 >>=1 ##=1
+AcademyD	wannabe11	_	((=1 ))=1
+AcademyD	wannabe12	_	((=1 ))=1
+AcademyD	wannabe13	_	<<=1 >>=1
+AcademyD	wannabe15	_	((=1 ))=1
+AcademyD	inq1	_	<<=1 >>=1 ##=1
+AcademyD	inq3	_	<<=1 >>=1 ##=1
+AcademyD	inq5	_	((=3 ))=3
+AcademyD	inq9	_	<<=1 >>=1
+AcademyD	inq10	_	((=1 ))=1 ##=1
+AcademyD	inq11	_	((=1 ))=1
+AcademyD	inq12	_	((=2 ))=2
+AcademyD	inq13	_	((=2 ))=2
+AcademyD	inq15	_	##=1
+AcademyD	carto1	_	((=1 ))=1 <<=1 >>=1 ##=1
+AcademyD	carto2	_	<<=1 >>=1
+AcademyD	carto4	_	((=1 ))=1
+AcademyD	carto6	_	((=1 ))=1
+AcademyD	carto12	_	<<=1 >>=1 ##=1
+AcademyD	p54	_	((=1 ))=1
+AcademyD	carto13	_	((=1 ))=1 <<=1 >>=1 ##=1
+AcademyD	carto14	_	((=1 ))=1
+AcademyD	carto16	_	((=1 ))=1
+AcademyD	carto17	_	##=1
+AcademyD	carto19	_	((=1 ))=1
+AcademyD	p59	_	((=1 ))=1
+AcademyD	carto26	_	<<=1 >>=1
+AcademyD	aeth1	_	<<=1
+AcademyD	p72	_	((=1 ))=1
+AcademyD	aeth2	_	<<=1 >>=1 ##=1
+AcademyD	aeth3	_	<<=1 >>=1 ##=1
+AcademyD	aeth5	_	((=1 ))=1 ##=1
+AcademyD	aeth22	_	<<=1 >>=1 ##=1
+AcademyD	aeth25	_	((=1 ))=1
+AcademyD	p81	_	((=1 ))=1
+AcademyD	engi1	_	<<=1 >>=1
+AcademyD	engi2	_	((=1 ))=1
+AcademyD	engi3	_	<<=1 >>=1
+AcademyD	engi4	_	##=1
+AcademyD	engi5	_	<<=1 >>=1 ##=1
+AcademyD	engi10	_	<<=1 >>=1 ##=1
+AcademyD	engi12	_	((=1 ))=1
+AcademyD	engi13	_	[[=3 ]]=3 ((=1 ))=1
+AcademyD	engi14	_	((=1 ))=1
+AcademyD	engi16	_	((=1 ))=1
+AcademyD	engi17	_	((=1 ))=1
+AcademyD	engi18	_	<<=1 >>=1
+AcademyD	p99	_	((=1 ))=1
+AcademyD	engi27	_	((=1 ))=1
+AcademyD	engi28	_	((=1 ))=1
+AcademyD	p102	_	((=1 ))=1
+AcademyD	engi30	_	##=1
+AcademyD	ghlem1	_	<<=1 >>=1
+AcademyD	ghlem2	_	##=1
+AcademyD	ghlem3	_	<<=1 >>=1 ##=1
+AcademyD	ghlem9	_	##=1
+AcademyD	ghlem13	_	[[=1 ]]=1
+AcademyD	ghlem15	_	[[=3 ]]=3 ##=1
+AcademyD	ghlem16	_	[[=2 ]]=2 ##=1
+AcademyD	p117	_	((=1 ))=1
+AcademyD	ghlem19	_	[[=2 ]]=2
+AcademyD	ghlem20	_	[[=2 ]]=2
+AcademyD	ghlem22	_	[[=1 ]]=1
+AcademyD	ghlem26	_	[[=1 ]]=1
+AcademyD	ghlem33	_	((=1 ))=1
+AcademyD	p126	_	((=1 ))=1
+AcademyD	ghlem36	_	[[=1 ]]=1
+AcademyD	ghlem37	_	[[=1 ]]=1 ((=1 ))=1
+AcademyD	herb1	_	<<=1 >>=1 ##=1
+AcademyD	herb2	_	<<=1 >>=1
+AcademyD	herb4	_	<<=1 >>=1
+AcademyD	herb5	_	>>=1 ##=1
+AcademyD	herb6	_	##=1
+AcademyD	herb8	_	[[=6 ]]=6 ##=1
+AcademyD	herb9	_	<<=1 >>=1 ##=1
+AcademyD	herb10	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+AcademyD	herb11	_	[[=2 ]]=2
+AcademyD	herb12	_	[[=2 ]]=2
+AcademyD	herb13	_	[[=1 ]]=1
+AcademyD	herb16	_	<<=1 >>=1 ##=1
+AcademyD	herb18	_	<<=1 >>=1
+AcademyD	p137	_	((=1 ))=1
+AcademyD	god1	_	((=1 ))=1 <<=1 >>=1 ##=1
+AcademyD	god2	_	((=2 ))=2 ##=1
+AcademyD	p152	_	((=1 ))=1
+AcademyD	god6	_	((=1 ))=1
+AcademyD	p153	_	((=1 ))=1
+AcademyD	god7	_	((=1 ))=1 ##=1
+AcademyD	god9	_	<<=1 >>=1 ##=1
+AcademyD	god11	_	##=1
+AcademyD	god12	_	((=1 ))=1 <<=1 >>=1 ##=1
+AcademyD	god13	_	((=1 ))=1 ##=1
+AcademyD	god14	_	((=1 ))=1
+objD	portal0	_	<<=1 >>=1 ##=1
+objD	pPortalExit	_	((=1 ))=1
+BOOK	godHuntPoster|text	_	##=2
+BOOK	posterManor|text	_	##=2
+BOOK	posterEndlessHouse|text	_	##=1
+BOOK	cwkOlegDoorSign|text	_	##=3
+BOOK	cephalokNote|text	_	##=7
+BOOK	cwkLostCityNote|text	_	[[=1 ]]=1 ##=9
+BOOK	cwkLostCityLog|text	_	##=15
+BOOK	cwkCorruption|text	_	##=20 #=5
+BOOK	cwkFrostObit|text	_	##=16 #=5
+BOOK	cwkHistory|text	_	##=9
+BOOK	cwkTextbook1|text	_	##=13
+BOOK	cwkTextbook2|text	_	##=9
+BOOK	cwkTextbook3|text	_	##=10
+BOOK	wikkanTyranny|text	_	##=5
+BOOK	kingTristwich|text	_	##=9 #=1
+BOOK	worldRend|text	_	##=8
+BOOK	onPaeguth|text	_	##=5
+BOOK	truthOfCipher|text	_	##=9
+BOOK	islandGuide1|text	_	##=10
+BOOK	godWarMemoir|text	_	##=9
+BOOK	endlessRemember|text	_	##=7
+BOOK	endlessCrusade|text	_	##=17
+BOOK	cephalokMechant1|text	_	##=5 #=1
+BOOK	cephalokMechant2|text	_	##=6 #=1
+BOOK	cephalokWikkan|text	_	((=1 ))=1 ##=6
+BOOK	emberianVoyage|text	_	##=15
+BOOK	cadish1|text	_	##=20
+BOOK	yellowPriest|text	_	##=40 #=11
+BOOK	cwkRomance|text	_	##=13 #=104
+CharQD	mentor3	_	<<=1 >>=1
+CharQD	mentor5	_	((=2 ))=2 <<=2 >>=2
+CharQD	mentor6	_	((=1 ))=1 <<=1 >>=1
+CharQD	p5	_	((=1 ))=1
+CharQD	mentor7	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	mentor8	_	((=2 ))=2 <<=1 >>=1
+CharQD	mentor9	_	((=2 ))=2 <<=1 >>=1 ##=1
+CharQD	mentor10	_	((=1 ))=1 <<=1 >>=1
+CharQD	p7	_	((=1 ))=1
+CharQD	mentor11	_	((=2 ))=2
+CharQD	mentor12	_	<<=1 >>=1
+CharQD	mentor13	_	((=2 ))=2 ##=1
+CharQD	mentor14	_	<<=1 >>=1
+CharQD	mentor15	_	((=2 ))=2
+CharQD	mentor16	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	mentor17	_	((=1 ))=1 <<=1 >>=1
+CharQD	mentor18	_	((=1 ))=1 <<=1 >>=1
+CharQD	mentor19	_	((=1 ))=1 <<=1 >>=1
+CharQD	mentor21	_	<<=1 >>=1
+CharQD	mentor23	_	((=2 ))=2
+CharQD	mentor24	_	((=2 ))=2
+CharQD	mentor25	_	((=1 ))=1 <<=2 >>=2
+CharQD	mentor27	_	((=2 ))=2
+CharQD	mentor28	_	((=2 ))=2 <<=1 >>=1
+CharQD	mentor29	_	((=1 ))=1 <<=1 >>=1
+CharQD	mentor32	_	((=1 ))=1
+CharQD	mentor33	_	((=1 ))=1
+CharQD	mentor34	_	((=1 ))=1
+CharQD	mentor35	_	((=1 ))=1
+CharQD	mentor40	_	((=1 ))=1 <<=1 >>=1
+CharQD	mentor41	_	((=1 ))=1
+CharQD	mentor42	_	((=1 ))=1 <<=1 >>=1
+CharQD	mentor44	_	<<=1 >>=1
+CharQD	mentor45	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	mentor47	_	##=1
+CharQD	mentor48	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+CharQD	mentor49	_	((=2 ))=2
+CharQD	mentor50	_	((=2 ))=2 <<=1 >>=1 ##=1
+CharQD	p37	_	((=1 ))=1
+CharQD	mentor52	_	((=1 ))=1 ##=1
+CharQD	mentor53	_	<<=1 >>=1
+CharQD	mentor54	_	((=1 ))=1
+CharQD	mentor55	_	((=3 ))=3
+CharQD	mentor56	_	((=1 ))=1
+CharQD	mentor57	_	((=1 ))=1
+CharQD	mentor58	_	[[=2 ]]=2
+CharQD	mentor59	_	((=1 ))=1
+CharQD	mentor60	_	((=2 ))=2
+CharQD	mentor61	_	((=2 ))=2
+CharQD	mentor62	_	##=1
+CharQD	mentor64	_	[[=2 ]]=2 ((=1 ))=1
+CharQD	mentor65	_	[[=2 ]]=2 ((=2 ))=2 <<=1 >>=1 ##=1
+CharQD	mentor66	_	[[=2 ]]=2
+CharQD	mentor67	_	((=1 ))=1
+CharQD	mentor68	_	((=1 ))=1
+CharQD	p43	_	((=1 ))=1
+CharQD	mentor69	_	[[=1 ]]=1 ##=1
+CharQD	mentor70	_	((=1 ))=1 <<=1 >>=1
+CharQD	mentor71	_	((=2 ))=2
+CharQD	mentor72	_	<<=1 >>=1
+CharQD	mentor75	_	[[=1 ]]=1
+CharQD	mentor76	_	[[=1 ]]=1
+CharQD	mentor77	_	((=1 ))=1
+CharQD	mentor78	_	[[=1 ]]=1
+CharQD	mentor79	_	[[=2 ]]=2
+CharQD	mentor80c	_	[[=2 ]]=2 ##=1
+CharQD	mentor80e	_	[[=1 ]]=1 ##=1
+CharQD	mentor80f	_	<<=1 >>=1
+CharQD	p55	_	((=1 ))=1
+CharQD	mentor85	_	[[=1 ]]=1
+CharQD	mentor1	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1 ##=1
+CharQD	mentor87	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1 ##=1
+CharQD	mentor90	_	<<=1 >>=1 ##=1
+CharQD	innkeep1	_	<<=1 >>=1
+CharQD	innkeep2	_	((=1 ))=1
+CharQD	innkeep3	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	innkeep4	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	innkeep5	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	innkeep7	_	((=1 ))=1
+CharQD	innkeep8	_	((=1 ))=1 <<=1 >>=1
+CharQD	p103	_	((=1 ))=1
+CharQD	innkeep10	_	<<=1 >>=1
+CharQD	innkeep11	_	((=2 ))=2 <<=1 >>=1
+CharQD	innkeep13	_	((=2 ))=2
+CharQD	innkeep14	_	<<=1 >>=1
+CharQD	innkeep17	_	((=1 ))=1
+CharQD	innkeep18	_	((=1 ))=1 ##=1
+CharQD	innkeep19	_	((=3 ))=3
+CharQD	innkeep20	_	<<=1 >>=1
+CharQD	innkeep21	_	((=1 ))=1
+CharQD	innkeep22	_	[[=1 ]]=1
+CharQD	odd4	_	((=1 ))=1
+CharQD	odd5	_	[[=2 ]]=2
+CharQD	odd6	_	[[=1 ]]=1
+CharQD	odd9	_	((=1 ))=1 <<=2 >>=2 ##=1
+CharQD	odd10	_	((=1 ))=1 <<=1 >>=1
+CharQD	p127	_	((=1 ))=1
+CharQD	odd11	_	((=1 ))=1
+CharQD	odd13	_	##=1
+CharQD	odd14	_	##=1
+CharQD	odd15	_	((=1 ))=1
+CharQD	odd16	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	odd17	_	##=1
+CharQD	odd20	_	[[=3 ]]=3
+CharQD	odd21	_	[[=1 ]]=1
+CharQD	odd24	_	[[=1 ]]=1 <<=1 >>=1
+CharQD	odd25	_	[[=1 ]]=1
+CharQD	odd26	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	odd28	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+CharQD	p137	_	@@
+CharQD	odd29	_	%% ((=2 ))=2 ##=1
+CharQD	odd30	_	[[=2 ]]=2 ((=1 ))=1
+CharQD	odd31	_	&&
+CharQD	alch1	_	((=1 ))=1
+CharQD	alch2	_	[[=1 ]]=1
+CharQD	tailor2	_	((=2 ))=2
+CharQD	poly1	_	((=1 ))=1 <<=1 >>=1
+CharQD	wpn1	_	((=1 ))=1
+CharQD	wpn2	_	((=2 ))=2
+CharQD	wpn3	_	((=1 ))=1
+CharQD	wpn4	_	((=1 ))=1
+CharQD	rustburg1	_	((=2 ))=2
+CharQD	rustburg3	_	[[=1 ]]=1
+CharQD	rustburg4	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	rustburg8	_	((=1 ))=1
+CharQD	p206	_	@@ ((=1 ))=1
+CharQD	rustburg9	_	%%
+CharQD	rustburg10	_	[[=2 ]]=2
+CharQD	rustburg11	_	&& ((=1 ))=1
+CharQD	rustburg12	_	<<=1 >>=1
+CharQD	EmbCamp1	_	<<=1 >>=1
+CharQD	EmbCamp2	_	((=2 ))=2
+CharQD	EmbCamp3	_	<<=1 >>=1 ##=1
+CharQD	EmbCamp5	_	((=1 ))=1
+CharQD	EmbCamp6	_	<<=1 >>=1
+CharQD	EmbCamp7	_	((=1 ))=1
+CharQD	EmbCamp8	_	((=2 ))=2 <<=1 >>=1 ##=1
+CharQD	EmbCamp11	_	((=1 ))=1
+CharQD	EmbCamp12	_	((=3 ))=3 <<=1 >>=1 ##=1
+CharQD	p261	_	((=1 ))=1
+CharQD	EmbCamp13	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	EmbCamp15	_	((=2 ))=2
+CharQD	EmbCamp16	_	((=2 ))=2
+CharQD	EmbCamp17	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	EmbCamp18	_	<<=1 >>=1 ##=1
+CharQD	EmbCamp19	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbCamp20	_	((=2 ))=2 ##=1
+CharQD	EmbCamp21	_	((=1 ))=1
+CharQD	EmbCamp23	_	((=2 ))=2 ##=1
+CharQD	EmbCamp24	_	<<=2 >>=2 ##=1
+CharQD	EmbCamp25	_	[[=1 ]]=1 ((=3 ))=3
+CharQD	EmbCamp26	_	((=1 ))=1
+CharQD	EmbCamp27	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbCamp28	_	((=1 ))=1
+CharQD	EmbCamp29	_	<<=1 >>=1
+CharQD	EmbCamp30	_	((=1 ))=1
+CharQD	EmbCamp31	_	((=1 ))=1
+CharQD	EmbCamp34	_	<<=1 >>=1
+CharQD	EmbCamp35	_	((=1 ))=1
+CharQD	EmbCamp36	_	<<=1 >>=1
+CharQD	p273	_	@@
+CharQD	EmbCamp38a	_	%% [[=1 ]]=1
+CharQD	EmbCamp38b	_	[[=1 ]]=1
+CharQD	EmbCamp38c	_	&&
+CharQD	EmbCamp39	_	<<=1 >>=1
+CharQD	EmbCamp40	_	<<=1 >>=1 ##=1
+CharQD	EmbCamp41	_	((=1 ))=1
+CharQD	EmbCamp42	_	((=2 ))=2
+CharQD	EmbCamp45	_	<<=1 >>=1
+CharQD	EmbCamp46	_	<<=1 >>=1
+CharQD	EmbCamp48	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbBattle1	_	<<=1 >>=1
+CharQD	EmbBattle3	_	<<=1 >>=1
+CharQD	EmbBattle4	_	((=1 ))=1 <<=1 >>=1
+CharQD	p293	_	((=1 ))=1
+CharQD	EmbBattle6	_	((=2 ))=2
+CharQD	EmbVats1	_	<<=1 >>=1
+CharQD	EmbVats2	_	<<=1 >>=1
+CharQD	EmbVats3	_	<<=1 >>=1 ##=1
+CharQD	EmbVats4	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbVats5	_	<<=1 >>=1
+CharQD	EmbVats6	_	((=1 ))=1
+CharQD	EmbVats7	_	##=1
+CharQD	EmbVats8	_	((=1 ))=1
+CharQD	EmbVats9	_	((=1 ))=1
+CharQD	p304	_	((=1 ))=1
+CharQD	p305	_	((=1 ))=1
+CharQD	EmbVats10	_	##=1
+CharQD	p306	_	((=1 ))=1
+CharQD	EmbVats11	_	((=2 ))=2
+CharQD	EmbVats12	_	((=1 ))=1
+CharQD	EmbVats13	_	((=1 ))=1
+CharQD	EmbVats14	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	EmbVats15	_	((=1 ))=1
+CharQD	p307	_	((=1 ))=1
+CharQD	EmbVats17	_	((=1 ))=1 ##=1
+CharQD	EmbVats18	_	((=3 ))=3
+CharQD	p311	_	((=1 ))=1
+CharQD	EmbVats21	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbVats22	_	((=2 ))=2
+CharQD	EmbVats23	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbVats25	_	<<=1 >>=1
+CharQD	EmbVats26	_	<<=1 >>=1
+CharQD	EmbVats27	_	((=2 ))=2
+CharQD	EmbVats29	_	((=1 ))=1 ##=1
+CharQD	EmbVats30	_	((=1 ))=1
+CharQD	EmbVats31	_	<<=1 >>=1
+CharQD	EmbVats33	_	((=1 ))=1
+CharQD	p314	_	((=1 ))=1
+CharQD	EmbVats34	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	EmbVats35	_	<<=1 >>=1
+CharQD	EmbVats36	_	((=1 ))=1
+CharQD	EmbVats38	_	<<=1 >>=1 ##=1
+CharQD	EmbVats39	_	##=1
+CharQD	EmbVats40	_	[[=1 ]]=1
+CharQD	EmbFort1	_	[[=1 ]]=1
+CharQD	EmbFort6	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	EmbFort7	_	[[=1 ]]=1
+CharQD	EmbFort8	_	[[=1 ]]=1
+CharQD	EmbFort9	_	<<=1 >>=1
+CharQD	EmbFort10	_	##=1
+CharQD	EmbFort12	_	((=2 ))=2 ##=1
+CharQD	EmbFort13	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbFort14	_	((=2 ))=2
+CharQD	EmbFort15	_	((=2 ))=2
+CharQD	EmbFort16	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	EmbFort17	_	((=1 ))=1
+CharQD	EmbFort18	_	((=1 ))=1
+CharQD	EmbFort19	_	##=1
+CharQD	EmbFort22	_	((=1 ))=1
+CharQD	EmbFort23	_	((=2 ))=2
+CharQD	EmbFort24	_	((=1 ))=1 <<=1 >>=1
+CharQD	EmbFort25	_	((=1 ))=1
+CharQD	EmbFort28	_	<<=1 >>=1 ##=1
+CharQD	EmbFort30	_	((=2 ))=2
+CharQD	EmbFort31	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	EnGate1	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	EnGate2	_	<<=1 >>=1 ##=1
+CharQD	EnGate3	_	<<=1 >>=1
+CharQD	EnGate4	_	[[=1 ]]=1
+CharQD	EnGate5	_	[[=2 ]]=2 ##=1
+CharQD	EnGate7	_	<<=1 >>=1
+CharQD	p374	_	((=1 ))=1
+CharQD	EnGate8	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	EnGate9	_	((=2 ))=2
+CharQD	EnGate10	_	((=2 ))=2
+CharQD	EnGate11	_	((=2 ))=2
+CharQD	EnGate12	_	((=1 ))=1
+CharQD	EnGate15	_	((=1 ))=1 <<=1 >>=1
+CharQD	p378	_	@@
+CharQD	EnGate16	_	%% ((=1 ))=1 <<=1 >>=1
+CharQD	EnGate18	_	&&
+CharQD	EnDung1	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+CharQD	EnDung2	_	<<=1 >>=1
+CharQD	EnDung3	_	[[=1 ]]=1 <<=1 >>=1
+CharQD	p383	_	@@ ((=1 ))=1
+CharQD	EnDung4	_	%% ((=1 ))=1
+CharQD	EnDung5	_	&& ((=1 ))=1 <<=1 >>=1
+CharQD	EnDung6	_	<<=1 >>=1
+CharQD	EnGroundkp1	_	<<=1 >>=1
+CharQD	EnGroundkp2	_	<<=1 >>=1
+CharQD	EnGroundkp5	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	EnGroundkp6	_	[[=1 ]]=1
+CharQD	EnGroundkp8	_	[[=1 ]]=1
+CharQD	EnGroundkp9	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	EnGroundkp10	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	Duchess1	_	<<=1 >>=1
+CharQD	p402	_	((=1 ))=1
+CharQD	p403	_	((=1 ))=1
+CharQD	Duchess2	_	<<=1 >>=1
+CharQD	Duchess3	_	<<=1 >>=1
+CharQD	Duchess4	_	((=2 ))=2
+CharQD	Duchess5	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess6	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess7	_	((=1 ))=1 <<=1 >>=1
+CharQD	Duchess8	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess9	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess10	_	((=2 ))=2
+CharQD	p410	_	((=1 ))=1
+CharQD	Duchess11	_	<<=1 >>=1
+CharQD	Duchess12	_	<<=1 >>=1
+CharQD	Duchess13	_	<<=1 >>=1
+CharQD	Duchess14	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess15	_	<<=1 >>=1
+CharQD	Duchess16	_	<<=1 >>=1
+CharQD	Duchess17	_	<<=1 >>=1 ##=1
+CharQD	Duchess18	_	<<=1 >>=1
+CharQD	Duchess19	_	<<=1 >>=1
+CharQD	Duchess20	_	<<=1 >>=1 ##=1
+CharQD	Duchess21	_	<<=1 >>=1
+CharQD	Duchess22	_	<<=1 >>=1
+CharQD	Duchess23	_	<<=1 >>=1 ##=1
+CharQD	Duchess24	_	((=1 ))=1
+CharQD	Duchess25	_	<<=1 >>=1
+CharQD	Duchess26	_	((=1 ))=1
+CharQD	Duchess27	_	<<=1 >>=1
+CharQD	Duchess28	_	((=1 ))=1
+CharQD	p411	_	((=1 ))=1
+CharQD	Duchess29	_	((=1 ))=1 ##=1
+CharQD	p412	_	((=1 ))=1
+CharQD	p413	_	((=1 ))=1
+CharQD	Duchess30	_	((=1 ))=1 ##=1
+CharQD	Duchess31	_	((=1 ))=1
+CharQD	Duchess32	_	((=1 ))=1
+CharQD	Duchess34	_	<<=1 >>=1
+CharQD	Duchess35	_	((=1 ))=1
+CharQD	Duchess36	_	((=1 ))=1
+CharQD	Duchess37	_	<<=1 >>=1 ##=1
+CharQD	Duchess39	_	((=1 ))=1 ##=1
+CharQD	Duchess40	_	<<=1 >>=1
+CharQD	Duchess41	_	((=1 ))=1
+CharQD	Duchess42	_	((=1 ))=1
+CharQD	Duchess43	_	((=2 ))=2 <<=1 >>=1
+CharQD	Duchess44	_	((=2 ))=2 <<=1 >>=1 ##=1
+CharQD	Duchess45	_	<<=1 >>=1
+CharQD	Duchess46	_	((=2 ))=2 ##=1
+CharQD	Duchess49	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess50	_	[[=1 ]]=1 ((=2 ))=2 ##=1
+CharQD	Duchess51	_	((=1 ))=1
+CharQD	Duchess53	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess54	_	((=1 ))=1
+CharQD	Duchess56	_	((=1 ))=1
+CharQD	Duchess57	_	[[=1 ]]=1
+CharQD	Duchess58	_	((=1 ))=1
+CharQD	Duchess59	_	((=1 ))=1
+CharQD	Duchess60	_	((=2 ))=2 ##=1
+CharQD	Duchess61	_	##=1
+CharQD	Duchess62	_	((=1 ))=1
+CharQD	Duchess63	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	Duchess64	_	((=1 ))=1
+CharQD	p423	_	((=1 ))=1
+CharQD	Duchess66	_	((=2 ))=2
+CharQD	Duchess67	_	<<=1 >>=1
+CharQD	Duchess68	_	((=1 ))=1
+CharQD	Duchess69	_	((=1 ))=1
+CharQD	Duchess70	_	((=1 ))=1 ##=1
+CharQD	Duchess73	_	((=1 ))=1
+CharQD	Duchess74	_	((=1 ))=1 ##=1
+CharQD	Duchess76	_	((=2 ))=2
+CharQD	Duchess77	_	((=1 ))=1 <<=1 >>=1
+CharQD	Duchess78	_	((=1 ))=1 <<=1 >>=1
+CharQD	Duchess79	_	((=2 ))=2 <<=1 >>=1
+CharQD	Duchess80	_	((=2 ))=2
+CharQD	Duchess82	_	((=1 ))=1 ##=1
+CharQD	Duchess84	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+CharQD	Duchess85	_	<<=1 >>=1 ##=1
+CharQD	Duchess86	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+CharQD	Duchess87	_	<<=1 >>=1 ##=1
+CharQD	Duchess88	_	((=1 ))=1
+CharQD	Duchess90	_	[[=4 ]]=4
+CharQD	Duchess91	_	((=3 ))=3
+CharQD	Duchess94	_	((=1 ))=1 ##=1
+CharQD	Duchess95	_	[[=1 ]]=1
+CharQD	Duchess97	_	[[=2 ]]=2
+CharQD	Duchess98	_	[[=1 ]]=1
+CharQD	Duchess99	_	[[=3 ]]=3
+CharQD	FleshBroker1	_	<<=1 >>=1
+CharQD	FleshBroker3	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+CharQD	FleshBroker4	_	((=2 ))=2
+CharQD	FleshBroker5	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+CharQD	FleshBroker6	_	<<=1 >>=1
+CharQD	FleshBroker7	_	((=1 ))=1
+CharQD	FleshBroker8	_	((=1 ))=1 <<=1 >>=1
+CharQD	FleshBroker10	_	((=1 ))=1
+CharQD	p469	_	((=1 ))=1
+CharQD	FleshBroker11	_	<<=1 >>=1
+CharQD	FleshBroker12	_	<<=1 >>=1
+CharQD	FleshBroker13	_	<<=1 >>=1
+CharQD	FleshBroker15	_	[[=2 ]]=2
+CharQD	FleshBroker16	_	<<=1 >>=1
+CharQD	FleshBroker17	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	p475	_	@@ ((=1 ))=1
+CharQD	FleshBroker19	_	%% ((=1 ))=1 <<=1 >>=1
+CharQD	FleshBroker20	_	((=2 ))=2
+CharQD	FleshBroker21	_	((=1 ))=1
+CharQD	FleshBroker22	_	((=2 ))=2
+CharQD	FleshBroker24	_	((=1 ))=1 <<=1 >>=1
+CharQD	FleshBroker25	_	&& ((=1 ))=1
+CharQD	hand1	_	<<=1 >>=1
+CharQD	hand2	_	[[=1 ]]=1 <<=1 >>=1
+CharQD	pHand1	_	((=1 ))=1
+CharQD	pHand2	_	((=1 ))=1
+CharQD	hand3	_	<<=1 >>=1
+CharQD	hand4	_	<<=1 >>=1
+CharQD	hand5	_	<<=1 >>=1
+CharQD	hand6	_	<<=1 >>=1
+CharQD	Duchess101	_	<<=1 >>=1
+CharQD	Duchess103	_	<<=1 >>=1
+CharQD	Duchess160	_	<<=1 >>=1
+CharQD	Duchess161	_	<<=1 >>=1 ##=1
+CharQD	p444c	_	((=1 ))=1
+CharQD	Duchess105	_	((=2 ))=2
+CharQD	Duchess106	_	<<=1 >>=1 ##=1
+CharQD	Duchess107	_	((=2 ))=2
+CharQD	Duchess108	_	((=1 ))=1 <<=1 >>=1
+CharQD	Duchess109	_	((=1 ))=1
+CharQD	Duchess110	_	<<=1 >>=1
+CharQD	Duchess111	_	<<=1 >>=1
+CharQD	Duchess112	_	((=1 ))=1 <<=1 >>=1
+CharQD	Duchess113	_	<<=1 >>=1
+CharQD	Duchess114	_	<<=1 >>=1
+CharQD	p452	_	((=1 ))=1
+CharQD	Duchess115	_	<<=1 >>=1
+CharQD	p453	_	((=1 ))=1
+CharQD	Duchess116	_	<<=1 >>=1
+CharQD	Duchess118	_	<<=1 >>=1
+CharQD	Duchess119	_	<<=1 >>=1
+CharQD	Duchess120	_	((=1 ))=1
+CharQD	Duchess121	_	[[=1 ]]=1 ##=1
+CharQD	Duchess125	_	((=1 ))=1
+CharQD	Duchess127	_	<<=1 >>=1
+CharQD	Duchess128	_	[[=3 ]]=3
+CharQD	Duchess129	_	[[=2 ]]=2 ##=1
+CharQD	Duchess130	_	[[=2 ]]=2
+CharQD	Duchess132	_	((=1 ))=1
+CharQD	Duchess133	_	((=1 ))=1
+CharQD	Duchess134	_	<<=1 >>=1 ##=1
+CharQD	Duchess135	_	((=1 ))=1
+CharQD	Duchess136	_	((=1 ))=1 <<=1 >>=1
+CharQD	Duchess139	_	[[=2 ]]=2
+CharQD	Duchess140	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+CharQD	Duchess141	_	[[=1 ]]=1 ((=1 ))=1
+CharQD	Duchess142	_	##=1
+CharQD	Duchess143	_	((=1 ))=1
+CharQD	Duchess144	_	((=1 ))=1 ##=1
+CharQD	Duchess146	_	<<=1 >>=1
+CharQD	Duchess148	_	<<=1 >>=1
+CharQD	Duchess149	_	[[=1 ]]=1 ##=1
+CharQD	frost1	_	((=1 ))=1
+CharQD	frost3	_	((=1 ))=1
+CharQD	frost6	_	((=1 ))=1
+CharQD	frost7	_	<<=1 >>=1
+CharQD	frost10	_	((=1 ))=1
+CharQD	frost11	_	((=1 ))=1
+CharQD	frost16	_	((=1 ))=1
+CharQD	frost19	_	((=1 ))=1
+CharQD	frost20	_	<<=1 >>=1 ##=1
+CharQD	frost21	_	((=1 ))=1
+CharQD	frost23	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	frost24	_	((=1 ))=1 <<=1 >>=1 ##=1
+CharQD	frost25	_	((=2 ))=2
+CharQD	frost26	_	((=1 ))=1 ##=1
+CharQD	frost28	_	((=1 ))=1
+CharQD	frost29	_	[[=2 ]]=2
+CharQD	frost30	_	[[=1 ]]=1
+CharQD	frost31	_	[[=2 ]]=2
+CharQD	frost32	_	[[=1 ]]=1
+CharQD	frost33	_	[[=2 ]]=2
+CharQD	frost34	_	[[=2 ]]=2
+CharQD	frost35	_	((=1 ))=1
+CharQD	frost39	_	[[=1 ]]=1
+CharQD	frost40	_	##=1
+CharQD	frost41	_	<<=1 >>=1 ##=1
+CharQD	frost42	_	((=2 ))=2
+CharQD	frost48	_	((=1 ))=1 ##=1
+CharQD	frost50	_	##=1
+CharQD	frost51	_	<<=1 >>=1
+CharQD	frost53	_	<<=1 >>=1
+CharQD	frost54	_	((=1 ))=1
+cwk	SqWheelA1	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	SqWheelA2	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	SqWheelB1	_	[[=2 ]]=2 ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SqWheelB2	_	<<=1 >>=1 ##=1
+cwk	SqWheelC1	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+cwk	SqWheelC2	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+cwk	Drinker1	_	[[=1 ]]=1
+cwk	Drinker3	_	<<=1 >>=1 ##=1
+cwk	Drinker8	_	<<=1 >>=1 ##=1
+cwk	Drinker10	_	((=1 ))=1
+cwk	Drinker11	_	<<=1 >>=1 ##=1
+cwk	Drinker12	_	<<=1 >>=1 ##=1
+cwk	DrinkerRepA	_	[[=1 ]]=1 ##=1
+cwk	ChessA1	_	<<=1 >>=1
+cwk	ChessA3	_	##=1
+cwk	ChessB1	_	<<=1 >>=1
+cwk	Dmitri1	_	##=1
+cwk	Dmitri2	_	##=1
+cwk	Dmitri6	_	##=1
+cwk	Dmitri7	_	<<=1 >>=1 ##=1
+cwk	Skeptic1	_	##=1
+cwk	Xenia1	_	<<=1 >>=1
+cwk	Xenia2	_	[[=2 ]]=2
+cwk	Xenia2Rep	_	<<=1 >>=1
+cwk	Xenia3	_	<<=1 >>=1 ##=1
+cwk	Xenia4	_	<<=1 >>=1 ##=1
+cwk	Xenia5	_	[[=1 ]]=1
+cwk	Xenia6	_	<<=1 >>=1 ##=1
+cwk	Xenia7	_	[[=1 ]]=1 ##=1
+cwk	Xenia8	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+cwk	Xenia10	_	<<=1 >>=1
+cwk	Xenia12	_	<<=1 >>=1 ##=1
+cwk	Xenia12Rep	_	<<=1 >>=1
+cwk	Xenia13	_	[[=1 ]]=1 ##=1
+cwk	Xenia13Alt	_	##=1
+cwk	Xenia17	_	<<=1 >>=1 ##=1
+cwk	Xenia19	_	[[=1 ]]=1 <<=2 >>=2 ##=1
+cwk	Xenia20	_	##=1
+cwk	Xenia22	_	##=1
+cwk	Xenia24	_	[[=1 ]]=1 ##=1
+cwk	Xenia26	_	<<=1 >>=1
+cwk	Xenia27	_	<<=1 >>=1 ##=1
+cwk	Xenia28	_	%% ((=1 ))=1 <<=1 >>=1
+cwk	Xenia30	_	((=2 ))=2
+cwk	Xenia31	_	<<=1 >>=1
+cwk	Xenia32	_	&& ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Xenia33	_	((=1 ))=1
+cwk	Xenia34	_	<<=1 >>=1 ##=1
+cwk	Xenia35	_	<<=1 >>=1 ##=1
+cwk	Xenia36	_	<<=1 >>=1
+cwk	Xenia38	_	((=1 ))=1
+cwk	Xenia39	_	[[=2 ]]=2 ##=1
+cwk	Xenia40	_	<<=1 >>=1 ##=1
+cwk	XeniaP19	_	@@
+cwk	Doyle1	_	<<=1 >>=1 ##=1
+cwk	Doyle2	_	##=1
+cwk	Doyle3	_	<<=1 >>=1 ##=1
+cwk	Doyle4	_	<<=1 >>=1 ##=1
+cwk	Doyle5	_	[[=3 ]]=3 <<=1 >>=1 ##=1
+cwk	Doyle6	_	((=1 ))=1
+cwk	Doyle7	_	<<=1 >>=1 ##=1
+cwk	Doyle8	_	<<=1 >>=1 ##=1
+cwk	Doyle9	_	<<=1 >>=1 ##=1
+cwk	Doyle11	_	<<=1 >>=1
+cwk	Doyle12	_	<<=1 >>=1 ##=1
+cwk	Doyle13	_	<<=1 >>=1
+cwk	Doyle14	_	<<=1 >>=1 ##=1
+cwk	Doyle16	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	DoyleP13	_	@@
+cwk	Doyle17	_	%% <<=1 >>=1 ##=2
+cwk	Doyle18	_	[[=2 ]]=2
+cwk	Doyle19	_	<<=1 >>=1 ##=1
+cwk	Doyle20	_	&& <<=1 >>=1 ##=1
+cwk	MachStu1alt	_	((=1 ))=1
+cwk	MachStu2	_	((=1 ))=1
+cwk	MachStu4	_	[[=1 ]]=1
+cwk	MachStu5	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MachStu6	_	##=1
+cwk	MachStu7	_	[[=1 ]]=1
+cwk	MachStu10	_	[[=1 ]]=1
+cwk	MachStu11	_	<<=1 >>=1 ##=1
+cwk	MachStu13	_	((=1 ))=1
+cwk	MachStuDebug1	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MachStuDebug2	_	##=1
+cwk	MachStuDebug3	_	<<=1 >>=1
+cwk	MachHau6	_	<<=1 >>=1 ##=1
+cwk	MachHau7	_	<<=1 >>=1 ##=1
+cwk	MachBru2	_	((=2 ))=2
+cwk	MachAnx1	_	<<=1 >>=1 ##=1
+cwk	MachAnx2	_	<<=1 >>=1 ##=1
+cwk	MachAnx4	_	<<=1 >>=1 ##=1
+cwk	MachAnx5	_	<<=1 >>=1
+cwk	MachAnx6	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MachAnx12	_	<<=1 >>=1 ##=1
+cwk	MachAnx13	_	((=1 ))=1
+cwk	MachHell3	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MachHell4	_	<<=1 >>=1 ##=1
+cwk	MachHellP6	_	<<=1 >>=1
+cwk	PeasEnt1	_	<<=1 >>=1
+cwk	PeasEnt2	_	<<=1 >>=1 ##=1
+cwk	PeasEnt3	_	((=2 ))=2 <<=1 >>=1 ##=1
+cwk	PeasEntP4	_	<<=1 >>=1
+cwk	CleanA2	_	<<=1 >>=1 ##=1
+cwk	CleanA3	_	<<=1 >>=1 ##=1
+cwk	CleanA4	_	<<=1 >>=1 ##=1
+cwk	CleanC	_	<<=1 >>=1
+cwk	CleanD1	_	<<=1 >>=1 ##=1
+cwk	CleanD2	_	<<=1 >>=1 ##=1
+cwk	CleanAssay1	_	<<=1 >>=1 ##=1
+cwk	CleanAssay2	_	<<=1 >>=1 ##=1
+cwk	CleanAssay5	_	<<=1 >>=1 ##=1
+cwk	CleanAssay6	_	##=1
+cwk	CleanMiscA	_	<<=1 >>=1 ##=1
+cwk	CleanMiscB	_	<<=1 >>=1 ##=1
+cwk	CleanMiscC	_	<<=1 >>=1
+cwk	CleanMiscD	_	<<=1 >>=1 ##=1
+cwk	CleanMiscE	_	((=2 ))=2 <<=1 >>=1 ##=1
+cwk	CleanMiscF	_	<<=1 >>=1
+cwk	CleanMiscG	_	<<=1 >>=1 ##=1
+cwk	CleanMiscH	_	<<=1 >>=1 ##=1
+cwk	CleanBurnA	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	CleanBurnB	_	<<=1 >>=1 ##=1
+cwk	CleanBurnC	_	<<=1 >>=1 ##=1
+cwk	Huang1	_	<<=1 >>=1
+cwk	Huang2	_	<<=1 >>=1 ##=1
+cwk	Huang3	_	<<=1 >>=1 ##=1
+cwk	Huang5	_	<<=1 >>=1
+cwk	Huang6	_	<<=1 >>=1
+cwk	Huang7	_	[[=1 ]]=1
+cwk	Huang8	_	<<=1 >>=1 ##=1
+cwk	Huang16	_	((=1 ))=1
+cwk	Huang18	_	##=1
+cwk	Huang19	_	((=1 ))=1 ##=1
+cwk	Huang21	_	##=1
+cwk	Huang22	_	[[=1 ]]=1
+cwk	Huang24	_	((=1 ))=1 ##=1
+cwk	Huang25	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Huang26	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Huang27	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Huang28	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Huang29	_	##=1
+cwk	Huang30	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Huang31	_	<<=1 >>=1 ##=1
+cwk	HuangP1	_	<<=1 >>=1
+cwk	HuangP9	_	<<=1 >>=1
+cwk	MilAssay1	_	<<=1 >>=1
+cwk	MilAssay2	_	##=1
+cwk	MilAssay3	_	<<=1 >>=1
+cwk	MilAssay4	_	<<=1 >>=1 ##=1
+cwk	MilAssay5	_	<<=1 >>=1 ##=1
+cwk	MilAssay6	_	<<=1 >>=1 ##=1
+cwk	MilAssay7	_	##=1
+cwk	MilCrooked1	_	<<=1 >>=1
+cwk	MilCrooked4	_	<<=1 >>=1 ##=1
+cwk	MilCrooked5	_	[[=2 ]]=2 ##=1
+cwk	MilCrooked6	_	<<=1 >>=1 ##=1
+cwk	MilCrooked7	_	<<=1 >>=1
+cwk	MilCrooked8	_	((=3 ))=3 <<=1 >>=1 ##=1
+cwk	MilCrookedSucc	_	%% ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MilCrookedFail	_	&& <<=1 >>=1 ##=1
+cwk	MilCrookedPay	_	<<=1 >>=1 ##=1
+cwk	MilCrookedBroke	_	<<=1 >>=1 ##=1
+cwk	MilCrookedP2	_	@@ ##=1
+cwk	MilCrookedP3	_	<<=1 >>=1
+cwk	MilFreeze2	_	[[=1 ]]=1
+cwk	MilRest	_	<<=1 >>=1 ##=1
+cwk	CitAssayB	_	[[=1 ]]=1 ##=1
+cwk	CitBreadA1	_	<<=1 >>=1
+cwk	CitBreadA2	_	((=1 ))=1 ##=1
+cwk	CitBreadA3	_	<<=1 >>=1
+cwk	CitBreadA5	_	##=1
+cwk	CitBreadA8	_	<<=1 >>=1
+cwk	CitBreadA9	_	((=1 ))=1 <<=1 >>=1
+cwk	CitBreadA10	_	((=1 ))=1 <<=1 >>=1
+cwk	CitBreadA12	_	<<=1 >>=1
+cwk	CitBreadAP5	_	<<=1 >>=1
+cwk	CitBreadAP7	_	<<=1 >>=1
+cwk	CitSumA1	_	##=1
+cwk	CitSumB1	_	[[=1 ]]=1
+cwk	CitSumB3	_	[[=2 ]]=2 ##=1
+cwk	CitSumB4	_	<<=1 >>=1 ##=1
+cwk	CitDejaVu2	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	CitProblem1	_	##=1
+cwk	CitProblem2	_	<<=1 >>=1 ##=1
+cwk	CitProblem3	_	<<=1 >>=1 ##=1
+cwk	CitProblem4	_	<<=1 >>=1 ##=1
+cwk	CitProblem5	_	<<=1 >>=1 ##=1
+cwk	CitProblem6	_	##=1
+cwk	CitBoardA1	_	##=1
+cwk	CitBoardA2	_	[[=1 ]]=1 ##=1
+cwk	CitBoardB1	_	<<=1 >>=1 ##=1
+cwk	CitBoardC1	_	<<=1 >>=1 ##=1
+cwk	CitConf1	_	((=1 ))=1 ##=1
+cwk	CitHelpful1	_	[[=1 ]]=1 ##=1
+cwk	CitHelpful2	_	[[=2 ]]=2 ##=1
+cwk	CitOmen1	_	<<=1 >>=1
+cwk	CitOmen3	_	##=1
+cwk	CitStead1	_	<<=1 >>=1 ##=1
+cwk	CitStead3	_	((=2 ))=2
+cwk	CitStead4	_	<<=1 >>=1
+cwk	CitStead5	_	<<=1 >>=1
+cwk	CitScared1	_	<<=1 >>=1 ##=1
+cwk	CitGrateful1	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	CitShame1	_	[[=1 ]]=1
+cwk	CitLadder2	_	((=1 ))=1
+cwk	CitRepair2	_	##=1
+cwk	CitFashionA2	_	((=2 ))=2 ##=1
+cwk	CitFashionB2	_	((=1 ))=1
+cwk	CitKind1	_	<<=1 >>=1 ##=1
+cwk	CitKind2	_	<<=1 >>=1 ##=1
+cwk	CitKind3	_	<<=1 >>=1
+cwk	CitKind5	_	##=1
+cwk	BuskerRep	_	##=1
+cwk	BuskerA1	_	<<=1 >>=1
+cwk	BuskerA2	_	<<=1 >>=1
+cwk	BuskerA3	_	<<=1 >>=1
+cwk	BuskerA4	_	<<=1 >>=1
+cwk	BuskerB1	_	<<=1 >>=1
+cwk	BuskerB2	_	<<=1 >>=1
+cwk	BuskerB3	_	<<=2 >>=2 ##=1
+cwk	BuskerC1	_	<<=1 >>=1
+cwk	BuskerC2	_	<<=1 >>=1
+cwk	BuskerC3	_	<<=1 >>=1
+cwk	BuskerC4	_	<<=1 >>=1
+cwk	BuskerBroke	_	<<=1 >>=1 ##=1
+cwk	CitDoom1	_	##=1
+cwk	Beggar1	_	<<=1 >>=1 ##=1
+cwk	Beggar2	_	<<=1 >>=1
+cwk	Beggar3	_	((=1 ))=1
+cwk	Beggar4	_	<<=1 >>=1
+cwk	Beggar5	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Beggar6	_	<<=1 >>=1 ##=1
+cwk	Beggar8	_	((=1 ))=1
+cwk	Beggar10	_	((=1 ))=1
+cwk	Beggar13	_	<<=1 >>=1
+cwk	Beggar14	_	<<=1 >>=1
+cwk	Beggar15	_	<<=1 >>=1 ##=1
+cwk	BeggarP2	_	((=1 ))=1
+cwk	CitWater1	_	<<=1 >>=1
+cwk	CitWater3	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	CitWater5	_	<<=1 >>=1 ##=1
+cwk	CitPet2	_	<<=1 >>=1 ##=1
+cwk	CitPet3	_	((=1 ))=1
+cwk	SmuggleHintA1	_	[[=2 ]]=2
+cwk	SmuggleHintB1	_	[[=1 ]]=1 ##=1
+cwk	SmuggleHintC2	_	%% [[=1 ]]=1 ##=1
+cwk	SmuggleHintC3	_	&&
+cwk	SmuggleHintCP1	_	@@
+cwk	MachDig1	_	<<=1 >>=1
+cwk	MachDig2	_	[[=1 ]]=1 <<=1 >>=1
+cwk	MachDig3	_	<<=1 >>=1 ##=1
+cwk	MachBeacon1	_	<<=1 >>=1
+cwk	MachBeacon2	_	<<=2 >>=2 ##=1
+cwk	MachBeacon3	_	<<=1 >>=1
+cwk	MachBeacon4	_	<<=1 >>=1
+cwk	MachBeacon5	_	<<=1 >>=1
+cwk	MachBeacon6	_	<<=1 >>=1
+cwk	MachBeacon7	_	<<=1 >>=1
+cwk	MachBeacon8	_	<<=1 >>=1
+cwk	MachBeacon9	_	<<=1 >>=1 ##=1
+cwk	MachBeacon10	_	<<=1 >>=1
+cwk	MachBeacon11	_	<<=1 >>=1
+cwk	MachBeacon12	_	((=1 ))=1 <<=1 >>=1
+cwk	MachBeacon13	_	<<=1 >>=1 ##=1
+cwk	MachBeacon13b	_	[[=1 ]]=1 <<=1 >>=1
+cwk	MachBeacon14	_	[[=3 ]]=3 ((=1 ))=1 <<=3 >>=3 ##=1
+cwk	MachBeacon15	_	<<=1 >>=1
+cwk	MachBeacon16	_	[[=1 ]]=1 <<=2 >>=2
+cwk	MachBeacon17	_	<<=2 >>=2 ##=1
+cwk	MachBeacon18	_	<<=1 >>=1 ##=1
+cwk	MachBeacon19	_	<<=1 >>=1 ##=1
+cwk	MachBeacon20	_	((=1 ))=1 <<=2 >>=2
+cwk	MachBeacon21	_	[[=3 ]]=3 <<=4 >>=4
+cwk	MachBeacon22	_	<<=1 >>=1
+cwk	MachBeacon23	_	<<=1 >>=1
+cwk	MachBeaconDebug1	_	<<=1 >>=1
+cwk	MachBeaconDebug2	_	<<=1 >>=1
+cwk	MachBeaconDebug3	_	<<=1 >>=1
+cwk	SunilA1	_	<<=1 >>=1 ##=1
+cwk	SunilA2	_	[[=1 ]]=1
+cwk	SunilA4	_	<<=1 >>=1
+cwk	SunilA5	_	[[=3 ]]=3
+cwk	SunilA6	_	##=1
+cwk	SunilA7	_	%% <<=1 >>=1 ##=1
+cwk	SunilA8	_	&& <<=2 >>=2 ##=1
+cwk	SunilAP5	_	@@
+cwk	SunilB3	_	<<=1 >>=1
+cwk	SunilB4	_	<<=1 >>=1
+cwk	SunilB5	_	((=1 ))=1 ##=1
+cwk	SunilB6	_	##=1
+cwk	SunilC2	_	((=1 ))=1
+cwk	SunilC3b	_	<<=1 >>=1 ##=1
+cwk	SunilC11	_	[[=2 ]]=2
+cwk	SunilC14	_	[[=2 ]]=2 ##=1
+cwk	SunilC16	_	[[=1 ]]=1
+cwk	SunilC22	_	<<=1 >>=1
+cwk	SunilC25	_	((=1 ))=1
+cwk	SunilC26	_	[[=1 ]]=1
+cwk	SunilC27	_	((=1 ))=1
+cwk	SunilC29	_	((=1 ))=1
+cwk	SunilC30	_	##=1
+cwk	SunilC30b	_	[[=1 ]]=1 ##=1
+cwk	SunilC31	_	[[=1 ]]=1
+cwk	SunilC32	_	[[=2 ]]=2
+cwk	SunilC34	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SunilC34b	_	<<=1 >>=1
+cwk	SunilC35	_	<<=1 >>=1
+cwk	SunilC37	_	##=1
+cwk	SunilC39	_	[[=1 ]]=1
+cwk	SunilC41	_	%%
+cwk	SunilC42	_	&&
+cwk	SunilC45	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SunilC46	_	[[=1 ]]=1
+cwk	SunilC48	_	((=1 ))=1
+cwk	SunilC51	_	<<=1 >>=1 ##=1
+cwk	SunilC53	_	<<=2 >>=2 ##=1
+cwk	SunilC56	_	<<=1 >>=1 ##=1
+cwk	SunilC58b	_	<<=1 >>=1 ##=1
+cwk	SunilC59	_	<<=1 >>=1 ##=1
+cwk	SunilC60	_	<<=1 >>=1 ##=1
+cwk	SunilC61	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SunilC61b	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SunilC63	_	<<=1 >>=1 ##=1
+cwk	SunilC67	_	[[=1 ]]=1
+cwk	SunilC67b	_	[[=1 ]]=1
+cwk	SunilC70	_	%%
+cwk	SunilC73	_	&& <<=1 >>=1
+cwk	SunilC74	_	((=1 ))=1
+cwk	SunilC77	_	<<=1 >>=1 ##=1
+cwk	SunilC78	_	((=1 ))=1
+cwk	SunilDebug1	_	[[=1 ]]=1 ##=1
+cwk	SunilCP16	_	((=1 ))=1
+cwk	SunilCP25	_	@@
+cwk	SunilCP28	_	@@
+cwk	SunilCP46	_	@@
+cwk	SunilD1	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SunilD2	_	((=1 ))=1 <<=1 >>=1
+cwk	SunilD3	_	<<=2 >>=2 ##=1
+cwk	SunilD4	_	<<=1 >>=1
+cwk	KingARep	_	[[=2 ]]=2 ##=1
+cwk	KingA1	_	((=1 ))=1 <<=1 >>=1
+cwk	KingA2	_	<<=1 >>=1
+cwk	KingA3	_	<<=2 >>=2 ##=1
+cwk	KingA4	_	~~ ##=2
+cwk	KingA5	_	[[=1 ]]=1 ##=1
+cwk	KingA6	_	{Courtesy}
+cwk	KingA7	_	[[=3 ]]=3 ##=2 {Orison} {Rune}
+cwk	KingA8	_	{{=1 }}=1
+cwk	KingA9	_	<<=1 >>=1
+cwk	KingA10	_	[[=1 ]]=1 ##=1
+cwk	KingA11	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+cwk	KingA12	_	[[=4 ]]=4 ##=1
+cwk	KingA13	_	[[=4 ]]=4 ##=1
+cwk	KingA15	_	[[=1 ]]=1
+cwk	KingA16	_	[[=1 ]]=1
+cwk	KingA17	_	{{=1 }}=1
+cwk	KingA18	_	<<=1 >>=1 ##=1
+cwk	KingA19	_	[[=2 ]]=2
+cwk	KingA20	_	[[=1 ]]=1 ##=1
+cwk	KingA21	_	[[=1 ]]=1
+cwk	KingA23	_	[[=4 ]]=4 ##=1
+cwk	KingA24	_	[[=3 ]]=3 ##=1
+cwk	KingA25	_	&& <<=1 >>=1
+cwk	KingA27	_	{{=1 }}=1
+cwk	KingA28	_	<<=1 >>=1
+cwk	KingA28b	_	[[=2 ]]=2
+cwk	KingA29	_	[[=1 ]]=1
+cwk	KingA30	_	##=3
+cwk	KingA31	_	[[=2 ]]=2
+cwk	KingA32	_	[[=2 ]]=2
+cwk	KingA34	_	[[=2 ]]=2 ##=1
+cwk	KingA35	_	{{=1 }}=1
+cwk	KingAP19	_	@@
+cwk	KingB1	_	<<=1 >>=1
+cwk	KingB2	_	<<=1 >>=1
+cwk	KingB3	_	((=1 ))=1 <<=1 >>=1
+cwk	KingB4	_	[[=1 ]]=1
+cwk	KingB4b	_	[[=1 ]]=1
+cwk	KingB5	_	[[=1 ]]=1 ##=2
+cwk	KingB6	_	[[=1 ]]=1 ##=1
+cwk	KingB7	_	<<=1 >>=1 ##=1
+cwk	KingB8	_	[[=1 ]]=1 ##=4
+cwk	KingB9	_	##=4
+cwk	KingB10	_	##=4
+cwk	KingB11	_	[[=6 ]]=6 ##=1
+cwk	KingB12	_	[[=3 ]]=3
+cwk	KingB13	_	[[=3 ]]=3 ((=1 ))=1 ##=1
+cwk	KingB14	_	[[=1 ]]=1
+cwk	KingB16	_	[[=1 ]]=1
+cwk	KingB18	_	[[=1 ]]=1
+cwk	KingB19	_	[[=4 ]]=4 <<=1 >>=1 ##=1
+cwk	KingB20	_	[[=4 ]]=4
+cwk	KingB21	_	[[=2 ]]=2
+cwk	KingB22	_	[[=1 ]]=1
+cwk	KingB23	_	[[=1 ]]=1 ##=1
+cwk	KingB24	_	[[=1 ]]=1
+cwk	KingB25	_	[[=2 ]]=2 <<=1 >>=1 ##=2
+cwk	KingB26	_	[[=2 ]]=2
+cwk	KingB27	_	[[=1 ]]=1
+cwk	KingB28	_	<<=1 >>=1 ##=1
+cwk	KingB31	_	[[=2 ]]=2
+cwk	KingB32	_	[[=2 ]]=2
+cwk	KingB33	_	[[=1 ]]=1 ##=1
+cwk	KingB35	_	[[=2 ]]=2
+cwk	KingB36	_	[[=2 ]]=2
+cwk	KingB37	_	[[=2 ]]=2 <<=1 >>=1 ##=2
+cwk	KingB38	_	<<=1 >>=1
+cwk	KingB39	_	[[=1 ]]=1 ##=1
+cwk	KingB40	_	<<=2 >>=2 ##=1
+cwk	KingB40b	_	<<=1 >>=1 ##=1
+cwk	KingB41	_	[[=1 ]]=1 ##=1
+cwk	KingB42	_	[[=2 ]]=2
+cwk	KingB43	_	[[=1 ]]=1
+cwk	KingB44	_	<<=1 >>=1
+cwk	KingB45	_	<<=1 >>=1
+cwk	KingB46	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	KingB47	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	KingB48	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	KingB49	_	<<=1 >>=1
+cwk	KingB49b	_	[[=3 ]]=3
+cwk	KingB50	_	[[=2 ]]=2 <<=1 >>=1 ##=2
+cwk	KingB51	_	<<=1 >>=1
+cwk	KingB51b	_	[[=1 ]]=1
+cwk	KingB52	_	[[=1 ]]=1
+cwk	KingB53	_	[[=1 ]]=1
+cwk	KingB54	_	[[=2 ]]=2
+cwk	KingB54b	_	[[=1 ]]=1
+cwk	KingB55	_	[[=2 ]]=2
+cwk	KingB56	_	[[=3 ]]=3
+cwk	KingB57	_	[[=1 ]]=1
+cwk	KingB58	_	[[=1 ]]=1
+cwk	KingB59	_	[[=2 ]]=2
+cwk	KingB60	_	[[=2 ]]=2
+cwk	KingB61	_	[[=1 ]]=1 ##=1
+cwk	KingB62	_	[[=1 ]]=1
+cwk	KingBP2	_	<<=1 >>=1
+cwk	KingBP17	_	<<=1 >>=1
+cwk	KingBP26	_	<<=1 >>=1
+cwk	KingBP30	_	<<=1 >>=1
+cwk	KingBP31	_	<<=1 >>=1
+cwk	KingBP33	_	<<=1 >>=1
+cwk	KingBP34	_	<<=1 >>=1
+cwk	KingBP36	_	<<=1 >>=1
+cwk	KingBP37	_	<<=1 >>=1
+cwk	KingBP39	_	<<=1 >>=1
+cwk	KingBP40	_	<<=1 >>=1
+cwk	KingBP46	_	((=1 ))=1
+cwk	KingDebug1	_	[[=2 ]]=2 ##=1
+cwk	KingDebug2	_	[[=2 ]]=2 ##=1
+cwk	KingDebug3	_	[[=1 ]]=1
+cwk	PocketNote1	_	[[=1 ]]=1 <<=3 >>=2 ##=1
+cwk	PocketNote2	_	<<=1 >>=1 ##=1
+cwk	PocketNote3	_	[[=4 ]]=4 ##=2
+cwk	AphraA1	_	<<=1 >>=1
+cwk	AphraA1Rep	_	<<=1 >>=1
+cwk	AphraA2	_	<<=1 >>=1 ##=1
+cwk	AphraA3	_	<<=1 >>=1
+cwk	AphraA5	_	<<=1 >>=1 ##=1
+cwk	AphraA6	_	[[=2 ]]=2 ((=1 ))=1
+cwk	AphraA8	_	((=1 ))=1
+cwk	AphraA11	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraA13	_	((=2 ))=2
+cwk	AphraA14	_	((=1 ))=1 <<=1 >>=1
+cwk	AphraA15	_	<<=1 >>=1
+cwk	AphraA16	_	<<=1 >>=1
+cwk	AphraA17	_	((=1 ))=1 <<=1 >>=1
+cwk	AphraA18	_	<<=1 >>=1 ##=2
+cwk	AphraA19	_	((=1 ))=1
+cwk	AphraA20	_	##=1
+cwk	AphraA21	_	<<=1 >>=1 ##=1
+cwk	AphraA22	_	##=1
+cwk	AphraA24	_	[[=1 ]]=1 ((=2 ))=2 ##=1
+cwk	AphraA26	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraA27	_	((=1 ))=1
+cwk	AphraA28	_	((=1 ))=1 <<=1 >>=1
+cwk	AphraA29	_	((=2 ))=2
+cwk	AphraA30	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraA31	_	[[=2 ]]=2 ##=1
+cwk	AphraA32	_	<<=1 >>=1
+cwk	AphraA33	_	[[=1 ]]=1
+cwk	AphraA33b	_	((=1 ))=1
+cwk	AphraA34	_	((=1 ))=1 ##=1
+cwk	AphraA35	_	<<=1 >>=1
+cwk	AphraA36	_	<<=1 >>=1
+cwk	AphraAP29	_	<<=1 >>=1
+cwk	AphraB1	_	<<=1 >>=1 ##=1
+cwk	AphraB3	_	<<=1 >>=1 ##=1
+cwk	AphraB7	_	((=1 ))=1
+cwk	AphraB9	_	((=1 ))=1
+cwk	AphraB10	_	((=1 ))=1 ##=1
+cwk	AphraB12	_	##=1
+cwk	AphraB15	_	<<=1 >>=1
+cwk	AphraB16	_	((=1 ))=1
+cwk	AphraB18	_	((=2 ))=2
+cwk	AphraB19	_	<<=1 >>=1
+cwk	AphraB21	_	<<=1 >>=1
+cwk	AphraB22	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+cwk	AphraB25	_	<<=1 >>=1
+cwk	AphraB26	_	<<=1 >>=1
+cwk	AphraB27	_	<<=1 >>=1 ##=1
+cwk	AphraC1	_	<<=1 >>=1
+cwk	AphraC2	_	##=1
+cwk	AphraC3	_	((=1 ))=1
+cwk	AphraC4	_	<<=1 >>=1 ##=1
+cwk	AphraC6	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraC9	_	[[=1 ]]=1
+cwk	AphraC10	_	<<=1 >>=1
+cwk	AphraC11	_	<<=1 >>=1
+cwk	AphraC12	_	[[=1 ]]=1
+cwk	AphraC12b	_	##=1
+cwk	AphraC13	_	[[=2 ]]=2
+cwk	AphraC13b	_	((=2 ))=2
+cwk	AphraC14	_	((=1 ))=1 ##=1
+cwk	AphraC19	_	##=1
+cwk	AphraC20	_	((=1 ))=1
+cwk	AphraC23	_	##=1
+cwk	AphraC26	_	<<=1 >>=1
+cwk	AphraC27	_	<<=1 >>=1 ##=1
+cwk	AphraC28	_	[[=1 ]]=1 ##=1
+cwk	AphraC29	_	[[=2 ]]=2 ##=1
+cwk	AphraC30	_	<<=1 >>=1 ##=1
+cwk	AphraC32	_	<<=1 >>=1
+cwk	AphraC33	_	[[=2 ]]=2
+cwk	AphraC34	_	((=1 ))=1 <<=1 >>=1 ##=2
+cwk	AphraC35	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraC36	_	<<=1 >>=1 ##=1
+cwk	AphraC37b	_	&& <<=1 >>=1
+cwk	AphraC37	_	%% <<=1 >>=1
+cwk	AphraC39	_	[[=2 ]]=2 ##=1
+cwk	AphraC39b	_	[[=1 ]]=1 ##=1
+cwk	AphraC39c	_	[[=1 ]]=1
+cwk	AphraC40	_	##=1
+cwk	AphraC41	_	[[=1 ]]=1 ##=1
+cwk	AphraC43	_	[[=2 ]]=2
+cwk	AphraC47	_	((=1 ))=1
+cwk	AphraC48	_	((=2 ))=2 <<=1 >>=1 ##=1
+cwk	AphraC51	_	[[=1 ]]=1
+cwk	AphraC53	_	<<=1 >>=1 ##=1
+cwk	AphraC54	_	[[=2 ]]=2
+cwk	AphraC58	_	((=1 ))=1
+cwk	AphraC58b	_	[[=1 ]]=1
+cwk	AphraC60	_	[[=2 ]]=2 ((=1 ))=1
+cwk	AphraC61	_	[[=1 ]]=1
+cwk	AphraC62	_	<<=1 >>=1
+cwk	AphraC63	_	<<=1 >>=1
+cwk	AphraC64	_	((=1 ))=1
+cwk	AphraC65	_	((=1 ))=1
+cwk	AphraC66	_	((=1 ))=1
+cwk	AphraC67	_	<<=1 >>=1
+cwk	AphraC69	_	<<=1 >>=1 ##=1
+cwk	AphraC72	_	[[=2 ]]=2
+cwk	AphraC73	_	##=1
+cwk	AphraC75	_	##=1
+cwk	AphraC78	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraC83	_	<<=1 >>=1
+cwk	AphraC88	_	((=1 ))=1
+cwk	AphraC100	_	<<=1 >>=1
+cwk	AphraC102	_	<<=1 >>=1
+cwk	AphraC103	_	((=1 ))=1
+cwk	AphraC104	_	<<=1 >>=1
+cwk	AphraC105	_	((=2 ))=2
+cwk	AphraC106	_	##=1
+cwk	AphraC108	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraC110	_	<<=1 >>=1 ##=1
+cwk	AphraC113	_	<<=1 >>=1
+cwk	AphraC114	_	<<=1 >>=1 ##=1
+cwk	AphraC115	_	((=1 ))=1
+cwk	AphraDebug1	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraDebug3	_	##=1
+cwk	AphraCP1	_	<<=1 >>=1
+cwk	AphraCP3	_	<<=1 >>=1
+cwk	AphraCP11	_	<<=1 >>=1
+cwk	AphraCP23	_	<<=1 >>=1
+cwk	AphraCP29	_	@@
+cwk	AphraCP32	_	((=1 ))=1
+cwk	AphraCP34	_	<<=1 >>=1
+cwk	AphraCP74	_	<<=1 >>=1
+cwk	AphraD1	_	<<=1 >>=1 ##=1
+cwk	AphraD2	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraD3	_	##=1
+cwk	AphraD4	_	<<=1 >>=1
+cwk	AphraD4b	_	<<=1 >>=1 ##=1
+cwk	AphraD5	_	<<=1 >>=1
+cwk	AphraD6	_	%% <<=1 >>=1
+cwk	AphraD7	_	&& <<=1 >>=1 ##=1
+cwk	AphraD8	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraD9	_	[[=1 ]]=1
+cwk	AphraD13	_	<<=1 >>=1 ##=2
+cwk	AphraD14	_	<<=1 >>=1 ##=1
+cwk	AphraD15	_	<<=1 >>=1 ##=1
+cwk	AphraD17	_	<<=1 >>=1
+cwk	AphraD21	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraD23	_	%%
+cwk	AphraD24	_	<<=1 >>=1 ##=1
+cwk	AphraD25	_	&& <<=1 >>=1 ##=1
+cwk	AphraD26	_	<<=1 >>=1 ##=1
+cwk	AphraD28	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	AphraD30	_	((=1 ))=1
+cwk	AphraD31	_	<<=1 >>=1 ##=1
+cwk	AphraD32	_	<<=1 >>=1
+cwk	AphraDP3	_	@@ <<=1 >>=1
+cwk	AphraDP16	_	@@
+cwk	AphraDP16R	_	@@
+cwk	AphraDP20	_	<<=1 >>=1
+cwk	AphraDP24	_	<<=1 >>=1
+cwk	Mirrorworld1	_	<<=2 >>=2 ##=1
+cwk	Mirrorworld2	_	<<=1 >>=1
+cwk	Mirrorworld3	_	<<=1 >>=1
+cwk	Mirrorworld4	_	<<=1 >>=1
+cwk	Mirrorworld5	_	<<=1 >>=1
+cwk	Mirrorworld5R	_	<<=1 >>=1
+cwk	Mirrorworld6	_	<<=1 >>=1
+cwk	Mirrorworld7	_	<<=1 >>=1
+cwk	Mirrorworld8	_	<<=1 >>=1
+cwk	Mirrorworld9	_	<<=1 >>=1
+cwk	Mirrorworld10	_	<<=1 >>=1
+cwk	Mirrorworld11	_	<<=1 >>=1
+cwk	Mirrorworld12	_	<<=1 >>=1
+cwk	Mirrorworld13	_	<<=1 >>=1
+cwk	Mirrorworld14	_	<<=1 >>=1
+cwk	Mirrorworld15	_	<<=1 >>=1
+cwk	Mirrorworld16	_	<<=1 >>=1
+cwk	Mirrorworld17	_	<<=1 >>=1
+cwk	MirrorworldP1	_	<<=1 >>=1
+cwk	MirrorworldP1b	_	<<=1 >>=1
+cwk	MirrorworldP2	_	<<=1 >>=1
+cwk	MirrorworldP4	_	<<=1 >>=1
+cwk	MirrorworldP5	_	<<=1 >>=1
+cwk	MirrorworldP6	_	<<=1 >>=1
+cwk	Arms1	_	<<=2 >>=2 ##=1
+cwk	Arms2	_	<<=1 >>=1 ##=1
+cwk	Arms3	_	<<=1 >>=1 ##=1
+cwk	Arms4	_	<<=1 >>=1
+cwk	Arms5	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Arms6	_	<<=1 >>=1 ##=1
+cwk	Arms7	_	<<=1 >>=1 ##=1
+cwk	Arms8	_	<<=1 >>=1
+cwk	Arms9	_	<<=1 >>=1
+cwk	Arms10	_	<<=1 >>=1
+cwk	Arms16	_	<<=1 >>=1 ##=1
+cwk	Arms18	_	[[=2 ]]=2
+cwk	Tailor1	_	((=4 ))=4 <<=1 >>=1 ##=1
+cwk	Tailor2	_	<<=1 >>=1 ##=1
+cwk	Tailor3	_	[[=1 ]]=1 ((=1 ))=1
+cwk	Tailor4	_	<<=1 >>=1 ##=1
+cwk	Tailor9	_	[[=2 ]]=2
+cwk	Tailor10	_	((=1 ))=1
+cwk	Tailor11	_	<<=1 >>=1 ##=1
+cwk	Tailor13	_	<<=1 >>=1
+cwk	CitPonderA1	_	<<=1 >>=1 ##=1
+cwk	CitPonderA2	_	((=1 ))=1
+cwk	CitPonderB	_	<<=1 >>=1 ##=1
+cwk	WaitingA1	_	<<=1 >>=1
+cwk	WaitingA2	_	<<=1 >>=1
+cwk	WaitingB1	_	[[=1 ]]=1 ##=1
+cwk	WaitingB1alt	_	[[=1 ]]=1 ##=1
+cwk	WaitingC1	_	<<=1 >>=1
+cwk	WaitingD1	_	##=1
+cwk	WaitArgue1	_	<<=1 >>=1 ##=1
+cwk	WaitMil1	_	<<=1 >>=1 ##=1
+cwk	WaitMil2	_	<<=1 >>=1 ##=1
+cwk	FactorClerk1	_	##=1
+cwk	Kaur1	_	<<=1 >>=1 ##=1
+cwk	Kaur2	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Kaur3	_	&& <<=1 >>=1
+cwk	Kaur4	_	%% [[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Kaur6	_	((=2 ))=2
+cwk	Kaur9	_	<<=1 >>=1 ##=1
+cwk	Kaur10	_	##=1
+cwk	Kaur13	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Kaur14	_	<<=1 >>=1 ##=1
+cwk	KaurP3	_	@@
+cwk	KaurP6	_	@@
+cwk	SummonTout1	_	<<=1 >>=1 ##=1
+cwk	SummonTout3	_	<<=1 >>=1 ##=1
+cwk	SummonTout4	_	##=1
+cwk	SummonTout6	_	((=1 ))=1
+cwk	SummonTout9	_	[[=2 ]]=2 ##=1
+cwk	SummonTout11	_	((=1 ))=1
+cwk	SummonTout12	_	[[=1 ]]=1
+cwk	SummonTout13	_	&&
+cwk	SummonTout14	_	%% ((=1 ))=1
+cwk	SummonToutP11	_	<<=1 >>=1
+cwk	SummonToutP12	_	@@
+cwk	SummonToutP16	_	[[=1 ]]=1
+cwk	FurtiveTrader1	_	<<=1 >>=1 ##=1
+cwk	Lascaux1	_	((=1 ))=1
+cwk	Lascaux2	_	<<=1 >>=1
+cwk	Lascaux3	_	<<=1 >>=1 ##=1
+cwk	Lascaux4	_	[[=1 ]]=1
+cwk	Lascaux5	_	<<=1 >>=1
+cwk	Lascaux6	_	((=1 ))=1
+cwk	Lascaux8	_	((=1 ))=1
+cwk	Lascaux10	_	((=1 ))=1
+cwk	Lascaux12	_	<<=1 >>=1 ##=1
+cwk	Mac3	_	<<=1 >>=1 ##=1
+cwk	Mac4	_	<<=1 >>=1 ##=1
+cwk	Mac6	_	((=1 ))=1
+cwk	Mac7	_	<<=1 >>=1 ##=1
+cwk	Mac10	_	<<=1 >>=1 ##=1
+cwk	Mac11	_	[[=1 ]]=1
+cwk	Mac12	_	[[=1 ]]=1
+cwk	Mac15	_	<<=1 >>=1 ##=1
+cwk	Mac16	_	<<=1 >>=1 ##=1
+cwk	Mac17	_	##=1
+cwk	Mac18	_	((=1 ))=1
+cwk	Mac19	_	((=1 ))=1
+cwk	Mac22	_	&&
+cwk	Mac23	_	%% <<=1 >>=1 ##=1
+cwk	MacP12	_	<<=1 >>=1
+cwk	MacP13	_	@@ [[=1 ]]=1
+cwk	WrkrObsessive1	_	<<=1 >>=1 ##=1
+cwk	WrkrObsessive4	_	<<=1 >>=1 ##=1
+cwk	WrkrObsessive5	_	((=1 ))=1
+cwk	WrkrObsessive9	_	<<=1 >>=1 ##=1
+cwk	WrkrShout1	_	<<=1 >>=1 ##=1
+cwk	WrkrShout4	_	<<=1 >>=1 ##=1
+cwk	WrkrMaudlin1	_	<<=1 >>=1 ##=1
+cwk	WrkrMaudlin2	_	<<=1 >>=1
+cwk	WrkrMaudlin5	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	WrkrMaudlin7	_	<<=1 >>=1 ##=1
+cwk	WrkrMaudlin11	_	<<=1 >>=1 ##=1
+cwk	WrkrMaudlin12	_	##=1
+cwk	WrkrMaudlin12alt	_	##=1
+cwk	WrkrMaudlin15	_	<<=1 >>=1 ##=1
+cwk	WrkrMaudlin17	_	<<=1 >>=1 ##=1
+cwk	WrkrMaudlinP6	_	<<=1 >>=1
+cwk	Sage1	_	##=1
+cwk	Sage3	_	<<=1 >>=1 ##=1
+cwk	Sage4	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+cwk	Sage5	_	((=1 ))=1 ##=1
+cwk	Sage6	_	<<=1 >>=1 ##=1
+cwk	Sage7	_	##=1
+cwk	Sage8	_	<<=1 >>=1 ##=1
+cwk	Sage9	_	((=1 ))=1
+cwk	Sage10	_	<<=1 >>=1
+cwk	Sage11	_	#=1
+cwk	Sage13	_	<<=1 >>=1 ##=1
+cwk	Sage14	_	<<=1 >>=1 ##=1
+cwk	Sage15	_	<<=1 >>=1 ##=1
+cwk	Sage16	_	<<=1 >>=1 ##=1
+cwk	Sage17	_	<<=1 >>=1 ##=1
+cwk	Sage18	_	<<=1 >>=1
+cwk	Sage19	_	<<=2 >>=1 ##=1
+cwk	Sage20	_	<<=1 >>=1
+cwk	Sage21	_	<<=1 >>=1
+cwk	Sage22	_	<<=1 >>=1
+cwk	Sage23	_	##=1
+cwk	Sage24	_	#=1
+cwk	Sage25	_	##=1
+cwk	Sage28	_	[[=1 ]]=1 ##=1
+cwk	Sage29	_	[[=1 ]]=1 ##=1
+cwk	Sage30	_	##=1
+cwk	Sage31	_	[[=1 ]]=1 ##=1
+cwk	Sage32	_	((=1 ))=1
+cwk	Sage33	_	##=1
+cwk	Sage37	_	##=1
+cwk	Sage38	_	##=1
+cwk	SageP3	_	((=1 ))=1 <<=1 >>=1
+cwk	SageP11	_	<<=1 >>=1
+cwk	SageP14	_	((=1 ))=1
+cwk	CitLimbo2	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+cwk	CitLimbo4	_	##=1
+cwk	PeasDevout1	_	<<=1 >>=1 ##=1
+cwk	PeasDevout2	_	<<=1 >>=1 ##=1
+cwk	PeasDevout3	_	<<=1 >>=1 ##=1
+cwk	PeasDevout4	_	((=1 ))=1 <<=1 >>=1
+cwk	PeasDevout5	_	<<=1 >>=1
+cwk	PeasDevout6	_	[[=1 ]]=1
+cwk	PeasDevout7	_	[[=1 ]]=1 ##=1
+cwk	PeasDevout8	_	##=1
+cwk	PeasDevout10	_	##=1
+cwk	PeasDevout11	_	##=1
+cwk	PeasDevoutAphra	_	##=1
+cwk	PeasDevoutReza	_	##=1
+cwk	Yod1	_	<<=1 >>=1
+cwk	Yod2	_	##=1
+cwk	Yod3	_	<<=1 >>=1 ##=1
+cwk	Yod4	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yod5	_	<<=1 >>=1 ##=1
+cwk	Yod6	_	##=1
+cwk	Yod8	_	<<=1 >>=1
+cwk	Yod9	_	[[=1 ]]=1
+cwk	Yod11	_	##=1
+cwk	Yod13alt	_	##=1
+cwk	Yod14	_	<<=1 >>=1 ##=1
+cwk	Yod15	_	<<=1 >>=1 ##=1
+cwk	Yod16	_	<<=1 >>=1 ##=1
+cwk	Yod17	_	##=1
+cwk	Yod17alt	_	##=1
+cwk	Yod19	_	<<=1 >>=1
+cwk	Myrmidon1	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Myrmidon2	_	[[=1 ]]=1 ##=1
+cwk	Myrmidon3	_	[[=2 ]]=2 ##=1
+cwk	MilMyrmidon2	_	[[=1 ]]=1
+cwk	MilMyrmidon3	_	<<=1 >>=1
+cwk	OlegA1	_	<<=1 >>=1 ##=1
+cwk	OlegA2	_	<<=1 >>=1
+cwk	OlegA3	_	<<=2 >>=2 ##=1
+cwk	OlegA4	_	<<=1 >>=1
+cwk	OlegA5	_	<<=1 >>=1
+cwk	OlegA6	_	<<=1 >>=1 ##=1
+cwk	OlegA10	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+cwk	OlegA11	_	<<=1 >>=1
+cwk	OlegA12	_	<<=1 >>=1
+cwk	OlegA18	_	<<=1 >>=1 ##=1
+cwk	OlegA24	_	<<=1 >>=1 ##=1
+cwk	OlegA25	_	&& <<=1 >>=1
+cwk	OlegA26	_	##=1
+cwk	OlegA27	_	<<=1 >>=1
+cwk	OlegA28	_	%% <<=1 >>=1
+cwk	OlegA29	_	<<=1 >>=1 ##=1
+cwk	OlegA30	_	<<=1 >>=1 ##=1
+cwk	OlegA33	_	[[=2 ]]=2
+cwk	OlegA34	_	((=2 ))=2
+cwk	OlegA35	_	((=1 ))=1
+cwk	OlegA36	_	<<=1 >>=1 ##=1
+cwk	OlegA38	_	<<=1 >>=1 ##=1
+cwk	OlegAP1	_	<<=1 >>=1
+cwk	OlegAP14	_	((=1 ))=1
+cwk	OlegAP26	_	<<=1 >>=1
+cwk	OlegAP27	_	@@
+cwk	OlegAP29	_	((=1 ))=1
+cwk	OlegAP39	_	<<=1 >>=1
+cwk	Border2	_	[[=1 ]]=1 ##=1
+cwk	Border3	_	[[=1 ]]=1 ##=1
+cwk	BorderP1	_	<<=1 >>=1
+cwk	BorderP2	_	<<=1 >>=1
+cwk	MikhailPre0	_	<<=1 >>=1
+cwk	MikhailPre4	_	<<=1 >>=1 ##=1
+cwk	MikhailPre8	_	[[=2 ]]=2
+cwk	MikhailPre9A	_	[[=1 ]]=1
+cwk	MikhailPre11A	_	##=1
+cwk	MikhailPre9B	_	[[=1 ]]=1
+cwk	MikhailPre11B	_	##=1
+cwk	MikhailPre14	_	##=3
+cwk	MikhailPre15	_	##=1
+cwk	MikhailPre21A	_	((=1 ))=1
+cwk	MikhailPre21B	_	((=1 ))=1
+cwk	MikhailPre21	_	((=1 ))=1
+cwk	MikhailPre23B	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MikhailPre24A	_	##=1
+cwk	MikhailPre24B	_	##=1
+cwk	MikhailPre25B	_	<<=1 >>=1 ##=1
+cwk	MikhailPre26A	_	[[=1 ]]=1
+cwk	MikhailPre27B	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+cwk	MikhailPre29A	_	[[=1 ]]=1
+cwk	MikhailPre29B	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MikhailPre30	_	<<=1 >>=1 ##=1
+cwk	MikhailPre32	_	%% <<=1 >>=1 ##=1
+cwk	MikhailPre33	_	&& [[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	MikhailPre34	_	<<=1 >>=1 ##=1
+cwk	MikhailPre38	_	##=1
+cwk	MikhailPre39	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+cwk	MikhailPre44	_	[[=2 ]]=2
+cwk	MikhailPre50	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MikhailPre51	_	##=1
+cwk	MikhailPre53	_	##=1
+cwk	MikhailPre54	_	##=1
+cwk	MikhailPre56	_	<<=1 >>=1 ##=1
+cwk	MikhailPre57	_	%% <<=1 >>=1
+cwk	MikhailPre58	_	&& <<=1 >>=1
+cwk	MikhailPre59	_	<<=1 >>=1
+cwk	MikhailPre61	_	[[=2 ]]=2
+cwk	MikhailPre62	_	[[=2 ]]=2 ##=1
+cwk	MikhailPre64	_	<<=1 >>=1 ##=1
+cwk	MikhailPre65	_	%% ((=1 ))=1 <<=1 >>=1
+cwk	MikhailPre66	_	##=1
+cwk	MikhailPre68	_	&& <<=1 >>=1
+cwk	MikhailPre69	_	<<=1 >>=1 ##=1
+cwk	MikhailPre70	_	[[=1 ]]=1
+cwk	MikhailPre71	_	>>=1 ##=1
+cwk	MikhailPre72	_	##=1
+cwk	MikhailPre75	_	<<=1 >>=1 ##=1
+cwk	MikhailPre76	_	##=1
+cwk	MikhailPre77	_	##=1
+cwk	MikhailPre78	_	[[=1 ]]=1 ##=1
+cwk	MikhailPreP33	_	@@
+cwk	MikhailPreP54	_	@@ <<=1 >>=1
+cwk	MikhailPreP55	_	<<=1 >>=1
+cwk	MikhailPreP56	_	<<=1 >>=1
+cwk	MikhailPreP57	_	<<=2 >>=2 ##=1
+cwk	MikhailPreP62	_	@@
+cwk	MikhailMidA	_	<<=1 >>=1 ##=1
+cwk	MikhailMidB	_	<<=1 >>=1 ##=1
+cwk	MikhailPostB1	_	<<=1 >>=1 ##=1
+cwk	MikhailPostB2	_	<<=1 >>=1 ##=1
+cwk	MikhailPostA3	_	((=2 ))=2
+cwk	MikhailPostA4	_	<<=1 >>=1
+cwk	MikhailPostA5	_	[[=2 ]]=2 ##=1
+cwk	MikhailPostA6	_	((=2 ))=2
+cwk	MikhailPostA9	_	[[=1 ]]=1
+cwk	SkiffCrew	_	((=1 ))=1 ##=1
+cwk	SkiffCwkA3	_	##=1
+cwk	SkiffCwkB1	_	[[=1 ]]=1 ##=1
+cwk	SkiffCwkB2	_	[[=1 ]]=1 ##=1
+cwk	SkiffCwkB3	_	((=1 ))=1 ##=1
+cwk	SkiffCwkB6	_	((=1 ))=1 ##=1
+cwk	SkiffCwkB9	_	[[=1 ]]=1 ##=1
+cwk	SkiffUnA1	_	<<=1 >>=1
+cwk	SkiffUnA2	_	<<=1 >>=1 ##=1
+cwk	SkiffUnAP2	_	<<=1 >>=1
+cwk	Horace1	_	<<=1 >>=1
+cwk	Horace2	_	<<=1 >>=1 ##=1
+cwk	Horace3	_	[[=1 ]]=1 ##=1
+cwk	Horace5	_	<<=1 >>=1
+cwk	Horace6	_	<<=1 >>=1 ##=1
+cwk	Horace8	_	[[=1 ]]=1
+cwk	Horace10	_	[[=3 ]]=3 <<=1 >>=1
+cwk	Horace11	_	[[=1 ]]=1
+cwk	Horace12	_	<<=1 >>=1 ##=1
+cwk	Horace13	_	((=1 ))=1 ##=1
+cwk	Horace14	_	((=1 ))=1 <<=1 >>=1 ##=2
+cwk	Horace15	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Horace16	_	%% <<=1 >>=1 ##=1
+cwk	Horace17	_	&&
+cwk	Horace18	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Horace19	_	((=1 ))=1 <<=1 >>=1
+cwk	Horace20	_	((=1 ))=1
+cwk	Horace22	_	[[=2 ]]=2 ((=1 ))=1
+cwk	Horace23	_	[[=2 ]]=2 ##=1
+cwk	Horace24	_	<<=1 >>=1
+cwk	Horace25	_	<<=1 >>=1 ##=1
+cwk	Horace26	_	<<=1 >>=1
+cwk	Horace27	_	<<=1 >>=1 ##=1
+cwk	Horace28	_	((=1 ))=1 <<=1 >>=1 ##=2
+cwk	Horace29	_	((=2 ))=2 <<=1 >>=1 ##=1
+cwk	Horace30	_	<<=1 >>=1 ##=1
+cwk	Horace31	_	##=1
+cwk	Horace32	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+cwk	Horace33	_	((=1 ))=1
+cwk	Horace35	_	((=1 ))=1
+cwk	Horace36	_	((=1 ))=1
+cwk	Horace37	_	((=1 ))=1
+cwk	Horace39	_	((=1 ))=1
+cwk	Horace40	_	((=1 ))=1 ##=1
+cwk	Horace41	_	<<=1 >>=1 ##=1
+cwk	Horace42	_	((=4 ))=4 <<=1 >>=1 ##=1
+cwk	Horace43	_	((=4 ))=4 <<=1 >>=1 ##=1
+cwk	Horace44	_	<<=1 >>=1
+cwk	Horace45	_	((=2 ))=2
+cwk	Horace48	_	<<=2 >>=2 ##=1
+cwk	Horace49	_	((=1 ))=1
+cwk	Horace50	_	<<=1 >>=1
+cwk	Horace51	_	((=2 ))=2
+cwk	Horace52	_	((=1 ))=1 ##=1
+cwk	Horace53	_	<<=2 >>=2 ##=1
+cwk	Horace54	_	((=1 ))=1 ##=1
+cwk	Horace55	_	[[=1 ]]=1 ((=1 ))=1
+cwk	Horace56	_	<<=1 >>=1
+cwk	Horace57	_	<<=2 >>=2 ##=1
+cwk	HoraceP5	_	[[=1 ]]=1
+cwk	HoraceP6	_	((=1 ))=1
+cwk	HoraceP13	_	@@
+cwk	HoraceP14	_	[[=1 ]]=1
+cwk	HoraceP15	_	[[=1 ]]=1 ((=1 ))=1
+cwk	HoraceP20	_	((=1 ))=1
+cwk	HoraceP31	_	((=1 ))=1
+cwk	FrostA1	_	[[=1 ]]=1 <<=1 >>=1 ##=2
+cwk	FrostA2	_	<<=1 >>=1
+cwk	FrostA3	_	<<=1 >>=1
+cwk	FrostA4	_	<<=1 >>=1
+cwk	FrostA5	_	((=1 ))=1
+cwk	FrostA6	_	((=2 ))=2 <<=1 >>=1 ##=1
+cwk	FrostA7	_	((=2 ))=2
+cwk	FrostA8	_	((=1 ))=1 ##=1
+cwk	FrostA10	_	((=2 ))=2
+cwk	FrostA11	_	((=2 ))=2 <<=1 >>=1
+cwk	FrostA12	_	((=1 ))=1
+cwk	FrostA14	_	((=4 ))=4
+cwk	FrostA15	_	<<=1 >>=1 ##=1
+cwk	FrostA16	_	<<=1 >>=1
+cwk	FrostA17	_	<<=1 >>=1 ##=1
+cwk	FrostA18	_	((=2 ))=2 <<=1 >>=1 ##=2
+cwk	FrostA19	_	##=1
+cwk	FrostA20	_	((=1 ))=1 ##=1
+cwk	FrostA23	_	[[=2 ]]=2 ((=2 ))=2 ##=1
+cwk	FrostA24	_	[[=1 ]]=1
+cwk	FrostA25	_	((=1 ))=1
+cwk	FrostA28	_	<<=1 >>=1 ##=1
+cwk	FrostA32	_	##=1
+cwk	FrostA33	_	<<=1 >>=1 ##=1
+cwk	FrostA34	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	FrostA35	_	((=1 ))=1
+cwk	FrostA36	_	((=1 ))=1
+cwk	FrostA37	_	<<=1 >>=1 ##=1
+cwk	FrostA39	_	((=3 ))=3
+cwk	FrostA40	_	((=3 ))=3
+cwk	FrostA41	_	<<=1 >>=1
+cwk	FrostA43	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	FrostA46	_	((=1 ))=1
+cwk	FrostA47	_	((=2 ))=2
+cwk	FrostA53	_	((=1 ))=1
+cwk	FrostA54	_	[[=1 ]]=1
+cwk	FrostA55	_	<<=1 >>=1 ##=2
+cwk	FrostA57	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	FrostAP16	_	((=1 ))=1
+cwk	FrostAP35	_	((=1 ))=1
+cwk	FrostB1	_	((=1 ))=1
+cwk	FrostB3	_	((=1 ))=1
+cwk	FrostB6	_	((=1 ))=1
+cwk	FrostB7	_	<<=1 >>=1
+cwk	FrostB10	_	((=1 ))=1
+cwk	FrostB11	_	((=1 ))=1
+cwk	FrostB17	_	((=1 ))=1
+cwk	FrostB18	_	##=1
+cwk	FrostB20	_	((=1 ))=1
+cwk	FrostB21	_	##=1
+cwk	FrostB22	_	<<=1 >>=1
+cwk	FrostB23	_	((=1 ))=1
+cwk	FrostB25	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	FrostB26	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	FrostB27	_	((=2 ))=2
+cwk	FrostB28	_	((=1 ))=1 ##=1
+cwk	FrostB31	_	((=1 ))=1
+cwk	FrostB32	_	[[=2 ]]=2
+cwk	FrostB33	_	[[=1 ]]=1
+cwk	FrostB34	_	[[=2 ]]=2
+cwk	FrostB35	_	[[=1 ]]=1
+cwk	FrostB36	_	[[=2 ]]=2
+cwk	FrostB37	_	[[=2 ]]=2
+cwk	FrostB38	_	((=1 ))=1
+cwk	FrostB42	_	[[=2 ]]=2 ##=1
+cwk	FrostB43	_	##=1
+cwk	FrostB44	_	<<=1 >>=1 ##=1
+cwk	FrostB45	_	((=2 ))=2
+cwk	FrostB51	_	((=1 ))=1
+cwk	FrostB55	_	<<=1 >>=1
+cwk	FrostB57	_	<<=1 >>=1
+cwk	FrostB58	_	((=1 ))=1
+cwk	MusicBox1	_	<<=1 >>=1
+cwk	MusicBox2	_	<<=1 >>=1
+cwk	MusicBox3	_	<<=1 >>=1
+cwk	MusicBox4	_	<<=1 >>=1
+cwk	MusicBox5	_	<<=1 >>=1
+cwk	MusicBox6	_	<<=1 >>=1
+cwk	HoraceStash1	_	[[=1 ]]=1 <<=3 >>=3 ##=1
+cwk	HoraceStash2	_	<<=1 >>=1
+cwk	HoraceStash3	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	HoraceStash4	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	HoraceStash5	_	<<=1 >>=1
+cwk	VisionFrost1	_	<<=1 >>=1
+cwk	VisionFrost2	_	<<=1 >>=1 ##=1
+cwk	VisionFrost3	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	VisionFrost4	_	<<=1 >>=1
+cwk	VisionFrost5	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	VisionFrost6	_	<<=2 >>=2 ##=1
+cwk	VisionFrost7	_	<<=1 >>=1 ##=1
+cwk	VisionFrost8	_	<<=1 >>=1
+cwk	VisionFrost9	_	<<=1 >>=1
+cwk	VisionFrost10	_	<<=1 >>=1 ##=1
+cwk	VisionFrost11	_	[[=2 ]]=2 <<=2 >>=3 ##=1
+cwk	DigCtrl1	_	<<=1 >>=1
+cwk	DigCtrl2	_	<<=1 >>=1
+cwk	DigCtrl3	_	<<=1 >>=1
+cwk	DigCtrl4	_	<<=1 >>=1
+cwk	DigCtrl5	_	<<=1 >>=1
+cwk	DigCtrl6	_	<<=1 >>=1
+cwk	DigCtrl7	_	<<=1 >>=1
+cwk	DigCtrl8	_	<<=1 >>=1
+cwk	DigCtrlP1	_	<<=1 >>=1
+cwk	DigCtrlP2	_	<<=1 >>=1
+cwk	DigCtrlP3	_	<<=1 >>=1
+cwk	DigCtrlP4	_	<<=1 >>=1
+cwk	DigCtrlP5	_	<<=1 >>=1
+cwk	SamA1	_	<<=1 >>=1 ##=1
+cwk	SamA2	_	<<=1 >>=1 ##=1
+cwk	SamA5	_	<<=1 >>=1 ##=1
+cwk	SamA7	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SamA9	_	[[=1 ]]=1 ((=1 ))=1
+cwk	SamA10	_	((=1 ))=1
+cwk	SamA11	_	<<=1 >>=1 ##=1
+cwk	SamA15	_	<<=1 >>=1 ##=1
+cwk	SamA16	_	((=2 ))=2
+cwk	SamB1	_	<<=1 >>=1 ##=1
+cwk	SamB2	_	((=1 ))=1
+cwk	SamB3	_	<<=1 >>=1 ##=1
+cwk	SamB4	_	<<=1 >>=1 ##=1
+cwk	CityGate1	_	[[=2 ]]=2 <<=1 >>=1
+cwk	CityGate2	_	[[=1 ]]=1
+cwk	CityGate3	_	<<=1 >>=1
+cwk	CityGate4	_	<<=1 >>=1 ##=1
+cwk	CityGate5	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Vidal1	_	<<=2 >>=2 ##=1
+cwk	Vidal2	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Vidal3	_	##=1
+cwk	Vidal4	_	##=1
+cwk	Vidal5	_	<<=1 >>=1
+cwk	Vidal11	_	##=1
+cwk	Vidal13	_	((=1 ))=1
+cwk	Vidal14	_	[[=1 ]]=1 ((=1 ))=1
+cwk	Vidal15	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Vidal16	_	((=1 ))=1 ##=1
+cwk	Vidal17	_	((=1 ))=1
+cwk	Vidal18	_	((=1 ))=1
+cwk	Vidal19	_	((=1 ))=1
+cwk	Vidal20	_	((=1 ))=1
+cwk	Vidal21	_	((=1 ))=1
+cwk	Vidal22	_	<<=1 >>=1
+cwk	Vidal23	_	[[=1 ]]=1 ##=1
+cwk	Vidal26	_	((=1 ))=1 ##=1
+cwk	Vidal27	_	[[=2 ]]=2
+cwk	Vidal29	_	##=1
+cwk	Vidal30	_	[[=1 ]]=1
+cwk	Vidal32	_	[[=1 ]]=1
+cwk	Vidal33	_	<<=1 >>=1 ##=1
+cwk	Vidal34	_	((=2 ))=2 ##=1
+cwk	Vidal35	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Vidal36	_	((=2 ))=2 <<=1 >>=1 ##=1
+cwk	Vidal37	_	[[=1 ]]=1 ((=1 ))=1
+cwk	Vidal38	_	[[=3 ]]=3
+cwk	Vidal39	_	((=1 ))=1
+cwk	Vidal40	_	##=1
+cwk	Vidal42	_	<<=1 >>=1
+cwk	Vidal43	_	##=1
+cwk	Vidal45	_	<<=1 >>=1
+cwk	Vidal46	_	<<=1 >>=1 ##=1
+cwk	VidalP11	_	((=1 ))=1
+cwk	VidalP32	_	<<=1 >>=1
+cwk	VisionStart	_	<<=1 >>=1
+cwk	VisionA1	_	<<=1 >>=1
+cwk	VisionA2	_	<<=2 >>=2 ##=1
+cwk	VisionA3	_	<<=1 >>=1
+cwk	VisionB1	_	<<=1 >>=1 ##=1
+cwk	VisionB2	_	<<=1 >>=1 ##=1
+cwk	VisionB3	_	<<=1 >>=1 ##=1
+cwk	VisionC1	_	<<=1 >>=1
+cwk	VisionC2	_	<<=1 >>=1
+cwk	VisionC3	_	<<=1 >>=1
+cwk	VisionD1	_	<<=1 >>=1
+cwk	VisionD2	_	<<=1 >>=1
+cwk	VisionD3	_	<<=1 >>=1
+cwk	VisionE1	_	<<=1 >>=1 ##=1
+cwk	VisionE2	_	<<=1 >>=1
+cwk	VisionE3	_	<<=1 >>=1
+cwk	VisionF1	_	<<=2 >>=2 ##=1
+cwk	VisionF2	_	<<=1 >>=1
+cwk	VisionF3	_	<<=1 >>=1 ##=1
+cwk	VisionF4	_	<<=1 >>=1
+cwk	VisionF5	_	<<=1 >>=1
+cwk	GraveKeep1	_	[[=1 ]]=1
+cwk	GraveKeep4	_	[[=1 ]]=1 ##=1
+cwk	GraveKeep5	_	##=1
+cwk	GraveKeep6	_	((=1 ))=1
+cwk	GraveKeep7	_	[[=1 ]]=1
+cwk	GraveKeep8	_	[[=2 ]]=2 ##=1
+cwk	GraveKeep9	_	[[=1 ]]=1 ##=1
+cwk	GraveKeep10	_	[[=1 ]]=1
+cwk	GraveKeep11	_	[[=1 ]]=1
+cwk	GraveKeep12	_	[[=1 ]]=1
+cwk	GraveKeep13	_	[[=1 ]]=1
+cwk	GraveKeep14	_	##=1
+cwk	GraveKeepP5	_	<<=1 >>=1
+cwk	MorozovTerminal1	_	<<=1 >>=1
+cwk	MorozovTerminal2	_	<<=1 >>=1
+cwk	MorozovTerminal3	_	<<=1 >>=1
+cwk	MorozovTerminal4	_	<<=1 >>=1
+cwk	MorozovTerminal5	_	<<=1 >>=1 ##=1
+cwk	MorozovTerminal5R	_	<<=1 >>=1 ##=1
+cwk	MorozovTerminal6	_	<<=1 >>=1 ##=1
+cwk	MorozovTerminal7	_	<<=1 >>=1 ##=1
+cwk	MorozovTerminal8	_	<<=1 >>=1 ##=1
+cwk	MorozovTerminal9	_	<<=1 >>=1 ##=1
+cwk	MorozovTerminal9R	_	<<=1 >>=1 ##=1
+cwk	MorozovTerminal10	_	<<=2 >>=2 ##=1
+cwk	MorozovTerminal11	_	((=1 ))=1 <<=2 >>=2 ##=1
+cwk	MorozovTerminal12	_	<<=1 >>=1
+cwk	MorozovTerminal13	_	[[=1 ]]=1 ((=1 ))=1
+cwk	MorozovTerminal14	_	[[=1 ]]=1
+cwk	MorozovTerminal14R	_	[[=1 ]]=1 <<=1 >>=1
+cwk	MorozovTerminal15	_	%% <<=2 >>=2 ##=1
+cwk	MorozovTerminal16	_	&&
+cwk	MorozovTerminalP2	_	<<=1 >>=1
+cwk	MorozovTerminalP13	_	@@ ((=1 ))=1 <<=1 >>=1
+cwk	Morozov1	_	<<=1 >>=1 ##=1
+cwk	Morozov2	_	((=1 ))=1
+cwk	Morozov2b	_	<<=2 >>=2 ##=1
+cwk	Morozov3	_	((=1 ))=1 <<=2 >>=2 ##=1
+cwk	Morozov4	_	<<=1 >>=1 ##=1
+cwk	Morozov5	_	((=1 ))=1
+cwk	Morozov5b	_	((=2 ))=2 ##=1
+cwk	Morozov5c	_	<<=1 >>=1
+cwk	Morozov6	_	<<=1 >>=1 ##=1
+cwk	Morozov8	_	<<=1 >>=1 ##=1
+cwk	Morozov9	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Morozov9b	_	<<=1 >>=1 ##=1
+cwk	Morozov10	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Morozov11	_	<<=1 >>=1
+cwk	Morozov12	_	((=1 ))=1
+cwk	Morozov13	_	((=1 ))=1
+cwk	Morozov16	_	[[=1 ]]=1
+cwk	Morozov17	_	<<=1 >>=1
+cwk	Morozov22	_	<<=1 >>=1
+cwk	Morozov26	_	((=1 ))=1
+cwk	Morozov26b	_	((=1 ))=1 ##=1
+cwk	Morozov27	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+cwk	Morozov28	_	%% <<=1 >>=1 ##=1
+cwk	Morozov29	_	&&
+cwk	Morozov31	_	[[=1 ]]=1
+cwk	Morozov34	_	<<=1 >>=1 ##=1
+cwk	Morozov35	_	<<=1 >>=1 ##=2
+cwk	Morozov39	_	((=1 ))=1 ##=1
+cwk	Morozov43	_	((=1 ))=1 ##=1
+cwk	Morozov44	_	##=1
+cwk	Morozov45	_	<<=1 >>=1
+cwk	Morozov46	_	((=2 ))=2 ##=2
+cwk	Morozov47	_	<<=1 >>=1 ##=1
+cwk	Morozov48	_	((=1 ))=1
+cwk	Morozov49	_	((=1 ))=1 <<=1 >>=1
+cwk	Morozov50	_	<<=1 >>=1
+cwk	MorozovDebug1	_	[[=1 ]]=1
+cwk	MorozovP23	_	@@
+cwk	MorozovP24	_	<<=1 >>=1
+cwk	MorozovP25	_	<<=1 >>=1
+cwk	MorozovP26	_	<<=1 >>=1
+cwk	MorozovP27	_	<<=1 >>=1
+cwk	MorozovP43	_	((=1 ))=1
+cwk	Reza1	_	<<=1 >>=1
+cwk	Reza3	_	<<=1 >>=1
+cwk	Reza6	_	[[=1 ]]=1
+cwk	Reza7	_	<<=1 >>=1
+cwk	Reza9	_	((=1 ))=1
+cwk	Reza10	_	&&
+cwk	Reza11	_	%% <<=1 >>=1 ##=1
+cwk	Reza14	_	##=1
+cwk	Reza15	_	<<=1 >>=1 ##=1
+cwk	Reza16	_	<<=1 >>=1
+cwk	Reza18	_	<<=1 >>=1 ##=1
+cwk	Reza19	_	<<=1 >>=1 ##=1
+cwk	Reza21	_	<<=1 >>=1 ##=1
+cwk	Reza21b	_	<<=1 >>=1 ##=1
+cwk	Reza22	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+cwk	Reza23	_	((=1 ))=1
+cwk	Reza23b	_	[[=1 ]]=1
+cwk	Reza24	_	##=1
+cwk	Reza25	_	((=1 ))=1
+cwk	Reza26	_	<<=1 >>=1
+cwk	Reza27	_	((=1 ))=1 ##=1
+cwk	Reza28	_	((=1 ))=1
+cwk	Reza29	_	((=1 ))=1
+cwk	Reza30	_	<<=1 >>=1 ##=1
+cwk	Reza31	_	[[=2 ]]=2
+cwk	Reza32	_	<<=1 >>=1
+cwk	Reza37	_	##=1
+cwk	Reza38	_	<<=1 >>=1
+cwk	Reza40	_	((=1 ))=1
+cwk	Reza43	_	<<=1 >>=1
+cwk	Reza44	_	((=1 ))=1
+cwk	Reza46	_	<<=1 >>=1 ##=1
+cwk	Reza49	_	<<=1 >>=1 ##=1
+cwk	Reza50	_	((=1 ))=1
+cwk	Reza52	_	##=1
+cwk	Reza53	_	<<=1 >>=1
+cwk	RezaDebug1	_	[[=1 ]]=1 ##=1
+cwk	RezaDebug2	_	##=1
+cwk	RezaP10	_	@@
+cwk	RezaP12	_	((=1 ))=1 <<=1 >>=1
+cwk	RezaP21	_	<<=1 >>=1
+cwk	RezaP26	_	((=1 ))=1
+cwk	RezaP32	_	((=1 ))=1
+cwk	RoyalFactor1	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor2	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor3	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor4	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor5	_	[[=1 ]]=1 ##=1
+cwk	RoyalFactor6	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor7	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor8	_	<<=1 >>=1
+cwk	RoyalFactor9	_	((=1 ))=1
+cwk	RoyalFactor12	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor13	_	[[=1 ]]=1 ##=1
+cwk	RoyalFactor15	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	RoyalFactor16	_	[[=1 ]]=1 ##=1
+cwk	RoyalFactor17	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor18	_	&& <<=1 >>=1 ##=1
+cwk	RoyalFactor19	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor20	_	%% <<=1 >>=1 ##=1
+cwk	RoyalFactor21	_	((=2 ))=2
+cwk	RoyalFactor22	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor23	_	<<=1 >>=1
+cwk	RoyalFactor24	_	[[=1 ]]=1 ##=1
+cwk	RoyalFactor25	_	<<=1 >>=1
+cwk	RoyalFactor26	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	RoyalFactor28	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1 ##=1
+cwk	RoyalFactor29	_	<<=1 >>=1
+cwk	RoyalFactor30	_	<<=1 >>=1
+cwk	RoyalFactor31	_	[[=1 ]]=1
+cwk	RoyalFactor33	_	[[=3 ]]=3
+cwk	RoyalFactor34	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor35	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor36	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor37	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	RoyalFactor40	_	<<=1 >>=1 ##=1
+cwk	RoyalFactor41	_	<<=1 >>=1 ##=1
+cwk	RoyalFactorP1	_	<<=1 >>=1
+cwk	RoyalFactorP2	_	<<=1 >>=1
+cwk	RoyalFactorP4	_	<<=1 >>=1
+cwk	RoyalFactorP8	_	@@
+cwk	RoyalFactorP14	_	<<=1 >>=1
+cwk	NoiseBoxesR1	_	<<=1 >>=1
+cwk	NoiseBoxesR2	_	<<=1 >>=1
+cwk	NoiseBoxes1	_	<<=2 >>=2 ##=1
+cwk	NoiseBoxes2	_	<<=1 >>=1
+cwk	NoiseBoxes3	_	<<=1 >>=1
+cwk	NoiseBoxes4	_	<<=1 >>=1
+cwk	NoiseBoxes5	_	<<=1 >>=1
+cwk	NoiseBoxes6	_	((=3 ))=3 ##=1
+cwk	NoiseBoxes7	_	<<=1 >>=1 ##=1
+cwk	NoiseBoxes8	_	((=1 ))=1 >>=1 ##=1
+cwk	NoiseBoxes9	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	NoiseBoxes10	_	<<=1 >>=1 ##=1
+cwk	NoiseBoxes11	_	<<=1 >>=1 ##=2
+cwk	NoiseBoxes12	_	<<=1 >>=1 ##=1
+cwk	NoiseBoxes13	_	<<=1 >>=1 ##=1
+cwk	NoiseBoxes14	_	<<=1 >>=1 ##=1
+cwk	NoiseBoxes15	_	<<=1 >>=1 ##=1
+cwk	NoiseBoxes16	_	<<=2 >>=2 ##=1
+cwk	NoiseBoxes17	_	<<=1 >>=1
+cwk	SquidMilitia1	_	((=1 ))=1
+cwk	SquidMilitia2	_	<<=1 >>=1 ##=1
+cwk	Ngozi1	_	<<=1 >>=1 ##=1
+cwk	Ngozi2	_	<<=1 >>=1
+cwk	Ngozi4	_	<<=1 >>=1
+cwk	Ngozi5	_	##=1
+cwk	Ngozi6	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Ngozi7	_	<<=1 >>=1
+cwk	Ngozi8	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Ngozi9	_	[[=1 ]]=1
+cwk	Ngozi12	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Ngozi13	_	<<=2 >>=2 ##=1
+cwk	Ngozi14	_	<<=1 >>=1 ##=1
+cwk	Ngozi15	_	<<=1 >>=1 ##=1
+cwk	Ngozi16	_	<<=1 >>=1 ##=1
+cwk	NgoziDebug1	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	NgoziP5	_	<<=1 >>=1
+cwk	GenericGuard1	_	[[=1 ]]=1
+cwk	GenericGuard2	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	MissingNoticeboard1	_	<<=1 >>=1 ##=1
+cwk	MissingNoticeboard2	_	<<=1 >>=1
+cwk	MissingNoticeboard2b	_	<<=1 >>=1
+cwk	MissingNoticeboard3	_	##=1
+cwk	MissingNoticeboard4	_	##=1
+cwk	MissingNoticeboard5	_	<<=1 >>=1
+cwk	MissingNoticeboard5b	_	<<=2 >>=2 ##=1
+cwk	MissingNoticeboard5c	_	<<=1 >>=1
+cwk	MissingNoticeboard6	_	<<=1 >>=1
+cwk	MissingNoticeboard7	_	[[=1 ]]=1
+cwk	MissingNoticeboard8	_	##=1
+cwk	MissingNoticeboard9	_	<<=1 >>=1
+cwk	MissingNoticeboard10	_	[[=1 ]]=1 ##=1
+cwk	MissingNoticeboard12	_	<<=1 >>=1
+cwk	MissingNoticeboard15	_	<<=1 >>=1
+cwk	MissingNoticeboard16	_	[[=1 ]]=1
+cwk	MissingNoticeboard18	_	<<=1 >>=1
+cwk	MissingNoticeboard22	_	<<=1 >>=1
+cwk	MissingNoticeboard23	_	<<=2 >>=2 ##=1
+cwk	MissingNoticeboard23b	_	<<=2 >>=2 ##=1
+cwk	MissingNoticeboard24	_	<<=1 >>=1
+cwk	MissingNoticeboard25	_	<<=1 >>=1
+cwk	MissingNoticeboard26	_	<<=1 >>=1
+cwk	MissingNoticeboardP1	_	<<=1 >>=1
+cwk	MissingNoticeboardP2	_	<<=1 >>=1
+cwk	MissingNoticeboardP3	_	<<=1 >>=1
+cwk	MissingNoticeboardP4	_	<<=1 >>=1
+cwk	MissingNoticeboardP5	_	<<=1 >>=1
+cwk	MissingNoticeboardP6	_	<<=1 >>=1
+cwk	MissingNoticeboardP7	_	<<=1 >>=1
+cwk	MissingNoticeboardDebug1	_	<<=1
+cwk	MissingNoticeboardDebug2	_	<<=1 >>=1
+cwk	MissingNoticeboardDebug3	_	<<=1 >>=1
+cwk	OlegB1	_	<<=1 >>=1
+cwk	OlegB2	_	((=3 ))=3 <<=1 >>=1
+cwk	OlegB3	_	<<=1 >>=1
+cwk	OlegB3b	_	<<=1 >>=1
+cwk	OlegB4	_	[[=1 ]]=1 ((=3 ))=3 <<=1 >>=1 ##=1
+cwk	OlegB4b	_	((=3 ))=3 <<=1 >>=1 ##=1
+cwk	OlegB5	_	<<=2 >>=2 ##=1
+cwk	OlegB6	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	OlegB7	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	OlegB8	_	[[=1 ]]=1 ((=3 ))=3 <<=1 >>=1 ##=1
+cwk	OlegB9	_	<<=1 >>=1 ##=1
+cwk	OlegB10	_	<<=1 >>=1 ##=1
+cwk	OlegB11	_	<<=1 >>=1 ##=1
+cwk	OlegB12	_	<<=1 >>=1
+cwk	OlegB14	_	<<=1 >>=1 ##=1
+cwk	OlegB15	_	((=1 ))=1 <<=1 >>=1
+cwk	OlegB16	_	((=1 ))=1 <<=1 >>=1
+cwk	OlegB17	_	((=1 ))=1 <<=1 >>=1
+cwk	OlegB18	_	<<=2 >>=2 ##=2
+cwk	OlegB19	_	((=3 ))=3
+cwk	OlegB20	_	((=3 ))=3 <<=1 >>=1 ##=1
+cwk	OlegB21	_	<<=1 >>=1
+cwk	OlegB22	_	<<=1 >>=1
+cwk	OlegB23	_	<<=1 >>=1
+cwk	OlegB24	_	<<=1 >>=1
+cwk	OlegB25	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	OlegB26	_	<<=1 >>=1
+cwk	OlegB27	_	<<=1 >>=1 ##=1
+cwk	OlegB28	_	((=1 ))=1 <<=1 >>=1
+cwk	OlegB29	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	OlegB30	_	((=1 ))=1
+cwk	OlegB31	_	[[=1 ]]=1
+cwk	OlegB32	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+cwk	OlegB33	_	##=1
+cwk	OlegB35	_	((=1 ))=1 <<=1 >>=1
+cwk	OlegB36	_	<<=1 >>=1 ##=1
+cwk	OlegB44	_	<<=1 >>=1 ##=1
+cwk	OlegB45	_	[[=1 ]]=1 ((=1 ))=1
+cwk	OlegB46	_	[[=2 ]]=2 ((=1 ))=1
+cwk	OlegB47	_	[[=2 ]]=2
+cwk	OlegB48	_	<<=1 >>=1 ##=1
+cwk	OlegB49	_	((=1 ))=1
+cwk	OlegBP4	_	((=1 ))=1
+cwk	OlegBP10	_	<<=1 >>=1
+cwk	OlegBP11	_	<<=1 >>=1
+cwk	OlegBP12	_	<<=1 >>=1
+cwk	OlegBP13	_	<<=1 >>=1
+cwk	OlegBP14	_	<<=1 >>=1
+cwk	OlegBP15	_	<<=1 >>=1
+cwk	OlegBP16	_	<<=1 >>=1
+cwk	OlegBP26	_	((=1 ))=1
+cwk	OlegC1	_	<<=1 >>=1
+cwk	OlegC2	_	<<=1 >>=1 ##=1
+cwk	OlegC3	_	<<=1 >>=1
+cwk	OlegC4	_	<<=1 >>=1 ##=1
+cwk	OlegC5	_	<<=1 >>=1 ##=1
+cwk	OlegC7	_	<<=1 >>=1
+cwk	OlegC8	_	<<=1 >>=1
+cwk	OlegC9	_	<<=1 >>=1
+cwk	OlegC11	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	OlegC12	_	[[=1 ]]=1
+cwk	OlegC13	_	<<=1 >>=1
+cwk	OlegC14	_	<<=1 >>=1
+cwk	OlegC15	_	<<=1 >>=1 ##=1
+cwk	OlegC16	_	<<=1 >>=1 ##=1
+cwk	OlegC18	_	[[=3 ]]=3 ((=2 ))=2
+cwk	OlegC19	_	[[=2 ]]=2 ##=1
+cwk	OlegC20	_	[[=2 ]]=2 ##=1
+cwk	OlegC21	_	<<=1 >>=1 ##=1
+cwk	OlegC23	_	<<=1 >>=1
+cwk	OlegC24	_	<<=1 >>=1
+cwk	OlegC26	_	((=1 ))=1
+cwk	OlegC28	_	##=1
+cwk	OlegC31	_	((=1 ))=1
+cwk	OlegC32	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	OlegC33	_	[[=1 ]]=1 <<=1 >>=1
+cwk	OlegC35	_	((=2 ))=2
+cwk	OlegCP2	_	<<=1 >>=1
+cwk	OlegCP10	_	<<=1 >>=1
+cwk	OlegCP11	_	<<=1 >>=1
+cwk	OlegCP14	_	<<=1 >>=1
+cwk	OlegCP24	_	((=1 ))=1
+cwk	OlegDebug1	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	OlegDebug2	_	<<=1 >>=1 ##=1
+cwk	OlegDebug4	_	((=1 ))=1
+cwk	OlegNeighbour1	_	((=1 ))=1
+cwk	OlegNeighbour2	_	<<=1 >>=1 ##=1
+cwk	OlegNeighbour3	_	##=1
+cwk	OlegNeighbour4	_	<<=1 >>=1 ##=1
+cwk	LibrarySkull2	_	((=1 ))=1
+cwk	LibrarySkull3	_	((=1 ))=1
+cwk	LibrarySkull5	_	((=1 ))=1
+cwk	SpuriousLibrarianA1	_	<<=1 >>=1
+cwk	SpuriousLibrarianA3	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA7	_	[[=1 ]]=1
+cwk	SpuriousLibrarianA8	_	[[=1 ]]=1
+cwk	SpuriousLibrarianA10	_	((=1 ))=1
+cwk	SpuriousLibrarianA11	_	[[=1 ]]=1
+cwk	SpuriousLibrarianA14	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA15	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA16	_	<<=1 >>=1
+cwk	SpuriousLibrarianA17	_	((=1 ))=1 ##=1
+cwk	SpuriousLibrarianA18	_	((=1 ))=1 <<=1 >>=1
+cwk	SpuriousLibrarianA19	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA22	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA23	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA23b	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA24	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA25	_	<<=1 >>=1
+cwk	SpuriousLibrarianA26	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA27	_	((=1 ))=1
+cwk	SpuriousLibrarianA28	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA29	_	<<=1 >>=1
+cwk	SpuriousLibrarianA30	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA31	_	[[=1 ]]=1 ((=5 ))=5
+cwk	SpuriousLibrarianA32	_	<<=1 >>=1
+cwk	SpuriousLibrarianA34	_	<<=1 >>=1
+cwk	SpuriousLibrarianA35	_	<<=1 >>=1
+cwk	SpuriousLibrarianA36	_	((=1 ))=1
+cwk	SpuriousLibrarianA37	_	##=1
+cwk	SpuriousLibrarianA40	_	[[=1 ]]=1
+cwk	SpuriousLibrarianA41	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianA42	_	<<=1 >>=1
+cwk	SpuriousLibrarianA43	_	<<=1 >>=1
+cwk	SpuriousLibrarianA44	_	<<=2 >>=2 ##=1
+cwk	SpuriousLibrarianA45	_	##=1
+cwk	SpuriousLibrarianAP1	_	((=1 ))=1
+cwk	SpuriousLibrarianAP2	_	<<=1 >>=1
+cwk	SpuriousLibrarianAP9	_	<<=1 >>=1
+cwk	SpuriousLibrarianAP12	_	<<=1 >>=1
+cwk	SpuriousLibrarianAP13	_	<<=1 >>=1
+cwk	SpuriousLibrarianAP22	_	((=1 ))=1
+cwk	SpuriousLibrarianAP23	_	((=1 ))=1
+cwk	SpuriousLibrarianAP27	_	<<=1 >>=1
+cwk	SpuriousLibrarianB1	_	<<=1 >>=1
+cwk	SpuriousLibrarianB2R	_	<<=1 >>=1
+cwk	SpuriousLibrarianB3	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianB5	_	((=1 ))=1 <<=1 >>=1
+cwk	SpuriousLibrarianB6	_	((=1 ))=1 <<=1 >>=1
+cwk	SpuriousLibrarianB8	_	((=2 ))=2 ##=1
+cwk	SpuriousLibrarianB10	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianB11	_	[[=1 ]]=1
+cwk	SpuriousLibrarianB13	_	<<=1 >>=1 ##=1
+cwk	SpuriousLibrarianB14	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianB15	_	[[=2 ]]=2 ((=1 ))=1
+cwk	SpuriousLibrarianB16	_	[[=2 ]]=2
+cwk	SpuriousLibrarianB17	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianB18	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	SpuriousLibrarianB20	_	[[=1 ]]=1 ((=1 ))=1
+cwk	SpuriousLibrarianDebug1	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1 ##=2
+cwk	SpuriousLibrarianDebug3	_	##=1
+cwk	ApocryphaMach1	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=2
+cwk	ApocryphaMach1R	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	ApocryphaMach2	_	<<=1 >>=1 ##=1
+cwk	ApocryphaMach3	_	[[=2 ]]=2 ##=1
+cwk	ApocryphaMach4	_	[[=2 ]]=2 ##=2
+cwk	ApocryphaMach5	_	[[=1 ]]=1
+cwk	ApocryphaMach6	_	[[=5 ]]=5 ((=1 ))=1 ##=4
+cwk	ApocryphaMach7	_	[[=4 ]]=4 ##=3
+cwk	ApocryphaMach8	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1 ##=1
+cwk	ApocryphaMach9	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1 ##=1
+cwk	ApocryphaMach10	_	[[=2 ]]=2 ##=1
+cwk	ApocryphaMach11	_	[[=2 ]]=2 ##=1
+cwk	ApocryphaMach12	_	[[=5 ]]=5 ((=1 ))=1 ##=4
+cwk	ApocryphaMach13	_	[[=3 ]]=3 ##=2
+cwk	ApocryphaMach14	_	[[=2 ]]=2 ##=1
+cwk	ApocryphaMach15	_	[[=3 ]]=3 ##=2
+cwk	ApocryphaMach16	_	[[=4 ]]=4 ##=3
+cwk	ApocryphaMach17	_	[[=3 ]]=3 ##=2
+cwk	ApocryphaMach18	_	[[=3 ]]=3 ((=1 ))=1
+cwk	ApocryphaMach19	_	[[=2 ]]=2 ((=1 ))=1
+cwk	ApocryphaMach20	_	<<=1 >>=1 ##=1
+cwk	ApocryphaMach21	_	[[=3 ]]=3 ##=2
+cwk	ApocryphaMach22	_	[[=4 ]]=4 ((=2 ))=2 ##=3
+cwk	ApocryphaMach23	_	[[=6 ]]=6 ((=1 ))=1 ##=5
+cwk	ApocryphaMach24	_	[[=3 ]]=3 ##=1
+cwk	ApocryphaMach25	_	<<=1 >>=1
+cwk	ApocryphaMach26	_	[[=3 ]]=3 ##=2
+cwk	ApocryphaMach27	_	[[=3 ]]=3 ##=2
+cwk	ApocryphaMach28	_	[[=4 ]]=4 ##=2
+cwk	ApocryphaMach29	_	[[=3 ]]=3 ##=2
+cwk	ApocryphaMach30	_	[[=2 ]]=2 ##=2
+cwk	ApocryphaMach31	_	[[=3 ]]=3 ((=1 ))=1 ##=2
+cwk	ApocryphaMach32	_	[[=2 ]]=2 ((=2 ))=2 <<=1 >>=1 ##=3
+cwk	ApocryphaMach33	_	<<=1 >>=1
+cwk	ApocryphaMach34	_	[[=1 ]]=1 ##=1
+cwk	ApocryphaMach37	_	((=1 ))=1 ##=1
+cwk	ApocryphaMachDebug1	_	[[=2 ]]=2 ((=1 ))=1 <<=1 >>=1 ##=2
+cwk	ApocryphaMachDebug2	_	[[=1 ]]=1 ##=1
+cwk	ApocryphaMachDebug3	_	##=2
+cwk	ApocryphaMachP13	_	((=1 ))=1
+cwk	ApocryphaMachP17	_	<<=1 >>=1
+cwk	ApocryphaMachP21	_	<<=1 >>=1
+cwk	ApocryphaMachP22	_	<<=1 >>=1
+cwk	ApocryphaMachP23	_	<<=1 >>=1
+cwk	ApocryphaMachP24	_	<<=1 >>=1
+cwk	CorruptedCaptivesR	_	<<=1 >>=1
+cwk	CorruptedCaptives1	_	<<=1 >>=1
+cwk	CorruptedCaptives2	_	{{=1 }}=1
+cwk	CorruptedCaptives2b	_	{{=1 }}=1
+cwk	CorruptedCaptives2c	_	{{=1 }}=1
+cwk	CorruptedCaptives3	_	{{=1 }}=1
+cwk	CorruptedCaptives4	_	<<=1 >>=1
+cwk	CorruptedCaptives5	_	<<=1 >>=1
+cwk	CorruptedCaptives6	_	{{=1 }}=1
+cwk	CorruptedCaptives8	_	[[=1 ]]=1
+cwk	CorruptedCaptives9	_	<<=1 >>=1
+cwk	CorruptedCaptives10	_	{{=1 }}=1
+cwk	CorruptedCaptives10b	_	{{=1 }}=1
+cwk	CorruptedCaptives11	_	<<=1 >>=1
+cwk	CorruptedCaptives12	_	{{=1 }}=1
+cwk	CorruptedCaptives13	_	<<=1 >>=1
+cwk	CorruptedCaptives13b	_	{{=1 }}=1
+cwk	CorruptedCaptives14	_	[[=2 ]]=2
+cwk	CorruptedCaptives15	_	[[=1 ]]=1
+cwk	CorruptedCaptives16	_	<<=1 >>=1
+cwk	CorruptedCaptivesP1	_	<<=1 >>=1
+cwk	CorruptedCaptivesP2	_	<<=1 >>=1
+cwk	CorruptedCaptivesP3	_	<<=1 >>=1
+cwk	CorruptedAphra1	_	<<=1 >>=1
+cwk	CorruptedAphra2	_	{{=1 }}=1
+cwk	CorruptedAphra2b	_	{{=1 }}=1
+cwk	CorruptedAphra2c	_	{{=1 }}=1
+cwk	CorruptedAphra3	_	<<=1 >>=1
+cwk	CorruptedAphra4	_	{{=1 }}=1
+cwk	CorruptedAphra4b	_	{{=1 }}=1
+cwk	CorruptedAphra5	_	<<=1 >>=1 {{=1 }}=1 ##=1
+cwk	CorruptedAphra5b	_	<<=1 >>=1
+cwk	CorruptedAphra6	_	<<=1 >>=1
+cwk	CorruptedAphra6b	_	<<=1 >>=1
+cwk	CorruptedAphra7	_	[[=2 ]]=2
+cwk	CorruptedAphra8	_	[[=3 ]]=3
+cwk	CorruptedAphra9	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	CorruptedAphra10	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+cwk	CorruptedAphra11	_	[[=3 ]]=3
+cwk	CorruptedAphra12	_	[[=1 ]]=1
+cwk	CorruptedAphra13	_	[[=3 ]]=3
+cwk	CorruptedAphra14	_	[[=1 ]]=1
+cwk	CorruptedAphra15	_	[[=2 ]]=2
+cwk	CorruptedAphra16	_	<<=1 >>=1
+cwk	CorruptedAphra17	_	[[=2 ]]=2
+cwk	CorruptedAphra18	_	<<=1 >>=1
+cwk	CorruptedAphra19	_	[[=2 ]]=2
+cwk	CorruptedAphra20	_	<<=1 >>=1
+cwk	CorruptedAphra21	_	<<=2 >>=2 ##=1
+cwk	CorruptedAphra22	_	<<=1 >>=1
+cwk	CorruptedAphra23	_	<<=1 >>=1
+cwk	CorruptedAphra24	_	<<=1 >>=1
+cwk	CorruptedAphraP1	_	<<=1 >>=1
+cwk	CorruptedAphraP2	_	<<=1 >>=1
+cwk	CorruptedAphraP9	_	<<=1 >>=1
+cwk	CorruptedAphraP10	_	<<=1 >>=1
+cwk	CohenA3	_	[[=1 ]]=1
+cwk	CohenA4	_	((=1 ))=1 <<=1 >>=1
+cwk	CohenA6	_	<<=1 >>=1 ##=1
+cwk	CohenA7	_	<<=1 >>=1
+cwk	CohenA9	_	<<=1 >>=1
+cwk	CohenA10b	_	<<=1 >>=1 ##=1
+cwk	CohenA11	_	((=2 ))=2 ##=1
+cwk	CohenA12	_	[[=1 ]]=1 ##=1
+cwk	CohenA12R	_	[[=1 ]]=1 ##=1
+cwk	CohenAP5	_	<<=1 >>=1
+cwk	CohenAP6	_	<<=1 >>=1
+cwk	CohenAP7	_	<<=1 >>=1
+cwk	CohenB2	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+cwk	CohenB4	_	<<=1 >>=1 ##=1
+cwk	CohenB4b	_	<<=1 >>=1
+cwk	CohenB5	_	[[=1 ]]=1
+cwk	CohenB6	_	##=1
+cwk	CohenB6b	_	##=1
+cwk	CohenB6c	_	[[=1 ]]=1 ((=1 ))=1
+cwk	CohenB7	_	<<=1 >>=1
+cwk	CohenB8	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	CohenB9	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	CohenB10	_	[[=2 ]]=2 ##=1
+cwk	CohenB11	_	<<=1 >>=1 ##=1
+cwk	CohenB11b	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	CohenB12	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	CohenB14	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	CohenB15	_	((=1 ))=1
+cwk	CohenB18	_	((=1 ))=1
+cwk	CohenBP10	_	<<=1 >>=1
+cwk	CohenDebug1	_	<<=1 >>=1
+cwk	CohenDebug2	_	[[=1 ]]=1 ##=1
+cwk	Nadja1	_	<<=2 >>=2 ##=1
+cwk	Nadja2	_	<<=2 >>=2 ##=1
+cwk	Nadja3	_	<<=1 >>=1
+cwk	Nadja4	_	<<=1 >>=1
+cwk	Nadja5	_	<<=1 >>=1
+cwk	Nadja6	_	<<=1 >>=1
+cwk	Nadja7	_	<<=1 >>=1
+cwk	NadjaP1	_	<<=1 >>=1
+cwk	NadjaP2	_	<<=1 >>=1
+cwk	VisionWorksTech1	_	((=1 ))=1
+cwk	VisionWorksTech2	_	<<=1 >>=1 ##=1
+cwk	VisionWorker1	_	<<=1 >>=1 ##=1
+cwk	VisionWorker3	_	<<=1 >>=1
+cwk	VisionWorker4	_	((=1 ))=1
+cwk	VisionWorker6	_	<<=1 >>=1
+cwk	VisionWorker7	_	<<=1 >>=1 ##=1
+cwk	VisionWorker8	_	<<=1 >>=1 ##=1
+cwk	VisionWorker10	_	<<=1 >>=1 ##=1
+cwk	VisionWorker11	_	<<=1 >>=1 ##=1
+cwk	VisionWorker13	_	<<=1 >>=1 ##=1
+cwk	VisionWorker14	_	<<=1 >>=1
+cwk	VisionWorker15	_	<<=1 >>=1
+cwk	VisionWorker16	_	<<=1 >>=1
+cwk	VisionWorker17	_	##=1
+cwk	VisionWorker18	_	<<=1 >>=1
+cwk	VisionWorker19	_	<<=1 >>=1
+cwk	VisionWorkerR	_	<<=1 >>=1
+cwk	VisionWorkerP3	_	<<=1 >>=1
+cwk	Pripp1	_	<<=1 >>=1
+cwk	Pripp3	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Pripp17c	_	((=1 ))=1
+cwk	Pripp18	_	<<=1 >>=1
+cwk	Pripp20	_	[[=1 ]]=1
+cwk	Pripp21	_	<<=1 >>=1
+cwk	Pripp22	_	[[=1 ]]=1
+cwk	Pripp23	_	[[=1 ]]=1
+cwk	Pripp24	_	[[=1 ]]=1 ##=1
+cwk	Pripp25	_	[[=3 ]]=3
+cwk	Pripp26	_	##=1
+cwk	Pripp27	_	((=1 ))=1
+cwk	Pripp34	_	((=1 ))=1
+cwk	Pripp36	_	[[=2 ]]=2
+cwk	Pripp38	_	<<=1 >>=1 ##=1
+cwk	Pripp39	_	<<=1 >>=1 ##=1
+cwk	PrippP2	_	<<=1 >>=1
+cwk	PrippP7	_	<<=1 >>=1
+cwk	PrippP19	_	<<=1 >>=1
+cwk	Yasmeen1	_	<<=1 >>=1
+cwk	Yasmeen2	_	[[=1 ]]=1
+cwk	Yasmeen3	_	((=2 ))=2 <<=1 >>=1
+cwk	Yasmeen4	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yasmeen5	_	<<=1 >>=1 ##=1
+cwk	Yasmeen6	_	<<=1 >>=1 ##=1
+cwk	Yasmeen8	_	[[=2 ]]=2 ##=1
+cwk	Yasmeen10	_	[[=1 ]]=1 ##=1
+cwk	Yasmeen11	_	((=1 ))=1
+cwk	Yasmeen12	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yasmeen14	_	[[=1 ]]=1
+cwk	Yasmeen16	_	((=1 ))=1 <<=1 >>=1
+cwk	Yasmeen17	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Yasmeen18	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yasmeen19	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yasmeen20	_	##=1
+cwk	Yasmeen21	_	[[=1 ]]=1
+cwk	Yasmeen22	_	<<=1 >>=1
+cwk	Yasmeen23	_	<<=1 >>=1 ##=1
+cwk	Yasmeen24	_	<<=1 >>=1 ##=1
+cwk	Yasmeen25	_	<<=1 >>=1 ##=1
+cwk	Yasmeen26	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yasmeen28	_	<<=1 >>=1
+cwk	Yasmeen30	_	<<=1 >>=1
+cwk	Yasmeen31	_	((=1 ))=1
+cwk	Yasmeen32	_	((=1 ))=1
+cwk	Yasmeen33	_	##=1
+cwk	Yasmeen37b	_	((=1 ))=1
+cwk	Yasmeen38	_	((=1 ))=1
+cwk	Yasmeen41	_	##=1
+cwk	Yasmeen42	_	((=1 ))=1
+cwk	Yasmeen43	_	##=1
+cwk	Yasmeen43b	_	##=1
+cwk	Yasmeen44	_	<<=1 >>=1 ##=1
+cwk	Yasmeen44b	_	<<=1 >>=1
+cwk	Yasmeen45	_	<<=1 >>=1
+cwk	Yasmeen46	_	<<=2 >>=2 ##=1
+cwk	Yasmeen47	_	<<=1 >>=1 ##=1
+cwk	Yasmeen48	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yasmeen49	_	((=1 ))=1
+cwk	Yasmeen50	_	<<=1 >>=1
+cwk	Yasmeen52	_	((=1 ))=1
+cwk	Yasmeen54	_	((=1 ))=1
+cwk	Yasmeen55	_	[[=2 ]]=2
+cwk	Yasmeen57	_	%% <<=1 >>=1
+cwk	Yasmeen58	_	<<=1 >>=1
+cwk	Yasmeen59	_	&& ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Yasmeen60	_	<<=1 >>=1 ##=1
+cwk	Yasmeen61	_	[[=1 ]]=1
+cwk	Yasmeen62	_	<<=1 >>=1 ##=1
+cwk	Yasmeen63	_	<<=1 >>=1 ##=1
+cwk	Yasmeen65	_	[[=2 ]]=2
+cwk	Yasmeen66	_	((=1 ))=1
+cwk	Yasmeen67	_	<<=1 >>=1 ##=1
+cwk	Yasmeen69	_	[[=2 ]]=2
+cwk	Yasmeen70	_	<<=1 >>=1 ##=1
+cwk	Yasmeen71	_	<<=1 >>=1
+cwk	Yasmeen72	_	##=1
+cwk	Yasmeen75	_	[[=1 ]]=1
+cwk	Yasmeen76	_	<<=1 >>=1
+cwk	YasmeenP15	_	((=1 ))=1
+cwk	YasmeenP22	_	<<=1 >>=1
+cwk	YasmeenP23	_	<<=1 >>=1
+cwk	YasmeenP24	_	<<=1 >>=1
+cwk	YasmeenP28	_	@@
+cwk	YasmeenP31	_	((=1 ))=1
+cwk	YasmeenP36	_	((=1 ))=1
+cwk	YasmeenDebug1	_	[[=1 ]]=1
+cwk	Receptionist1	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Receptionist5	_	<<=1 >>=1 ##=1
+cwk	Receptionist6	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Receptionist7	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Receptionist8	_	[[=1 ]]=1
+cwk	Receptionist10	_	[[=1 ]]=1
+cwk	Receptionist11	_	[[=1 ]]=1
+cwk	Receptionist14	_	<<=1 >>=1
+cwk	Receptionist16	_	<<=1 >>=1
+cwk	Receptionist17	_	[[=1 ]]=1
+cwk	Receptionist20	_	<<=1 >>=1
+cwk	Receptionist21	_	<<=1 >>=1 ##=1
+cwk	Receptionist21b	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Receptionist22	_	&& <<=1 >>=1
+cwk	Receptionist23	_	<<=1 >>=1
+cwk	Receptionist24	_	%% [[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+cwk	Receptionist25	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Receptionist26	_	((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Receptionist28	_	&& ((=1 ))=1 <<=1 >>=1 ##=1
+cwk	Receptionist29	_	%% <<=1 >>=1 ##=1
+cwk	Receptionist32	_	((=1 ))=1 <<=1 >>=1
+cwk	Receptionist33	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+cwk	Receptionist34	_	[[=1 ]]=1
+cwk	ReceptionistP12	_	((=1 ))=1
+cwk	ReceptionistP15	_	((=1 ))=1
+cwk	ReceptionistP19	_	<<=1 >>=1
+cwk	ReceptionistP21	_	@@ ((=1 ))=1
+cwk	ReceptionistP22	_	@@
+cwk	ReceptionistP24	_	<<=1 >>=1
+cwk	SixfoldTest1b	_	{{=1 }}=1
+cwk	SixfoldTest2b	_	{{=1 }}=1
+cwk	SixfoldTest3b	_	{{=1 }}=1
+cwk	SixfoldTest4b	_	{{=1 }}=1
+cwk	SixfoldTest5b	_	{{=1 }}=1
+cwk	SixfoldTest6	_	{{=1 }}=1
+cwk	SixfoldTest7	_	{{=1 }}=1
+cwk	SixfoldTest8	_	{{=1 }}=1
+cwk	SixfoldTest9	_	{{=1 }}=1
+endQD	chi0	_	<<=1 >>=1
+endQD	chi22	_	((=1 ))=1
+endQD	bar0	_	<<=1 >>=1
+endQD	bar4	_	##=1
+endQD	bar12	_	((=1 ))=1
+endQD	bar14	_	<<=1 >>=1
+endQD	bar15	_	((=1 ))=1
+endQD	bar16	_	##=1
+endQD	p34	_	((=1 ))=1
+endQD	bar19	_	((=1 ))=1 <<=1 >>=1 ##=1
+endQD	bar25	_	((=1 ))=1
+endQD	bar29	_	[[=2 ]]=2 ##=1
+endQD	bar30	_	((=1 ))=1
+endQD	bar31	_	[[=2 ]]=2
+endQD	regret1	_	##=1
+endQD	play3	_	((=1 ))=1 ##=1
+endQD	shop1	_	[[=1 ]]=1 ##=1
+endQD	shop2	_	[[=1 ]]=1 ((=1 ))=1 ##=2
+endQD	shop8	_	((=1 ))=1 <<=1 >>=1 ##=1
+endQD	shop9	_	[[=3 ]]=3
+endQD	shop10	_	[[=4 ]]=4
+endQD	shop11	_	[[=4 ]]=4
+endQD	shop13	_	[[=3 ]]=3
+endQD	shop14	_	[[=1 ]]=1
+endQD	shop15	_	[[=1 ]]=1 ((=1 ))=1
+endQD	shop16	_	[[=3 ]]=3 ##=1
+endQD	shop17	_	[[=2 ]]=2
+endQD	shop18	_	[[=2 ]]=2
+endQD	shop19	_	[[=1 ]]=1
+endQD	shop21	_	((=1 ))=1
+endQD	shop22	_	[[=3 ]]=3
+endQD	sen3	_	((=1 ))=1
+endQD	sen12	_	<<=1 >>=1
+endQD	sen21	_	##=1
+endQD	sen27	_	##=1
+endQD	sen39	_	<<=1 >>=1 ##=1
+endQD	sen55	_	<<=1 >>=1 ##=1
+endQD	sen58	_	((=1 ))=1
+endQD	sen13	_	((=1 ))=1
+endQD	thaw1	_	<<=1 >>=1
+endQD	thaw0	_	<<=1 >>=1 ##=1
+endQD	thaw3	_	<<=1 >>=1
+endQD	thaw7	_	##=1
+endQD	thaw17	_	((=1 ))=1
+endQD	thaw18	_	<<=1 >>=1
+endQD	p218	_	@@
+endQD	thaw23	_	%%
+endQD	thaw26	_	&&
+endQD	thaw30	_	((=1 ))=1
+endQD	thaw41	_	<<=1 >>=1 ##=1
+endQD	thaw77	_	<<=1 >>=1 ##=1
+endQD	thaw83	_	<<=1 >>=1
+endQD	thaw84	_	<<=1 >>=1
+endQD	p266	_	((=1 ))=1
+endQD	thaw85	_	<<=1 >>=1
+endQD	thaw88	_	##=1
+endQD	thaw89	_	##=1
+endQD	thaw91b	_	((=1 ))=1
+endQD	thaw94	_	((=1 ))=1 ##=1
+endQD	thaw95	_	<<=1 >>=1 ##=1
+endQD	queen1	_	<<=1 >>=1
+endQD	p300	_	@@
+endQD	queen3	_	%% <<=1 >>=1 ##=1
+endQD	queen7	_	<<=1 >>=1
+endQD	queen9	_	&& <<=1 >>=1
+endQD	queen11	_	<<=1 >>=1
+endQD	queen13	_	<<=1 >>=1 ##=1
+endQD	p308	_	((=1 ))=1
+endQD	queen27	_	<<=1 >>=1 ##=1
+endQD	p340	_	@@
+endQD	queen42	_	%%
+endQD	queen51	_	##=1
+endQD	queen54	_	&&
+endQD	queen73	_	<<=1 >>=1 ##=1
+endQD	queen81	_	<<=1 >>=1 ##=1
+endQD	ent1	_	<<=1 >>=1
+endQD	p401	_	((=1 ))=1
+endQD	p402	_	((=1 ))=1
+endQD	ent3	_	<<=1 >>=1
+endQD	ent6	_	<<=1 >>=1 ##=1
+endQD	ent9b	_	##=1
+endQD	ent19	_	<<=1 >>=1
+endQD	ent20	_	((=1 ))=1 ##=1
+endQD	ent21	_	((=1 ))=1
+endQD	ent23	_	<<=1 >>=1
+endQD	ent27	_	<<=1 >>=1
+endQD	p428	_	@@
+endQD	ent32	_	&&
+endQD	ent33	_	%%
+endQD	ent34	_	<<=1 >>=1 ##=1
+endQD	ent37	_	<<=1 >>=1
+endQD	ent39	_	<<=1 >>=1
+endQD	ent41	_	<<=1 >>=1 ##=1
+endQD	ent43	_	##=1
+endQD	ent51	_	<<=1 >>=1
+endQD	ent56	_	<<=1 >>=1
+endQD	ent58	_	<<=1 >>=1
+endQD	fang1	_	<<=1 >>=1 ##=1
+endQD	p501	_	((=1 ))=1
+endQD	fang3	_	<<=1 >>=1
+endQD	p502	_	((=1 ))=1
+endQD	p503	_	((=1 ))=1
+endQD	fang5	_	<<=1 >>=1
+endQD	fang7	_	<<=1 >>=1
+endQD	p504	_	((=1 ))=1
+endQD	fang8	_	<<=1 >>=1
+endQD	rhy1	_	<<=1 >>=1
+endQD	p603	_	@@
+endQD	rhy6	_	%%
+endQD	rhy7	_	&&
+endQD	rhy9	_	<<=1 >>=1
+endQD	p614	_	@@
+endQD	rhy23	_	%% <<=1 >>=1
+endQD	rhy25	_	<<=1 >>=1
+endQD	rhy27	_	&&
+endQD	p620	_	@@
+endQD	rhy31	_	%%
+endQD	rhy32	_	##=1
+endQD	rhy39	_	&&
+endQD	rhy55	_	((=2 ))=2
+endQD	rhy62b	_	((=1 ))=1 <<=1 >>=1
+endQD	rhy72	_	<<=1 >>=1
+endQD	rhy77	_	<<=1 >>=1
+endQD	rhy78	_	<<=1 >>=1
+endQD	rhy80	_	<<=1 >>=1
+endQD	barGhost2	_	<<=1 >>=1
+endQD	crusader2	_	<<=1 >>=1
+endQD	guard6	_	[[=1 ]]=1 ##=1
+endQD	p706	_	((=1 ))=1
+endQD	flesh1	_	<<=1 >>=1
+endQD	flesh2	_	<<=1 >>=1
+endQD	flesh4	_	<<=1 >>=1
+endQD	flesh46	_	<<=1 >>=1
+endQD	p770	_	((=1 ))=1
+endQD	flesh70	_	<<=1 >>=1
+endQD	p765	_	((=1 ))=1
+endQD	flesh48	_	<<=1 >>=1
+endQD	flesh49	_	<<=1 >>=1
+endQD	p766	_	((=1 ))=1
+endQD	flesh50	_	<<=1 >>=1
+endQD	flesh51	_	<<=1 >>=1
+endQD	p766b	_	((=1 ))=1
+endQD	mag1	_	<<=1 >>=1
+endQD	mag3	_	<<=1 >>=1
+endQD	mag7	_	((=1 ))=1
+endQD	mag24	_	<<=1 >>=1
+endQD	mag36	_	<<=1 >>=1
+endQD	mag50	_	<<=1 >>=1
+endQD	mag53	_	<<=1 >>=1
+endQD	wyrm1	_	<<=1 >>=1
+endQD	wyrm2	_	<<=1 >>=1
+endQD	wyrm5	_	##=1
+endQD	wyrm17	_	##=1
+endQD	wyrm18	_	<<=1 >>=1 ##=1
+endQD	wyrm29	_	<<=1 >>=1
+endQD	wyrm30	_	<<=1 >>=1
+endQD	wyrm31	_	##=1
+endQD	wyrm32	_	<<=1 >>=1
+endQD	agony0	_	<<=1 >>=1
+endQD	agony7	_	<<=1 >>=1 ##=1
+endQD	ghostCharm5	_	((=1 ))=1
+endQD	p901	_	@@
+endQD	ghostCharm7	_	%%
+endQD	ghostCharm8	_	&&
+endQD	myg1	_	##=1
+endQD	p904	_	@@
+endQD	myg5	_	%% <<=1 >>=1
+endQD	myg6	_	<<=1 >>=1 ##=1
+endQD	myg7	_	&&
+endQD	myg10	_	<<=1 >>=1
+endQD	myg13	_	<<=1 >>=1
+endQD	myg14	_	<<=1 >>=1
+endQD	myg16	_	<<=1 >>=1
+endQD	myg17	_	<<=1 >>=1
+endQD	myg18	_	<<=1 >>=1
+endQD	myg19	_	<<=1 >>=1
+endQD	royalG3	_	<<=1 >>=1
+endQD	royalG4	_	[[=2 ]]=2 ((=1 ))=1
+endQD	royalG6	_	[[=1 ]]=1
+endQD	royalG7	_	[[=2 ]]=2
+endQD	royalG8	_	[[=1 ]]=1
+endQD	royalG9	_	[[=2 ]]=2
+endMine	lord2	_	[[=1 ]]=1 ##=1
+endMine	lord3	_	[[=1 ]]=1 ##=1
+endMine	lord4	_	[[=1 ]]=1 ##=1
+endMine	lordp3	_	[[=1 ]]=1
+endMine	lordself	_	[[=2 ]]=2 ##=1
+endMine	lord5	_	[[=1 ]]=1 ##=1
+endMine	lord6	_	##=1
+endMine	lordp9	_	@@
+endMine	lord8fail	_	&& <<=1 >>=1 ##=1
+endMine	lord8succ	_	%% <<=1 >>=1 ##=1
+endMine	lord10	_	##=1
+endMine	lord12	_	<<=1 >>=1 ##=1
+endMine	lord13	_	##=1
+endMine	lord14	_	##=1
+endMine	lord14alt	_	##=1
+endMine	lordp11	_	@@
+endMine	lord15fail	_	&& ##=1
+endMine	lord15succ	_	%% ##=1
+endMine	lord16	_	##=1
+endMine	lord17	_	[[=1 ]]=1
+endMine	lord19	_	##=1
+endMine	lordp13	_	[[=1 ]]=1
+endMine	lord20	_	<<=1 >>=1 ##=1
+endMine	lord21	_	##=1
+endMine	lord22	_	((=1 ))=1 <<=1 >>=1 ##=1
+endMine	lordp16	_	[[=1 ]]=1 <<=1 >>=1
+endMine	lord24	_	<<=1 >>=1
+endMine	res0	_	<<=1 >>=1
+endMine	res2	_	[[=1 ]]=1
+endMine	res4	_	[[=1 ]]=1 ##=1
+endMine	res5	_	<<=1 >>=1 ##=1
+endMine	res6	_	##=1
+endMine	resLaw1	_	<<=1 >>=1
+endMine	serv2	_	[[=1 ]]=1
+endMine	serv3	_	##=1
+endMine	servp2	_	[[=1 ]]=1
+endMine	servp3	_	[[=1 ]]=1
+endMine	serv7	_	##=1
+endMine	servLaw1	_	<<=1 >>=1
+endMine	servChaos1	_	##=1
+endMine	servChaos2	_	##=1
+endMine	wrkr3	_	##=1
+endMine	wrkr6	_	##=1
+endMine	wrkrp3	_	[[=1 ]]=1
+endMine	wrkrp4	_	[[=1 ]]=1
+endMine	wrkr9	_	<<=1 >>=1 ##=1
+endMine	wrkr10	_	##=1
+endMine	wrkr13	_	##=1
+endMine	wrkr14	_	<<=1 >>=1
+endMine	wrkrLaw2	_	##=1
+endMine	keyb1	_	<<=1 >>=1
+endMine	keybp1	_	@@
+endMine	keyb2fail	_	&& <<=1 >>=1
+endMine	keyb2succ	_	%% [[=1 ]]=1 <<=2 >>=2 ##=1
+endMine	keyb4	_	[[=2 ]]=2
+endMine	keybp3	_	[[=1 ]]=1
+endMine	keyb6	_	##=1
+endMine	keyblawp1	_	@@
+endMine	keyblawsucc	_	%% <<=1 >>=1 ##=1
+endMine	keyblawfail	_	&& <<=1 >>=1
+endMine	keybchao2	_	<<=1 >>=1 ##=1
+endMine	pris7	_	[[=2 ]]=2 ##=1
+endMine	prisp5	_	@@
+endMine	prissucc	_	%%
+endMine	prisfail	_	&& ##=1
+endMine	prisp6	_	[[=1 ]]=1
+endMine	pris9	_	[[=2 ]]=2 ##=1
+endMine	pris10	_	[[=1 ]]=1
+endMine	pris11	_	[[=1 ]]=1 ##=1
+endMine	pris12	_	##=1
+endMine	scul1	_	[[=2 ]]=2 ##=1
+endMine	scul3	_	##=1
+endMine	sculp2	_	[[=1 ]]=1
+endMine	scul5	_	<<=1 >>=1 ##=1
+endMine	scul6	_	[[=2 ]]=2 <<=2 >>=2 ##=1
+endMine	scul7	_	[[=1 ]]=1
+endMine	scul9	_	[[=1 ]]=1 ##=1
+endMine	scul10	_	##=1
+endMine	scul11	_	[[=1 ]]=1 ##=1
+endMine	sculp4	_	[[=1 ]]=1
+endMine	scul12	_	<<=1 >>=1
+endMine	scul14	_	<<=1 >>=1
+endMine	scullaw	_	[[=2 ]]=2 ##=1
+endMine	scullaw1	_	<<=1 >>=1 ##=1
+endMine	scullaw3	_	<<=1 >>=1 ##=1
+endMine	sta1	_	<<=1 >>=1
+endMine	stap1	_	<<=1 >>=1
+endMine	sta2	_	<<=2 >>=2 ##=1
+endMine	stap2	_	[[=1 ]]=1 <<=2 >>=2
+endMine	sta3	_	[[=2 ]]=2 <<=3 >>=3 ##=1
+endMine	stap3	_	[[=1 ]]=1 <<=1 >>=1
+endMine	sta4	_	<<=2 >>=2 ##=1
+endMine	stap4	_	<<=1 >>=1
+endMine	stap5	_	<<=1 >>=1
+endMine	sta5	_	<<=1 >>=1
+endMine	sta6	_	<<=1 >>=1
+endMine	sta7	_	<<=1 >>=1
+endMine	stap6	_	<<=1 >>=1
+endMine	sta8	_	[[=2 ]]=2 <<=4 >>=4 ##=2
+endMine	stap7	_	[[=2 ]]=2 <<=1
+endMine	sta9	_	<<=1 >>=1 ##=1
+endMine	sta10	_	<<=1 >>=1
+endMine	sta11	_	<<=1 >>=1 ##=1
+endMine	sta12	_	##=1
+endMine	sta13	_	<<=1 >>=1 ##=1
+endMine	sta14	_	<<=1 >>=1
+endMine	sta14alt	_	[[=1 ]]=1 <<=2 >>=2 ##=1
+endMine	stap9	_	<<=1 >>=1
+endMine	stachao1	_	[[=1 ]]=1 <<=2 >>=2
+HallowQD	ino1	_	<<=1 >>=1 ##=1
+HallowQD	ino2	_	<<=2 >>=2 ##=2
+HallowQD	ino4	_	<<=2 >>=2 ##=2
+HallowQD	ino6	_	<<=1 >>=1
+HallowQD	ino7	_	<<=1 >>=1 ##=1
+HallowQD	ino8	_	<<=1 >>=1 ##=1
+HallowQD	gd0	_	<<=1 >>=1 ##=1
+HallowQD	gd1	_	<<=1 >>=1
+HallowQD	p9	_	@@
+HallowQD	gd2	_	%%
+HallowQD	gd3	_	&&
+HallowQD	gd7	_	[[=2 ]]=2 <<=1 >>=1 ##=1
+HallowQD	gd8	_	<<=1 >>=1 ##=1
+HallowQD	gd10	_	[[=1 ]]=1 ##=1
+HallowQD	gd11	_	<<=1 >>=1 ##=1
+HallowQD	p_gd2	_	[[=1 ]]=1
+HallowQD	p_gd3	_	[[=1 ]]=1
+HallowQD	gd12	_	<<=1 >>=1 ##=1
+HallowQD	gd13	_	[[=1 ]]=1
+HallowQD	p_gd4	_	[[=1 ]]=1
+HallowQD	gd14	_	<<=1 >>=1
+HallowQD	gd16	_	<<=1 >>=1 ##=1
+HallowQD	gd17	_	<<=1 >>=1 ##=1
+HallowQD	gd18	_	<<=1 >>=1 ##=1
+HallowQD	p_gd7	_	@@
+HallowQD	gd19	_	%% [[=1 ]]=1 <<=1 >>=1 ##=1
+HallowQD	gd20	_	&&
+HallowQD	bar1	_	<<=1 >>=1 ##=1
+HallowQD	bar2	_	<<=1 >>=1 ##=2
+HallowQD	bar4	_	<<=1 >>=1 ##=1
+HallowQD	bar5	_	<<=1 >>=1 ##=1
+HallowQD	bar7	_	<<=1 >>=1 ##=1
+HallowQD	ino10	_	<<=1 >>=1
+HallowQD	king1	_	<<=1 >>=1 ##=1
+HallowQD	king2	_	<<=1 >>=1 ##=2
+HallowQD	king5	_	##=1
+HallowQD	king7	_	<<=1 >>=1 ##=1
+HallowQD	pKing4	_	((=1 ))=1
+HallowQD	king13	_	<<=1 >>=1
+HallowQD	king15	_	##=1
+HallowQD	vil3	_	((=2 ))=2
+HallowQD	vil10	_	<<=1 >>=1
+HallowQD	vil11	_	##=1
+HallowQD	vil12	_	##=1
+HallowQD	wik1	_	<<=1 >>=1
+HallowQD	wik5	_	[[=1 ]]=1 ##=1
+HallowQD	wik9	_	<<=2 >>=2 ##=1
+HallowQD	wik11	_	((=1 ))=1 ##=1
+HallowQD	wik15	_	[[=1 ]]=1
+HallowQD	wik16	_	##=1
+HallowQD	p48	_	@@
+HallowQD	wik19	_	%% <<=1 >>=1 ##=1
+HallowQD	wik20	_	##=1
+HallowQD	wik21	_	&&
+HallowQD	duke1	_	<<=1 >>=1
+HallowQD	duke2	_	<<=1 >>=1 ##=1
+HallowQD	duke4	_	<<=1 >>=1 ##=1
+HallowQD	duke5	_	((=1 ))=1 <<=1 >>=1 ##=1
+HallowQD	duke7	_	<<=1 >>=1
+HallowQD	duke8	_	##=1
+HallowQD	p56	_	<<=1 >>=1
+HallowQD	duke9	_	<<=2 >>=2 ##=1
+HallowQD	dson6	_	<<=1 >>=1 ##=1
+HallowQD	dson7	_	((=1 ))=1
+HallowQD	p61	_	<<=1 >>=1
+HallowQD	dson9	_	<<=1 >>=1
+HallowQD	dson10	_	<<=1 >>=1
+HallowQD	dson11	_	##=1
+HallowQD	dson12	_	<<=1 >>=1 ##=1
+HallowQD	servant3	_	[[=1 ]]=1 ((=1 ))=1
+HallowQD	servant4	_	[[=1 ]]=1
+HallowQD	servant5	_	[[=2 ]]=2
+HallowQD	servant7	_	[[=1 ]]=1
+HallowQD	servant8	_	##=1
+HallowQD	servant9	_	##=1
+HallowQD	dstarDrunk1	_	<<=1 >>=1
+HallowQD	dstarDrunk4	_	<<=1 >>=1 ##=1
+HallowQD	dstarDrunk5	_	<<=1 >>=1 ##=1
+HallowQD	dstarDrunk6	_	<<=1 >>=1 ##=1
+HallowQD	p73	_	@@
+HallowQD	dstarDrunk9	_	%% ((=1 ))=1
+HallowQD	dstarDrunk10	_	&& ((=1 ))=1
+HallowQD	shroomMan5	_	##=1
+HallowQD	p83	_	@@
+HallowQD	shroomMan6	_	%%
+HallowQD	shroomMan7	_	&&
+HallowQD	troll1	_	<<=1 >>=1
+HallowQD	p91	_	@@
+HallowQD	troll6	_	%%
+HallowQD	troll7	_	&&
+HallowQD	orderMan1	_	<<=1 >>=1
+HallowQD	orderMan2	_	##=1
+HallowQD	orderMan7	_	<<=1 >>=1 ##=1
+HallowQD	p101	_	@@
+HallowQD	orderMan8	_	%%
+HallowQD	orderMan9	_	&&
+HallowQD	paganScribe4	_	[[=1 ]]=1
+HallowQD	bina1	_	<<=1 >>=1
+HallowQD	bina2	_	<<=1 >>=1 ##=1
+HallowQD	bina3	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+HallowQD	bina4	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+HallowQD	bina5	_	<<=3 >>=3 ##=1
+HallowQD	bina6	_	<<=1 >>=1 ##=1
+HallowQD	bina7	_	<<=1 >>=1
+HallowQD	bina8	_	<<=1 >>=1
+HallowQD	bina12	_	((=1 ))=1
+HallowQD	bina13	_	[[=1 ]]=1
+HallowQD	bina14	_	<<=1 >>=1 ##=1
+HallowQD	bina15	_	<<=1 >>=1
+HallowQD	bina19	_	[[=1 ]]=1 <<=1 >>=1
+HallowQD	yous1	_	<<=1 >>=1 ##=1
+HallowQD	p143	_	((=1 ))=1
+HallowQD	yous5	_	[[=1 ]]=1 <<=1 >>=1
+HallowQD	yous7	_	<<=3 >>=3 ##=1
+HallowQD	yous10	_	[[=1 ]]=1 <<=1 >>=1
+HallowQD	yous11	_	<<=2 >>=2
+HallowQD	yous19	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+HallowQD	yous21	_	((=1 ))=1 ##=1
+HallowQD	yous25	_	<<=1 >>=1 ##=1
+HallowQD	yous27	_	[[=1 ]]=1
+HallowQD	yous28	_	[[=1 ]]=1
+HallowQD	yous30	_	[[=1 ]]=1
+HallowQD	yous31	_	[[=1 ]]=1
+HallowQD	yous32	_	##=1
+HallowQD	yous33	_	<<=1 >>=1
+HallowQD	care1	_	<<=1 >>=1
+HallowQD	care2	_	##=1
+HallowQD	care3	_	((=1 ))=1 <<=1 >>=1
+HallowQD	care6	_	<<=1 >>=1 ##=1
+HallowQD	care10	_	[[=2 ]]=2 ##=1
+HallowQD	care11	_	<<=1 >>=1 ##=1
+HallowQD	care12	_	[[=2 ]]=2
+HallowQD	care15	_	<<=1 >>=1
+HallowQD	care16	_	[[=1 ]]=1
+HallowQD	care19	_	<<=1 >>=1
+HallowQD	care21	_	<<=1 >>=1
+HallowQD	care23	_	##=1
+HallowQD	care30	_	<<=1 >>=1
+HallowQD	care31	_	((=1 ))=1
+HallowQD	care32	_	((=1 ))=1
+HallowQD	care35	_	<<=1 >>=1
+HallowQD	care36	_	((=1 ))=1
+HallowQD	care37	_	((=2 ))=2
+HallowQD	care40	_	((=1 ))=1
+HallowQD	care42	_	((=1 ))=1
+HallowQD	care43	_	((=1 ))=1 <<=1 >>=1
+HallowQD	care44	_	<<=1 >>=1 ##=1
+HallowQD	care45	_	((=2 ))=2 <<=1 >>=1
+HallowQD	care47	_	((=1 ))=1
+HallowQD	care48	_	<<=1 >>=1 ##=1
+HallowQD	care50	_	((=1 ))=1 <<=1 >>=1
+HallowQD	care51	_	<<=1 >>=1
+HallowQD	care52	_	((=1 ))=1
+HallowQD	care53	_	((=1 ))=1
+HallowQD	p188	_	((=1 ))=1
+HallowQD	care59	_	((=1 ))=1
+HallowQD	care60	_	<<=1 >>=1
+HallowQD	care61	_	((=1 ))=1 <<=1 >>=1
+HallowQD	p193	_	((=1 ))=1
+HallowQD	care65	_	<<=1 >>=1
+HallowQD	care66	_	<<=1 >>=1 ##=1
+HallowQD	care70	_	((=1 ))=1
+HallowQD	care71	_	<<=1 >>=1
+HallowQD	care72	_	##=1
+HallowQD	care73	_	[[=1 ]]=1
+HallowQD	care75	_	[[=1 ]]=1
+HallowQD	clerk1	_	<<=1 >>=1
+HallowQD	clerk2	_	<<=1 >>=1
+HallowQD	p211	_	((=1 ))=1
+HallowQD	clerk5	_	((=1 ))=1
+HallowQD	clerk6	_	((=1 ))=1
+HallowQD	clerk7	_	((=1 ))=1
+HallowQD	clerk8	_	<<=1 >>=1
+HallowQD	clerk9	_	((=2 ))=2
+HallowQD	clerk10	_	((=1 ))=1
+HallowQD	clerk11	_	##=1
+HallowQD	clerk12	_	((=1 ))=1 ##=1
+HallowQD	clerk13	_	((=1 ))=1
+HallowQD	p217	_	@@
+HallowQD	clerk15	_	%% <<=2 >>=2 ##=1
+HallowQD	clerk16	_	&&
+HallowQD	clerk17	_	((=1 ))=1 <<=1 >>=1
+HallowQD	clerk20	_	<<=1 >>=1 ##=1
+HallowQD	clerk22	_	<<=1 >>=1 ##=1
+HallowQD	clerk24	_	((=1 ))=1
+HallowQD	clerk25	_	[[=3 ]]=3
+HallowQD	clerk26	_	[[=1 ]]=1
+HallowQD	clerk27	_	[[=3 ]]=3
+HallowQD	clerk28	_	[[=2 ]]=2
+HallowQD	clerk29	_	[[=1 ]]=1
+HallowQD	clerk30	_	[[=1 ]]=1
+HallowQD	clerk31	_	[[=3 ]]=3
+HallowQD	clerk32	_	[[=2 ]]=2
+HallowQD	clerk33	_	[[=1 ]]=1
+HallowQD	clerk34	_	[[=2 ]]=2
+HallowQD	clerk35	_	[[=1 ]]=1
+HallowQD	clerk36	_	##=1
+HallowQD	vierme1	_	<<=1 >>=1
+HallowQD	p240	_	((=2 ))=2
+HallowQD	vierme5	_	<<=1 >>=1
+HallowQD	vierme6	_	((=1 ))=1
+HallowQD	vierme11	_	((=2 ))=2 <<=1 >>=1
+HallowQD	vierme12	_	##=1
+HallowQD	p244	_	((=1 ))=1
+HallowQD	vierme16	_	((=1 ))=1
+HallowQD	vierme18	_	[[=2 ]]=2
+HallowQD	vierme20	_	[[=2 ]]=2
+HallowQD	vierme21	_	[[=1 ]]=1
+HallowQD	vierme29	_	<<=1 >>=1
+HallowQD	vierme30	_	##=1
+HallowQD	vierme33	_	<<=1 >>=1
+HallowQD	vierme35	_	##=1
+HallowQD	vierme49	_	##=1
+HallowQD	vierme50	_	##=1
+HallowQD	vierme53	_	[[=1 ]]=1 ((=1 ))=1
+HallowQD	FrostFix1	_	<<=1 >>=1
+HallowQD	FrostFix2	_	[[=4 ]]=4 ((=1 ))=1 <<=1 >>=1
+HallowQD	SkiffHinter1	_	((=1 ))=1 <<=1 >>=1 ##=1
+HallowQD	SkiffHinter2	_	((=1 ))=1 <<=1 >>=1
+HallowQD	SkiffHinter3	_	[[=2 ]]=2 ##=1
+HallowQD	SkiffHinter4	_	((=1 ))=1 ##=1
+HallowQD	SkiffHinter6	_	((=1 ))=1
+HallowQD	SkiffHinter7	_	[[=1 ]]=1
+HallowQD	SkiffHinter8	_	((=1 ))=1 <<=1 >>=1 ##=1
+HallowQD	SkiffHinter9	_	((=1 ))=1 <<=1 >>=1
+HallowQD	p303	_	((=1 ))=1
+HallowQD	SkiffHinter10	_	((=1 ))=1 <<=1 >>=1
+HallowQD	SkiffHinter11	_	((=1 ))=1
+HallowQD	SkiffHinter13	_	((=1 ))=1 <<=1 >>=1 ##=1
+HallowQD	SkiffHinter14	_	[[=1 ]]=1
+HallowQD	SkiffHinter15	_	<<=1 >>=1
+HallowQD	cwkGatebridge1	_	[[=1 ]]=1
+HallowQD	cwkGatebridge2	_	((=1 ))=1
+HallowQD	casSurvivorB	_	<<=2 >>=2 ##=2
+HallowQD	casSurvivorC1	_	##=1
+HallowQD	casSurvivorC2	_	##=1
+HallowQD	casSurvivorC4	_	<<=1 >>=1 ##=1
+HallowQD	casSurvivorC6	_	<<=1 >>=1 ##=1
+HallowQD	casSurvivorCP2	_	<<=1 >>=1
+HallowQD	casSurvivorCP3	_	<<=1 >>=1
+HallowQD	casSurvivorCP4	_	<<=1 >>=1
+HallowQD	secretAdv1	_	((=1 ))=1
+HallowQD	secretAdv2	_	[[=1 ]]=1 ((=1 ))=1
+HallowQD	secretAdv4	_	((=2 ))=2
+HallowQD	secretAdv6	_	<<=1 >>=1
+HallowQD	secretAdv7	_	((=1 ))=1
+HallowQD	secretAdv8	_	[[=1 ]]=1
+HallowQD	secretAdv9	_	[[=3 ]]=3
+HallowQD	secretAdv10	_	[[=2 ]]=2
+HallowQD	secretAdv12	_	((=1 ))=1 <<=1 >>=1
+HallowQD	secretAdv16	_	((=1 ))=1
+HallowQD	secretAdv18	_	((=3 ))=3 ##=1
+HallowQD	secretAdv19	_	##=1
+HallowQD	secretAdv20	_	((=1 ))=1
+HallowQD	secretAdv21	_	<<=1 >>=1
+HallowQD	secretAdv22	_	[[=1 ]]=1
+shops	ik14	_	[[=3 ]]=3 ##=1
+shops	rest1	_	[[=1 ]]=1
+shops	rest2	_	[[=2 ]]=2 ##=1
+shops	rest3	_	[[=1 ]]=1
+shops	tutRest1	_	[[=1 ]]=1
+shops	tutRest2	_	[[=2 ]]=2 #=1
+shops	tutRest3	_	[[=1 ]]=1
+shops	day5	_	##=1
+shops	day7	_	[[=2 ]]=2 ##=1
+shops	tutStar5	_	##=1
+shops	tutStar7	_	[[=2 ]]=2 ##=1
+shops	scope1	_	[[=1 ]]=1 ##=1
+shops	scope3	_	[[=2 ]]=2
+shops	scope4	_	[[=1 ]]=1
+shops	scope5	_	[[=2 ]]=2 ##=1
+shops	scope6	_	[[=2 ]]=2 ##=1
+shops	lightHouse1	_	[[=1 ]]=1 ##=1
+shops	lightHouse2	_	[[=1 ]]=1
+shops	use1	_	[[=2 ]]=2 ##=1
+shops	use2	_	[[=1 ]]=1
+shops	wpn1	_	[[=2 ]]=2
+shops	wpn2	_	[[=3 ]]=3 ##=1
+shops	tailor1	_	[[=2 ]]=2 ##=1
+shops	tailor2	_	[[=2 ]]=2 ##=1
+shops	tailor3	_	[[=2 ]]=2
+shops	tailor4	_	##=1
+shops	cult1	_	<<=1 >>=1 ##=1
+shops	cult2	_	##=1
+shops	book1	_	[[=1 ]]=1
+shops	thief1	_	<<=1 >>=1 ##=1
+shops	thief3	_	[[=1 ]]=1 ##=1
+shops	lostPurse1	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+shops	lostPurse2	_	((=1 ))=1
+shops	outCold	_	<<=1 >>=1
+shops	barSleep	_	<<=1 >>=1
+shops	thiefSleep	_	<<=1 >>=1
+shops	sleep	_	<<=1 >>=1
+FactionD	p3	_	@@
+FactionD	union5	_	%% ((=1 ))=1
+FactionD	union6	_	&&
+FactionD	outlaw5	_	%%
+FactionD	outlaw6	_	&&
+FactionD	wikkan5	_	%%
+FactionD	wikkan6	_	&&
+FactionD	wikkan10	_	[[=2 ]]=2 ##=1
+FactionD	wikkan11	_	[[=1 ]]=1
+FactionD	wikkan12	_	((=1 ))=1
+FactionD	wikkan15	_	((=1 ))=1 ##=1
+FactionD	wikkan16	_	[[=1 ]]=1
+FactionD	wikkan20	_	[[=1 ]]=1
+FactionD	wikkan22	_	[[=4 ]]=4
+FactionD	outlaw10	_	[[=2 ]]=2 ##=1
+FactionD	outlaw11	_	[[=1 ]]=1
+FactionD	outlaw14	_	<<=1 >>=1
+FactionD	outlaw15	_	((=1 ))=1
+FactionD	outlaw20	_	[[=1 ]]=1 <<=1 >>=1
+FactionD	outlaw22	_	[[=3 ]]=3
+FactionD	union10	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+FactionD	union11	_	[[=1 ]]=1
+FactionD	union20	_	[[=1 ]]=1 ((=1 ))=1
+FactionD	union21	_	[[=3 ]]=3
+FactionD	union22	_	((=1 ))=1
+FactionD	airshipGuild1	_	<<=2 >>=2 ##=1
+FactionD	airshipGuild2	_	<<=1 >>=1
+FactionD	airshipGuild3	_	<<=1 >>=1
+FactionD	airshipGuild4	_	((=2 ))=2
+FactionD	airshipGuild6	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=2
+FactionD	airshipGuild8	_	[[=1 ]]=1
+FactionD	airshipGuild9	_	[[=1 ]]=1
+FactionD	airshipGuild10	_	##=1
+FactionD	p106	_	((=1 ))=1
+FactionD	airshipGuild13	_	((=2 ))=2 <<=1 >>=1 ##=1
+FactionD	airshipGuild14	_	((=2 ))=2 <<=1 >>=1 ##=1
+FactionD	airshipGuild16	_	[[=2 ]]=2 ##=1
+FactionD	airshipGuild17	_	[[=3 ]]=3
+FactionD	airshipGuild18	_	[[=2 ]]=2
+FactionD	airshipGuild19	_	[[=2 ]]=2 ##=1
+FactionD	airshipGuild20	_	[[=3 ]]=3
+FactionD	airshipGuild21	_	[[=1 ]]=1
+FactionD	airshipGuild23	_	[[=1 ]]=1 <<=1 >>=1
+FactionD	airshipGuild24	_	<<=1 >>=1 ##=1
+FactionD	airshipGuild25	_	((=1 ))=1 <<=1 >>=1
+FactionD	airshipGuild26	_	((=1 ))=1 <<=1 >>=1
+FactionD	airshipGuild27	_	((=1 ))=1 <<=2 >>=2
+FactionD	airshipGuild28	_	<<=1 >>=1 ##=1
+FactionD	airshipGuild29	_	##=1
+FactionD	airshipGuild31	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+FactionD	p118	_	((=1 ))=1
+FactionD	airshipGuild32	_	((=2 ))=2 <<=1 >>=1 ##=1
+FactionD	airshipGuild34	_	<<=1 >>=1
+FactionD	airshipGuild36	_	((=1 ))=1 <<=1 >>=1
+FactionD	airshipGuild37	_	[[=1 ]]=1 <<=1 >>=1
+FactionD	p121	_	((=1 ))=1
+FactionD	airshipGuild38	_	<<=1 >>=1
+FactionD	airshipGuild39	_	[[=1 ]]=1
+FactionD	airshipGuild40	_	<<=1 >>=1
+FactionD	airshipGuild42	_	[[=1 ]]=1
+FactionD	p124	_	((=1 ))=1
+HighCD	agentCruel1	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+HighCD	agentCruel2	_	((=1 ))=1 <<=1 >>=1
+HighCD	agentCruel3	_	[[=1 ]]=1
+HighCD	agentCruel4	_	((=2 ))=2
+HighCD	agentKind1	_	<<=1 >>=1
+HighCD	agentKind2	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	agentKind3	_	<<=1 >>=1
+HighCD	agentKind4	_	[[=1 ]]=1 ((=1 ))=1
+HighCD	hc50	_	<<=1 >>=1
+HighCD	hc52	_	<<=1 >>=1 ##=1
+HighCD	hc54	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	hc56	_	<<=1 >>=1 ##=1
+HighCD	hc57	_	[[=1 ]]=1
+HighCD	hc58	_	((=3 ))=3 <<=1 >>=1 ##=1
+HighCD	hc59	_	[[=3 ]]=3 ##=1
+HighCD	hc61	_	[[=3 ]]=3
+HighCD	hc62	_	[[=2 ]]=2 ##=1
+HighCD	p104	_	((=1 ))=1
+HighCD	hc63	_	((=1 ))=1 ##=1
+HighCD	hc64	_	[[=1 ]]=1 ((=2 ))=2
+HighCD	hc65	_	[[=2 ]]=2 ##=1
+HighCD	hc66	_	[[=1 ]]=1
+HighCD	hc67b	_	[[=1 ]]=1
+HighCD	hc71	_	<<=1 >>=1
+HighCD	hc76	_	[[=2 ]]=2
+HighCD	hc77	_	[[=3 ]]=3
+HighCD	hc78	_	[[=1 ]]=1
+HighCD	hc79b	_	[[=1 ]]=1
+HighCD	hc80	_	[[=1 ]]=1
+HighCD	hc80b	_	[[=1 ]]=1
+HighCD	hc81b	_	[[=2 ]]=2
+HighCD	hc91	_	[[=1 ]]=1 ((=1 ))=1
+HighCD	hc92	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc93	_	((=2 ))=2 <<=1 >>=1
+HighCD	hc94	_	((=1 ))=1 ##=1
+HighCD	hc96	_	[[=1 ]]=1
+HighCD	hc101	_	<<=1 >>=1 ##=1
+HighCD	hc102	_	[[=1 ]]=1 ##=1
+HighCD	hc106	_	<<=1 >>=1 ##=1
+HighCD	hc107	_	((=2 ))=2
+HighCD	p115	_	((=1 ))=1
+HighCD	hc109	_	<<=1 >>=1
+HighCD	hc110	_	<<=1 >>=1 ##=1
+HighCD	p118	_	((=1 ))=1
+HighCD	hc117	_	<<=1 >>=1
+HighCD	hc120	_	<<=1 >>=1 ##=1
+HighCD	hc121	_	[[=1 ]]=1 ((=2 ))=2 ##=1
+HighCD	hc122	_	((=3 ))=3 <<=1 >>=1 ##=1
+HighCD	hc123	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc124	_	[[=1 ]]=1
+HighCD	hc125	_	((=1 ))=1
+HighCD	hc126	_	[[=2 ]]=2
+HighCD	hc127	_	[[=1 ]]=1 ##=1
+HighCD	hc131	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	hc134	_	##=1
+HighCD	hc135	_	[[=2 ]]=2
+HighCD	hc137	_	[[=1 ]]=1 ((=2 ))=2 ##=1
+HighCD	hc138	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc139	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	hc140	_	((=1 ))=1
+HighCD	hc142	_	[[=1 ]]=1
+HighCD	hc144	_	[[=1 ]]=1
+HighCD	hc146	_	((=2 ))=2
+HighCD	hc147	_	((=1 ))=1
+HighCD	hc148	_	##=1
+HighCD	hc152	_	((=1 ))=1
+HighCD	hc154	_	((=1 ))=1
+HighCD	chainedGod6	_	((=1 ))=1 ##=1
+HighCD	chainedGod7	_	<<=1 >>=1
+HighCD	chainedGod11	_	##=1
+HighCD	chainedGod13	_	((=1 ))=1 ##=1
+HighCD	chainedGod14	_	((=2 ))=2 <<=1 >>=1
+HighCD	chainedGod15	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+HighCD	admiral1	_	<<=1 >>=1
+HighCD	admiral2	_	((=3 ))=3
+HighCD	admiral3	_	((=2 ))=2
+HighCD	admiral4	_	((=2 ))=2
+HighCD	hc171	_	((=2 ))=2
+HighCD	hc172	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc173	_	((=1 ))=1
+HighCD	hc175	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc176	_	((=1 ))=1
+HighCD	hc178	_	((=1 ))=1
+HighCD	hc180	_	((=1 ))=1
+HighCD	hc181	_	((=1 ))=1
+HighCD	hc183	_	((=1 ))=1 ##=1
+HighCD	hc187	_	[[=1 ]]=1
+HighCD	hc189	_	[[=2 ]]=2 ##=1
+HighCD	p662	_	((=1 ))=1
+HighCD	hc191	_	[[=1 ]]=1
+HighCD	hc191b	_	[[=2 ]]=2
+HighCD	hc192	_	[[=2 ]]=2 ((=1 ))=1
+HighCD	hc194	_	[[=1 ]]=1
+HighCD	hc195	_	((=1 ))=1
+HighCD	hc197	_	((=1 ))=1
+HighCD	hc200	_	((=1 ))=1
+HighCD	hc201	_	((=1 ))=1
+HighCD	hc202	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc203	_	[[=3 ]]=3
+HighCD	hc204	_	((=2 ))=2
+HighCD	hc205	_	((=1 ))=1 <<=2 >>=2
+HighCD	hc206	_	[[=1 ]]=1 ##=1
+HighCD	hc207	_	[[=1 ]]=1
+HighCD	hc208	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc209	_	((=1 ))=1
+HighCD	hc211	_	<<=1 >>=1 ##=1
+HighCD	hc212	_	<<=1 >>=1
+HighCD	hc213	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	hc216	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc217	_	((=1 ))=1
+HighCD	hc218	_	((=2 ))=2
+HighCD	hc219	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc252	_	[[=2 ]]=2 ##=1
+HighCD	hc220	_	<<=2 >>=2 ##=1
+HighCD	hc221	_	((=2 ))=2 <<=1 >>=1
+HighCD	hc222	_	((=2 ))=2
+HighCD	hc223	_	((=2 ))=2 <<=1 >>=1
+HighCD	hc224	_	((=2 ))=2
+HighCD	hc225	_	<<=1 >>=1
+HighCD	hc227	_	((=1 ))=1
+HighCD	hc231	_	<<=1 >>=1
+HighCD	hc233	_	[[=2 ]]=2
+HighCD	hc234	_	((=1 ))=1
+HighCD	p679	_	((=1 ))=1
+HighCD	hc235	_	((=2 ))=2
+HighCD	hc236	_	<<=1 >>=1
+HighCD	hc237	_	((=1 ))=1 <<=1 >>=1
+HighCD	hc239	_	((=1 ))=1
+HighCD	hc240	_	((=1 ))=1
+HighCD	hc241	_	((=1 ))=1
+HighCD	hc243	_	((=1 ))=1
+HighCD	hc244	_	<<=1 >>=1
+HighCD	hc245	_	((=1 ))=1
+HighCD	hc246	_	((=1 ))=1
+HighCD	hc247	_	[[=2 ]]=2
+HighCD	hc249	_	[[=1 ]]=1
+HighCD	coop32	_	((=2 ))=2
+HighCD	coop34	_	<<=1 >>=1
+HighCD	coop42	_	<<=1 >>=1
+HighCD	coop43	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	coop44	_	((=1 ))=1
+HighCD	coop45	_	<<=1 >>=1
+HighCD	coop99	_	<<=1 >>=1 ##=1
+HighCD	coop100	_	<<=2 >>=2 ##=1
+HighCD	coop101	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	coop102	_	((=1 ))=1
+HighCD	coop104	_	<<=1 >>=1 ##=1
+HighCD	coop105	_	((=1 ))=1 <<=2 >>=2 ##=1
+HighCD	coop35	_	((=1 ))=1
+HighCD	coop37	_	((=1 ))=1
+HighCD	coop38	_	((=1 ))=1
+HighCD	coop39	_	((=2 ))=2
+HighCD	caerAgent2	_	((=1 ))=1
+HighCD	caerAgent3	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer3	_	<<=1 >>=1 ##=1
+HighCD	caer5	_	((=1 ))=1
+HighCD	caer6	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer7	_	<<=1 >>=1
+HighCD	caer8	_	<<=1 >>=1
+HighCD	caer9	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	caer10	_	<<=1 >>=1
+HighCD	caer21	_	[[=1 ]]=1
+HighCD	caer22	_	((=1 ))=1
+HighCD	caer23	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer24	_	((=1 ))=1
+HighCD	caer25	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	caer26	_	<<=1 >>=1
+HighCD	caer30	_	[[=1 ]]=1
+HighCD	caer31	_	[[=1 ]]=1
+HighCD	caer32	_	((=2 ))=2 <<=1 >>=1 ##=1
+HighCD	caer33	_	((=1 ))=1
+HighCD	caer34	_	((=2 ))=2
+HighCD	caer35	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer37	_	<<=1 >>=1 ##=1
+HighCD	caer39	_	<<=1 >>=1 ##=1
+HighCD	caer40	_	[[=1 ]]=1 ((=1 ))=1
+HighCD	caer43	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer44	_	((=2 ))=2 <<=1 >>=1
+HighCD	caer45	_	<<=1 >>=1
+HighCD	caer46	_	<<=1 >>=1
+HighCD	caer48	_	<<=1 >>=1
+HighCD	caer51	_	[[=1 ]]=1 ((=1 ))=1
+HighCD	caer53	_	((=1 ))=1
+HighCD	caer54	_	<<=1 >>=1
+HighCD	caer55	_	<<=1 >>=1
+HighCD	caer56	_	<<=1 >>=1
+HighCD	caer58	_	((=1 ))=1
+HighCD	caer60	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer61	_	[[=1 ]]=1
+HighCD	caer62	_	[[=1 ]]=1
+HighCD	caer65	_	((=1 ))=1
+HighCD	caer67	_	<<=1 >>=1 ##=1
+HighCD	caer71	_	((=1 ))=1
+HighCD	caer72	_	[[=1 ]]=1
+HighCD	caer73	_	((=2 ))=2
+HighCD	p614	_	((=1 ))=1
+HighCD	caer77	_	<<=1 >>=1
+HighCD	caer79	_	[[=2 ]]=2 <<=1 >>=1
+HighCD	caer80	_	##=1
+HighCD	caer81	_	((=2 ))=2 <<=1 >>=1 ##=1
+HighCD	p615	_	((=1 ))=1
+HighCD	caer83	_	((=1 ))=1
+HighCD	caer84	_	((=1 ))=1
+HighCD	caer86	_	<<=1 >>=1 ##=1
+HighCD	caer87	_	##=1
+HighCD	caer89	_	((=1 ))=1
+HighCD	caer90	_	((=1 ))=1
+HighCD	caer91	_	((=2 ))=2
+HighCD	caer92	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer93	_	((=1 ))=1
+HighCD	caer94	_	((=1 ))=1
+HighCD	caer95	_	((=1 ))=1
+HighCD	caer97	_	((=2 ))=2
+HighCD	caer98	_	((=2 ))=2
+HighCD	caer99	_	((=1 ))=1
+HighCD	caer100	_	((=1 ))=1
+HighCD	caer101	_	((=1 ))=1
+HighCD	caer102	_	[[=2 ]]=2
+HighCD	caer103	_	[[=1 ]]=1
+HighCD	caer104	_	((=1 ))=1
+HighCD	caer106	_	((=1 ))=1
+HighCD	caer107	_	((=1 ))=1
+HighCD	caer108	_	((=1 ))=1
+HighCD	caer109	_	((=2 ))=2
+HighCD	caer110	_	((=1 ))=1
+HighCD	caer111	_	((=2 ))=2
+HighCD	caer112	_	((=2 ))=2
+HighCD	caer114	_	((=1 ))=1 ##=1
+HighCD	caer115	_	((=1 ))=1
+HighCD	caer116	_	((=1 ))=1
+HighCD	caer119	_	((=1 ))=1
+HighCD	caer120	_	((=1 ))=1
+HighCD	caer121	_	((=1 ))=1 ##=1
+HighCD	caer125	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer126	_	<<=1 >>=1
+HighCD	caer127	_	((=1 ))=1
+HighCD	caer128	_	##=1
+HighCD	caer130	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer132	_	((=1 ))=1
+HighCD	caer210	_	((=2 ))=2
+HighCD	caer212	_	((=2 ))=2 <<=1 >>=1 ##=1
+HighCD	caer213	_	((=2 ))=2 <<=1 >>=1
+HighCD	caer214	_	((=2 ))=2
+HighCD	caer215	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	caer216	_	<<=1 >>=1
+HighCD	caer217	_	<<=1 >>=1
+HighCD	caer218	_	((=1 ))=1 ##=1
+HighCD	caer219	_	((=1 ))=1
+HighCD	caer222	_	((=1 ))=1
+HighCD	caer223	_	((=1 ))=1 ##=1
+HighCD	caer224	_	((=2 ))=2
+HighCD	caer225	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+HighCD	caer227	_	((=2 ))=2 ##=1
+HighCD	p694	_	((=1 ))=1
+HighCD	caer229	_	((=1 ))=1
+HighCD	caer232	_	((=2 ))=2
+HighCD	p697	_	((=1 ))=1
+HighCD	caer233	_	<<=1 >>=1
+HighCD	caer234	_	<<=1 >>=1
+HighCD	caer235	_	<<=1 >>=1 ##=1
+HighCD	caer236	_	<<=2 >>=2 ##=1
+HighCD	caer237	_	((=1 ))=1
+HighCD	caer238	_	((=1 ))=1 ##=1
+HighCD	p698	_	((=1 ))=1
+HighCD	caer239	_	<<=1 >>=1
+HighCD	caer240	_	<<=1 >>=1
+HighCD	caer241	_	<<=1 >>=1
+HighCD	p699	_	((=1 ))=1
+HighCD	caer201	_	<<=1 >>=1 ##=1
+HighCD	caer202	_	((=2 ))=2 <<=1 >>=1
+HighCD	caer203	_	((=1 ))=1
+HighCD	caer204	_	((=1 ))=1
+HighCD	caer205	_	<<=1 >>=1
+HighCD	caer207	_	[[=2 ]]=2
+HighCD	caer209	_	((=2 ))=2
+HighCD	caer244	_	<<=1 >>=1
+HighCD	caer246	_	<<=1 >>=1
+HighCD	caer247	_	[[=1 ]]=1 ((=1 ))=1
+HighCD	caer248	_	((=1 ))=1
+HighCD	caer249	_	((=1 ))=1
+HighCD	caer250	_	((=2 ))=2
+HighCD	caer251	_	<<=1 >>=1
+HighCD	caer253	_	((=1 ))=1
+HighCD	caer254	_	((=1 ))=1
+HighCD	caer256	_	((=1 ))=1
+HighCD	caer259	_	((=1 ))=1 <<=1 >>=1
+HighCD	caer262	_	<<=1 >>=1 ##=1
+HighCD	caer263	_	((=1 ))=1 <<=1 >>=1 ##=1
+isle	Ras1	_	<<=1 >>=1
+isle	Ras2	_	((=1 ))=1 ##=1
+isle	Ras3	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+isle	Ras5	_	[[=1 ]]=1 ((=1 ))=1
+isle	Ras6	_	[[=1 ]]=1 ##=1
+isle	Ras7	_	[[=1 ]]=1 ##=1
+isle	Ras8	_	<<=1 >>=1
+isle	Ras9	_	##=1
+isle	Ras11	_	[[=2 ]]=2
+isle	Ras12	_	##=1
+isle	Ras14	_	##=1
+isle	Ras15	_	((=1 ))=1
+isle	Ras17	_	##=1
+isle	Ras19	_	[[=1 ]]=1 ##=1
+isle	Ras20	_	##=1
+isle	Ras21	_	##=1
+isle	Ras23	_	((=1 ))=1
+isle	Ras24	_	[[=2 ]]=2 ##=1
+isle	Ras26	_	[[=2 ]]=2 ##=1
+isle	Ras27	_	[[=1 ]]=1 ##=1
+isle	Ras31	_	##=1
+isle	Ras33	_	<<=1 >>=1 ##=1
+isle	Ras35	_	##=1
+isle	Ras36	_	##=1
+isle	Ras37	_	##=1
+isle	Ras38	_	[[=1 ]]=1 ##=1
+isle	Ras39	_	##=1
+isle	Ras43	_	##=1
+isle	Ras44	_	##=1
+isle	Ras46	_	[[=2 ]]=2 ##=1
+isle	Ras47	_	##=1
+isle	Ras48	_	##=1
+isle	Ras50	_	##=1
+isle	Ras52	_	##=1
+isle	Ras55	_	[[=1 ]]=1
+isle	Ras56	_	##=1
+isle	RasP3	_	<<=1 >>=1
+isle	DesSwitch1	_	[[=1 ]]=1 <<=2 >>=2 ##=1
+isle	DesSwitch2	_	<<=2 >>=2 ##=1
+isle	DesSwitch3	_	<<=2 >>=2 ##=1
+isle	DesSwitch4	_	<<=2 >>=2 ##=1
+isle	DesSwitch5	_	<<=1 >>=1
+isle	Pulmona1	_	<<=1 >>=1
+isle	Pulmona2	_	%%
+isle	Pulmona3	_	%% ##=1
+isle	Pulmona6	_	[[=1 ]]=1 ##=1
+isle	Pulmona7	_	[[=1 ]]=1 ##=1
+isle	Pulmona8	_	[[=1 ]]=1
+isle	Pulmona10	_	##=1
+isle	Pulmona11	_	[[=1 ]]=1 ##=1
+isle	PulmonaP2	_	@@
+isle	PulmonaP4	_	<<=1 >>=1
+isle	Drangorg1	_	<<=1 >>=1 ##=1
+isle	Drangorg2	_	<<=1 >>=1
+isle	Drangorg3	_	<<=1 >>=1
+isle	Drangorg4	_	<<=1 >>=1 ##=1
+isle	Drangorg5	_	<<=1 >>=1
+isle	Drangorg7	_	<<=1 >>=1
+isle	Drangorg11	_	<<=1 >>=1 ##=1
+isle	Drangorg12	_	((=2 ))=2
+isle	Drangorg13	_	[[=1 ]]=1 ((=2 ))=2
+isle	Drangorg14	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+isle	Drangorg15	_	<<=1 >>=1 ##=1
+isle	Drangorg17	_	((=1 ))=1
+isle	Drangorg18	_	<<=1 >>=1 ##=1
+isle	Drangorg20	_	<<=1 >>=1 ##=1
+isle	Drangorg21	_	<<=1 >>=1
+isle	Drangorg22	_	##=1
+isle	Drangorg23	_	[[=1 ]]=1 ((=2 ))=2
+isle	Drangorg24	_	<<=1 >>=1
+isle	Drangorg25	_	<<=1 >>=1
+isle	Drangorg26	_	<<=1 >>=1 ##=1
+isle	Drangorg27	_	<<=2 >>=2 ##=1
+isle	Drangorg29	_	<<=1 >>=1 ##=1
+isle	Drangorg30	_	##=1
+isle	Drangorg31	_	((=2 ))=2 <<=1 >>=1
+isle	Drangorg32	_	((=2 ))=2
+isle	Drangorg33	_	<<=1 >>=1
+isle	Drangorg34	_	((=1 ))=1
+isle	Drangorg36	_	[[=1 ]]=1
+isle	Drangorg37	_	((=1 ))=1
+isle	Drangorg40	_	((=1 ))=1 ##=1
+isle	Drangorg41	_	##=1
+isle	Drangorg43	_	[[=1 ]]=1 ##=1
+isle	Drangorg44	_	<<=1 >>=1
+isle	Drangorg45	_	<<=1 >>=1
+isle	DrangorgP6	_	<<=1 >>=1
+isle	DrangorgP9	_	<<=1 >>=1
+isle	MemUnionF	_	##=1
+isle	Kaea1	_	<<=2 >>=2 ##=1
+isle	Kaea2	_	<<=1 >>=1 ##=1
+isle	Kaea3	_	<<=1 >>=1 ##=1
+isle	Kaea4	_	((=1 ))=1
+isle	Kaea6	_	<<=1 >>=1 ##=1
+isle	Kaea7	_	<<=1 >>=1 ##=1
+isle	Kaea9	_	##=1
+isle	Kaea11	_	[[=1 ]]=1 ##=1
+isle	Kaea14	_	<<=1 >>=1
+isle	Kaea15	_	[[=1 ]]=1 ##=1
+isle	Kaea16	_	<<=1 >>=1 ##=1
+isle	Kaea17	_	##=1
+isle	Kaea18	_	##=1
+isle	Kaea19	_	<<=1 >>=1 ##=1
+isle	Kaea20	_	[[=1 ]]=1 ##=1
+isle	Kaea21	_	<<=1 >>=1 ##=1
+isle	Kaea22	_	<<=1 >>=1 ##=1
+isle	KaeaP3	_	((=1 ))=1
+godQD	poly1	_	<<=1 >>=1 ##=1
+godQD	poly2	_	<<=1 >>=1
+godQD	poly3	_	<<=2 >>=2 ##=1
+godQD	poly4	_	((=1 ))=1 <<=1 >>=1 ##=1
+godQD	poly8	_	<<=1 >>=1
+godQD	poly10	_	<<=1 >>=1 ##=1
+godQD	poly20	_	<<=1 >>=1 ##=1
+godQD	poly22	_	<<=1 >>=1
+godQD	poly30	_	<<=1 >>=1 ##=2
+godQD	polyp17	_	<<=1 >>=1
+godQD	poly31	_	<<=1 >>=1
+godQD	poly32	_	((=1 ))=1
+godQD	poly50	_	<<=1 >>=1 ##=1
+godQD	inq1	_	<<=1 >>=1
+godQD	inq23	_	##=1
+godQD	ch1	_	@@
+godQD	farmer4	_	%%
+godQD	farmer5	_	##=1
+godQD	farmer6	_	&&
+godQD	starverA	_	<<=1 >>=1 ##=1
+godQD	starverB1	_	<<=1 >>=1 ##=1
+godQD	starverB2	_	<<=1 >>=1 ##=1
+godQD	fo2	_	<<=1 >>=1 ##=1
+godQD	fo3	_	<<=1 >>=1 ##=1
+godQD	fo21	_	<<=1 >>=1
+godQD	ch2	_	@@
+godQD	fo12	_	%%
+godQD	fo13	_	&&
+godQD	pgth2	_	##=1
+godQD	castleGuard1	_	##=1
+godQD	inqHunterA1	_	[[=1 ]]=1 ##=1
+godQD	inqHunterA2	_	##=1
+godQD	inqHunterB2	_	##=1
+godQD	inqHunterC1	_	[[=1 ]]=1 ##=1
+ArtifactQ	m1	_	<<=1 >>=1 ##=1
+ArtifactQ	m3	_	<<=1 >>=1 ##=1
+ArtifactQ	m4	_	<<=1 >>=1 ##=1
+ArtifactQ	m6	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+ArtifactQ	m7	_	[[=1 ]]=1 ##=1
+ArtifactQ	m8	_	##=1
+ArtifactQ	m9	_	[[=1 ]]=1
+ArtifactQ	m10	_	[[=1 ]]=1 ##=1
+ArtifactQ	m12	_	((=1 ))=1
+ArtifactQ	fm2	_	<<=1 >>=1 ##=1
+ArtifactQ	c4	_	((=1 ))=1 ##=1
+ArtifactQ	m20alt	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+ArtifactQ	m21	_	[[=1 ]]=1
+ArtifactQ	p20	_	[[=1 ]]=1
+EndQD	banishedLiberty2	_	##=1
+ITEM	compass|2	_	[[=2 ]]=2 #=2
+ITEM	scope|2	_	#=1
+ITEM	superPick|2	_	#=1
+ITEM	lockbug|2	_	#=1
+ITEM	temporalPickaxe|2	_	#=1
+ITEM	ore|2	_	#=1
+ITEM	ore|4	_	#=1
+ITEM	ore|6	_	#=1
+ITEM	ore|10	_	#=1
+ITEM	ore|12	_	#=1
+ITEM	thread|2	_	#=1
+ITEM	thread|4	_	#=1
+ITEM	aqua|2	_	#=1
+ITEM	aqua|4	_	#=1
+ITEM	aqua|6	_	#=1
+ITEM	herbRed|2	_	#=1
+ITEM	herbBlue|2	_	#=1
+ITEM	herbYellow|2	_	#=1
+ITEM	herbShroom|2	_	#=1
+ITEM	treasure|2	_	#=1
+ITEM	treasure|4	_	#=1
+ITEM	treasure|6	_	#=1
+ITEM	beer|2	_	#=1
+ITEM	scryshroomTea|2	_	#=1
+ITEM	cwkTea|2	_	#=1
+ITEM	wine|2	_	#=1
+ITEM	wine|4	_	#=1
+ITEM	wine|6	_	#=1
+ITEM	wine|8	_	#=1
+ITEM	wine|10	_	#=1
+ITEM	wine|12	_	#=1
+ITEM	potionHealth|2	_	#=1
+ITEM	potionMana|2	_	#=1
+ITEM	potionStamina|2	_	#=1
+ITEM	potionTruth|2	_	#=1
+ITEM	potionPoison|2	_	#=1
+ITEM	potionLuck|2	_	#=1
+ITEM	potionElixir|2	_	#=1
+ITEM	potionCast|2	_	#=1
+ITEM	potionRegen|2	_	#=1
+ITEM	potionDef|2	_	#=1
+ITEM	sword|2	_	#=1
+ITEM	sword|4	_	#=1
+ITEM	sword|6	_	#=1
+ITEM	sword|8	_	#=1
+ITEM	sword|12	_	#=1
+ITEM	dagger|2	_	#=1
+ITEM	dagger|4	_	#=1
+ITEM	dagger|6	_	#=1
+ITEM	dagger|8	_	#=1
+ITEM	dagger|10	_	#=1
+ITEM	dagger|12	_	#=1
+ITEM	dagger|14	_	#=1
+ITEM	greatsword|4	_	#=1
+ITEM	greatsword|6	_	#=1
+ITEM	greatsword|8	_	#=1
+ITEM	greatsword|10	_	#=1
+ITEM	greatsword|12	_	#=1
+ITEM	greatsword|14	_	#=1
+ITEM	bow|2	_	#=1
+ITEM	bow|4	_	#=1
+ITEM	bow|6	_	#=1
+ITEM	bow|8	_	#=1
+ITEM	bow|10	_	#=1
+ITEM	bow|12	_	#=1
+ITEM	bow|14	_	#=1
+ITEM	throwableKnife|2	_	#=1
+ITEM	throwableStar|4	_	#=1
+ITEM	throwableBomb|2	_	#=1
+ITEM	throwableBomb|6	_	#=1
+ITEM	plateArmour|4	_	#=1
+ITEM	clothesMight|2	_	#=1
+ITEM	clothesMight|4	_	#=1
+ITEM	hatMight|2	_	#=1
+ITEM	hatMight|4	_	#=1
+ITEM	clothesDef|2	_	#=1
+ITEM	clothesDef|4	_	#=1
+ITEM	hatDef|2	_	#=1
+ITEM	hatDef|4	_	#=1
+ITEM	clothesPersona|2	_	#=1
+ITEM	clothesPersona|4	_	#=1
+ITEM	clothesPersona|6	_	#=1
+ITEM	hatPersona|2	_	#=1
+ITEM	hatPersona|4	_	#=1
+ITEM	hatPersona|6	_	#=1
+ITEM	clothesWisdom|2	_	#=1
+ITEM	clothesWisdom|4	_	#=1
+ITEM	clothesWisdom|6	_	#=1
+ITEM	hatWisdom|2	_	#=1
+ITEM	hatWisdom|4	_	#=1
+ITEM	hatWisdom|6	_	#=1
+ITEM	clothesGuile|2	_	#=1
+ITEM	clothesGuile|4	_	#=1
+ITEM	clothesGuile|6	_	#=1
+ITEM	hatGuile|2	_	#=1
+ITEM	hatGuile|4	_	#=1
+ITEM	hatGuile|6	_	#=1
+ITEM	clothesEmberian|2	_	[[=2 ]]=2 #=1
+ITEM	clothesEmberian|4	_	[[=2 ]]=2 #=1
+ITEM	clothesEmberian|6	_	[[=2 ]]=2 #=1
+ITEM	clothesEmberian|14	_	[[=2 ]]=2 #=1
+ITEM	hatEmberian|2	_	[[=1 ]]=1 #=1
+ITEM	hatEmberian|4	_	[[=1 ]]=1 #=1
+ITEM	hatEmberian|6	_	[[=1 ]]=1 #=1
+ITEM	hatEmberian|14	_	[[=1 ]]=1 #=1
+ITEM	goblinMask|2	_	[[=1 ]]=1 #=1
+ITEM	ringEntice|2	_	[[=1 ]]=1 #=1
+ITEM	cultistHood|2	_	#=1
+ITEM	crusadeHelm|2	_	#=1
+ITEM	gasMask|2	_	[[=1 ]]=1 #=1
+ITEM	speedShoes|2	_	#=1
+ITEM	hatWizard|2	_	#=1
+ITEM	hatWizard|4	_	#=1
+ITEM	hatWizard|6	_	#=1
+ITEM	clothesEntice|2	_	[[=1 ]]=1 #=1
+ITEM	clothesEntice|4	_	[[=1 ]]=1 #=1
+ITEM	clothesEntice|6	_	[[=1 ]]=1 #=1
+ITEM	stealthCloak|2	_	#=1
+ITEM	portalLocket|2	_	#=1
+ITEM	parryBuckler|2	_	[[=1 ]]=1 #=1
+ITEM	gemGlove|2	_	#=1
+ITEM	specs|2	_	#=1
+ITEM	familiar|2	_	#=1
+ITEM	vampiricAmulet|2	_	#=1
+ITEM	guildMask|2	_	#=1
+ITEM	perfume|2	_	#=1
+ITEM	summonAccessory|2	_	#=1
+ITEM	summonRing|2	_	#=1
+ITEM	charmDeadGod|2	_	[[=3 ]]=3 #=1
+ITEM	punishmentGlove|2	_	#=1
+ITEM	ringHealth|2	_	[[=1 ]]=1 #=2
+ITEM	ringHealthPlus|2	_	[[=2 ]]=2 #=1
+ITEM	ringMana|2	_	[[=1 ]]=1 #=1
+ITEM	ringManaPlus|2	_	[[=2 ]]=2 #=1
+ITEM	ringStamina|2	_	[[=1 ]]=1 #=1
+ITEM	ringStaminaPlus|2	_	[[=2 ]]=2 #=1
+ITEM	ringRobust|2	_	[[=3 ]]=3 #=1
+ITEM	ringRejuvinate|2	_	[[=2 ]]=2 #=1
+ITEM	ringRejuvinateWeak|2	_	[[=2 ]]=2 #=1
+ITEM	ringStimulus|2	_	[[=2 ]]=2 #=1
+ITEM	ringSpellcraft|2	_	[[=1 ]]=1 #=1
+ITEM	ringStoneskin|2	_	[[=1 ]]=1 #=1
+ITEM	ringStoneskinPlus|2	_	[[=1 ]]=1 #=1
+ITEM	ringFeather|2	_	[[=1 ]]=1 #=1
+ITEM	ringBargain|2	_	[[=1 ]]=1 #=1
+ITEM	ringBargainPlus|2	_	[[=1 ]]=1 #=1
+ITEM	ringPotion|2	_	[[=1 ]]=1 #=1
+ITEM	ringPoisonResist|2	_	#=1
+ITEM	ringSturdy|2	_	[[=2 ]]=2 #=1
+ITEM	ringBloodSyphon|2	_	#=1
+ITEM	ringMindSyphon|2	_	#=1
+ITEM	paeguthParasite|2	_	#=1
+ITEM	unionCharm|2	_	#=1
+ITEM	accessoryWizardLeft|2	_	#=1
+ITEM	accessoryWizardRight|2	_	#=1
+ITEM	hypnoticBrooch|2	_	[[=1 ]]=1 #=1
+ITEM	enticeAmp|2	_	[[=2 ]]=2
+ITEM	godWarPendant|2	_	#=1
+ITEM	loreBoost|2	_	#=1
+ITEM	charmBoost|2	_	#=1
+ITEM	barterBoost|2	_	#=1
+ITEM	agilityBoost|2	_	#=1
+ITEM	spellcastBoost|2	_	#=1
+ITEM	bedBoost|2	_	#=1
+ITEM	missingFinger|2	_	[[=3 ]]=3 #=1
+ITEM	spectralFinger|2	_	[[=1 ]]=1 #=1
+ITEM	cranialModerator|2	_	#=1
+ITEM	spellSpeed|2	_	#=1
+ITEM	spellHeal|2	_	#=1
+ITEM	spellTime|2	_	#=1
+ITEM	spellSlow|2	_	#=1
+ITEM	spellTeleport|2	_	#=1
+ITEM	spellDispel|2	_	#=1
+ITEM	spellFade|2	_	#=1
+ITEM	spellSummon|2	_	#=1
+ITEM	spellSummonRanged|2	_	#=1
+ITEM	spellSummonCaster|2	_	#=1
+ITEM	spellSummonShield|2	_	#=1
+ITEM	spellBurn|2	_	#=1
+ITEM	spellMissile|2	_	#=1
+ITEM	spellFlechette|2	_	#=1
+ITEM	spellPoisonFlech|2	_	#=1
+ITEM	spellHome|2	_	#=1
+ITEM	spellShield|2	_	#=1
+ITEM	spellUltima|2	_	#=1
+ITEM	spellCharm|2	_	#=1
+ITEM	manorSpellbook|2	_	[[=1 ]]=1 #=1
+ITEM	bugSails|2	_	#=1
+ITEM	bugHull|2	_	#=1
+ITEM	bugCabin|2	_	#=1
+ITEM	superCabin|2	_	#=1
+ITEM	deedManor|2	_	[[=2 ]]=2 #=1
+ITEM	deedSepulchre|2	_	[[=1 ]]=1
+ITEM	deedFerropolis|2	_	[[=1 ]]=1
+ITEM	manorKey|2	_	[[=1 ]]=1 #=1
+ITEM	furnishUnion|2	_	#=1
+ITEM	furnishEndless|2	_	#=1
+ITEM	furnishClockwork|2	_	#=1
+ITEM	furnishOutlaw|2	_	#=1
+ITEM	passport|2	_	#=1
+ITEM	journal|2	_	#=1
+ITEM	pwyllSacredKey|2	_	#=1
+ITEM	pwyllLedgerItem|2	_	#=1
+ITEM	pwyllSmugglerKey|2	_	#=1
+ITEM	innogenCrate|2	_	#=1
+ITEM	paeguthArtifact|2	_	#=1
+ITEM	paeguthDgnKey|2	_	#=1
+ITEM	castlePoison|2	_	[[=1 ]]=1 #=1
+ITEM	collectibleHallow|2	_	[[=1 ]]=1 #=1
+ITEM	keyBone|2	_	<<=2 >>=2 #=2
+ITEM	manorStatueArm1|2	_	#=1
+ITEM	manorStatueArm2|2	_	#=1
+ITEM	manorStatueHead|2	_	#=1
+ITEM	manorSpellbookKey|2	_	[[=2 ]]=2 #=1
+ITEM	redKey|2	_	[[=2 ]]=2 #=1
+ITEM	rustburgKey|2	_	[[=1 ]]=1 #=1
+ITEM	creatrDungeonKeyA|2	_	#=1
+ITEM	creatrDungeonKeyB|2	_	#=1
+ITEM	portalKey|2	_	[[=1 ]]=1 #=1
+ITEM	academyProof|2	_	[[=1 ]]=1 #=1
+ITEM	map|2	_	[[=1 ]]=1 #=2
+ITEM	mapChart|2	_	[[=1 ]]=1 #=1
+ITEM	mapChartSpecial|2	_	[[=1 ]]=1 #=1
+ITEM	mapLandmark|2	_	[[=1 ]]=1 #=1
+ITEM	academyLetter|2	_	[[=3 ]]=3 #=1
+ITEM	terminusPrism|2	_	[[=1 ]]=1 #=1
+ITEM	vaultKey|2	_	#=1
+ITEM	underlandsKey|2	_	[[=1 ]]=1
+ITEM	tramKey|2	_	[[=2 ]]=2
+ITEM	queenNecklace|2	_	[[=1 ]]=1 #=1
+ITEM	thawMemoryPotion|2	_	[[=1 ]]=1 #=1
+ITEM	loyalBlood|2	_	[[=1 ]]=1 #=1
+ITEM	ribsCryptKey|2	_	[[=2 ]]=2
+ITEM	penitentKey|2	_	[[=2 ]]=2
+ITEM	phageEggs|2	_	#=1
+ITEM	urnAnguish|2	_	#=1
+ITEM	endlessMinesKey|2	_	[[=2 ]]=2 #=1
+ITEM	cadaverKey|2	_	[[=1 ]]=1 #=1
+ITEM	duchessDaughter|2	_	#=1
+ITEM	triangleKey|2	_	#=1
+ITEM	squareKey|2	_	#=1
+ITEM	factoryKey|2	_	[[=2 ]]=2 #=1
+ITEM	musicBoxCylinder|2	_	[[=1 ]]=1 #=1
+ITEM	cwkGraveyardKey|2	_	[[=1 ]]=1 #=1
+ITEM	travelPermit|2	_	[[=1 ]]=1 #=1
+ITEM	mikhailPassport|2	_	#=1
+ITEM	visionsYoussef|2	_	#=1
+ITEM	visionsFrost|2	_	[[=3 ]]=3 #=1
+ITEM	visionsA|2	_	#=1
+ITEM	visionsB|2	_	#=1
+ITEM	visionsC|2	_	#=1
+ITEM	visionsD|2	_	#=1
+ITEM	visionsE|2	_	#=1
+ITEM	visionsF|2	_	#=1
+ITEM	summonSpider|2	_	[[=2 ]]=2 #=1
+ITEM	aphraNote|2	_	[[=4 ]]=4 #=2
+ITEM	aphraHouseKey|2	_	#=1
+ITEM	aphraPunchcard|2	_	[[=2 ]]=2 #=1
+ITEM	saboteurPunchcard|2	_	[[=2 ]]=2 #=1
+ITEM	machinistInsignia|2	_	#=1
+ITEM	aphraMusic|2	_	#=1
+ITEM	aphraTranscript|2	_	#=1
+ITEM	olegCandle|2	_	#=1
+ITEM	smugglerKey|2	_	[[=3 ]]=3 #=2
+ITEM	olegLocket|2	_	#=1
+ITEM	cwkGodKeyA|2	_	#=1
+ITEM	cwkGodKeyB|2	_	#=1
+MainQD	inq2-4	_	((=1 ))=1
+MainQD	inq2-6	_	[[=3 ]]=3
+MainQD	inq2-8	_	[[=1 ]]=1
+MainQD	droneBC4	_	[[=1 ]]=1
+MainQD	bridge6	_	<<=1 >>=1 ##=1
+MainQD	bridgePwyll	_	[[=2 ]]=2 ##=1
+MainQD	UnderBasaltA1	_	<<=1 >>=1
+MainQD	UnderBasaltA2	_	<<=1 >>=1 ##=1
+MainQD	UnderBasaltA3	_	<<=1 >>=1 ##=1
+MainQD	UnderBasaltA4	_	((=1 ))=1
+MainQD	UnderBasaltA5	_	((=1 ))=1
+MainQD	UnderBasaltA7	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderBasaltA8	_	[[=1 ]]=1
+MainQD	UnderBasaltA9	_	<<=1 >>=1
+MainQD	UnderBasaltAP4	_	((=2 ))=2
+MainQD	UnderBasaltA10	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderBasaltA11	_	<<=1 >>=1
+MainQD	UnderBasaltA12	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+MainQD	UnderBasaltA16	_	[[=1 ]]=1 ((=1 ))=1
+MainQD	UnderBasaltA17	_	[[=2 ]]=2
+MainQD	UnderBasaltA19	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderBasaltA21	_	[[=1 ]]=1
+MainQD	UnderBasaltAP9	_	((=1 ))=1
+MainQD	UnderBasaltA22	_	<<=1 >>=1
+MainQD	UnderBasaltAP10	_	((=1 ))=1
+MainQD	UnderBasaltA23	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderBasaltA24	_	((=2 ))=2
+MainQD	UnderBasaltA25	_	((=1 ))=1
+MainQD	UnderDuchessA6	_	<<=1 >>=1 ##=1
+MainQD	UnderDuchessA7	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderDuchessA8	_	((=1 ))=1
+MainQD	UnderDuchessA9	_	((=1 ))=1
+MainQD	UnderDuchessA13	_	##=1
+MainQD	UnderDuchessA14	_	((=1 ))=1
+MainQD	UnderDuchessA16	_	((=1 ))=1
+MainQD	UnderDuchessA17	_	[[=1 ]]=1
+MainQD	UnderDuchessA18	_	[[=2 ]]=2
+MainQD	UnderEmberianA3	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	UnderEmberianA4	_	((=2 ))=2
+MainQD	UnderEmberianA5	_	[[=1 ]]=1 ((=2 ))=2
+MainQD	UnderEmberianA6	_	((=2 ))=2
+MainQD	UnderEmberianA7	_	<<=1 >>=1
+MainQD	UnderEmberianFollow1	_	<<=1 >>=1
+MainQD	UnderEmberianFollow3	_	<<=1 >>=1
+MainQD	UnderEmberianFollow6	_	<<=1 >>=1
+MainQD	UnderFrostA1	_	<<=1 >>=1 ##=1
+MainQD	UnderFrostA1R	_	<<=1 >>=1 ##=1
+MainQD	UnderFrostA2	_	<<=1 >>=1 ##=1
+MainQD	UnderFrostA4	_	<<=1 >>=1 ##=1
+MainQD	UnderFrostA5	_	[[=1 ]]=1 ((=2 ))=2
+MainQD	UnderFrostA6	_	[[=1 ]]=1 ((=1 ))=1
+MainQD	UnderFrostA7	_	<<=1 >>=1 ##=1
+MainQD	UnderFrostA8	_	##=1
+MainQD	UnderFrostA10	_	((=1 ))=1
+MainQD	UnderFrostA12	_	[[=1 ]]=1
+MainQD	UnderFrostA14	_	[[=2 ]]=2
+MainQD	UnderFrostA15	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderFrostB1	_	<<=1 >>=1 ##=1
+MainQD	UnderFrostB2	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderFrostB4	_	[[=2 ]]=2
+MainQD	UnderFrostB4b	_	[[=2 ]]=2
+MainQD	UnderFrostB5a	_	[[=2 ]]=2
+MainQD	UnderFrostB5b	_	[[=1 ]]=1
+MainQD	UnderFrostB8	_	##=1
+MainQD	UnderBasaltB1	_	[[=1 ]]=1 ((=1 ))=1
+MainQD	UnderBasaltB2	_	[[=1 ]]=1
+MainQD	UnderEmberianB1	_	<<=1 >>=1 ##=1
+MainQD	UnderEmberianB2	_	((=1 ))=1
+MainQD	UnderEmberianB3	_	((=1 ))=1
+MainQD	UnderEmberianB4	_	<<=1 >>=1
+MainQD	UnderDuchessB1	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderDuchessB2	_	((=1 ))=1
+MainQD	UnderDuchessB3	_	((=2 ))=2
+MainQD	UnderDuchessB4	_	((=2 ))=2 <<=2 >>=2
+MainQD	UnderDuchessB6	_	[[=2 ]]=2
+MainQD	UnderDuchessB7	_	[[=1 ]]=1
+MainQD	ShadeB1	_	((=2 ))=2
+MainQD	ShadeB2	_	((=1 ))=1
+MainQD	ShadeB4	_	((=1 ))=1
+MainQD	ShadeB5	_	<<=1 >>=1 ##=1
+MainQD	UnderBasaltC1	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderBasaltC2	_	[[=2 ]]=2
+MainQD	UnderBasaltC3	_	[[=1 ]]=1 ##=1
+MainQD	UnderBasaltC4	_	[[=1 ]]=1 ##=1
+MainQD	UnderFrostC1	_	((=3 ))=3 <<=1 >>=1 ##=2
+MainQD	UnderFrostC2	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	UnderFrostC3	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderFrostC4	_	[[=1 ]]=1
+MainQD	UnderFrostC5	_	[[=1 ]]=1
+MainQD	UnderFrostC6	_	((=1 ))=1
+MainQD	UnderDuchessD2	_	((=1 ))=1
+MainQD	UnderEmberianD1	_	[[=1 ]]=1 ((=1 ))=1
+MainQD	UnderEmberianD2	_	[[=1 ]]=1
+MainQD	UnderBasaltE1	_	[[=1 ]]=1
+MainQD	UnderDuchessE1	_	[[=1 ]]=1
+MainQD	UnderFrostE1	_	((=1 ))=1
+MainQD	UnderFrostE2	_	((=3 ))=3 <<=1 >>=1 ##=1
+MainQD	UnderBasaltF1	_	((=2 ))=2
+MainQD	UnderBasaltF2	_	<<=1 >>=1
+MainQD	UnderBasaltF3	_	[[=2 ]]=2
+MainQD	UnderBasaltF4	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderDuchessF1	_	[[=1 ]]=1
+MainQD	UnderEmberianF1	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderFrostF1	_	<<=1 >>=1
+MainQD	UnderFrostF2	_	((=2 ))=2
+MainQD	UnderFrostF3	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderFrostF4	_	((=1 ))=1
+MainQD	AvatarA2	_	<<=1 >>=1
+MainQD	AvatarA3	_	((=1 ))=1 ##=1
+MainQD	AvatarA4	_	<<=1 >>=1 ##=1
+MainQD	AvatarA5	_	((=1 ))=1
+MainQD	AvatarA6	_	((=1 ))=1
+MainQD	AvatarA9	_	<<=1 >>=1 ##=1
+MainQD	AvatarA10	_	((=1 ))=1
+MainQD	AvatarA11	_	<<=1 >>=1 ##=1
+MainQD	AvatarAP4	_	((=2 ))=2
+MainQD	AvatarA13	_	##=1
+MainQD	AvatarA16	_	##=1
+MainQD	AvatarA17	_	##=1
+MainQD	AvatarA18	_	##=1
+MainQD	AvatarA21	_	##=1
+MainQD	AvatarA28	_	((=1 ))=1 ##=1
+MainQD	AvatarA32	_	<<=1 >>=1 ##=1
+MainQD	underCharmHologram2	_	##=1
+MainQD	underCharmHologram3	_	@@ ((=1 ))=1
+MainQD	underCharmHologram4	_	%%
+MainQD	underCharmHologram6	_	##=2
+MainQD	underCharmHologram8	_	##=1
+MainQD	underCharmHologram9	_	&& ##=1
+MainQD	ShadeA1	_	<<=1 >>=1
+MainQD	ShadeA3	_	<<=1 >>=1 ##=1
+MainQD	ShadeA4	_	<<=1 >>=1 ##=1
+MainQD	UnderBasaltG1	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+MainQD	UnderBasaltG2	_	[[=1 ]]=1
+MainQD	UnderDuchessG1	_	((=2 ))=2
+MainQD	UnderEmberianG1	_	((=1 ))=1
+MainQD	UnderFrostG1	_	((=3 ))=3 <<=1 >>=1 ##=1
+MainQD	UnderFrostG2	_	((=1 ))=1
+MainQD	UnderFrostG3	_	((=1 ))=1
+MainQD	UnderFrostG4	_	((=1 ))=1
+MainQD	UnderEmberianH2	_	((=1 ))=1
+MainQD	UnderBasaltH1	_	[[=1 ]]=1
+MainQD	UnderBasaltH2	_	[[=2 ]]=2
+MainQD	UnderFrostH1	_	[[=1 ]]=1
+MainQD	UnderFrostH2	_	((=1 ))=1
+MainQD	UnderDuchessI1	_	[[=1 ]]=1
+MainQD	UnderDuchessI2	_	((=1 ))=1
+MainQD	UnderFrostI1	_	<<=1 >>=1 ##=1
+MainQD	UnderFrostI2	_	##=1
+MainQD	UnderBasaltJ1	_	((=2 ))=2 <<=1 >>=1
+MainQD	UnderBasaltJ2	_	((=2 ))=2
+MainQD	UnderBasaltJ3	_	((=1 ))=1 ##=1
+MainQD	UnderBasaltJ4	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderBasaltJ6	_	<<=1 >>=1
+MainQD	UnderBasaltJ7	_	((=3 ))=3 <<=1 >>=1
+MainQD	UnderBasaltJ8	_	((=1 ))=1
+MainQD	UnderDuchessJ1	_	((=1 ))=1
+MainQD	UnderEmberianJ2	_	((=1 ))=1
+MainQD	UnderEmberianJ3	_	((=2 ))=2
+MainQD	UnderFrostJ1	_	<<=1 >>=1
+MainQD	UnderFrostJ3	_	<<=1 >>=1
+MainQD	UnderFrostJ5	_	((=1 ))=1 ##=1
+MainQD	UnderFrostJ6	_	((=1 ))=1
+MainQD	UnderFrostJ7	_	<<=1 >>=1
+MainQD	AngelA1	_	<<=1 >>=1
+MainQD	UnderVela1	_	<<=1 >>=1
+MainQD	UnderVela2	_	<<=1 >>=1
+MainQD	UnderVelaP2	_	<<=1 >>=1
+MainQD	UnderVela3	_	<<=1 >>=1
+MainQD	UnderVelaP5	_	<<=1 >>=1
+MainQD	UnderVela4	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVela5	_	((=3 ))=3
+MainQD	UnderVela6	_	((=1 ))=1 <<=2 >>=2 ##=1
+MainQD	UnderVela7	_	<<=1 >>=1 ##=1
+MainQD	UnderVela8	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVela9	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderVelaP6	_	((=1 ))=1
+MainQD	UnderVela10	_	((=3 ))=3 ##=1
+MainQD	UnderVela11	_	((=2 ))=2 <<=1 >>=1
+MainQD	UnderVela12	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderVela13	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderVela14	_	((=2 ))=2
+MainQD	UnderVela15	_	((=3 ))=3
+MainQD	UnderVelaP9	_	((=1 ))=1
+MainQD	UnderVela16	_	((=1 ))=1
+MainQD	UnderVela17	_	[[=1 ]]=1
+MainQD	UnderVela17a	_	((=1 ))=1
+MainQD	UnderVela20	_	((=1 ))=1
+MainQD	UnderVela21	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVelaP12	_	((=1 ))=1
+MainQD	UnderVela22	_	<<=1 >>=1
+MainQD	UnderVela23a	_	[[=1 ]]=1
+MainQD	UnderVela24	_	((=1 ))=1
+MainQD	UnderVela26	_	((=1 ))=1
+MainQD	UnderVela28	_	((=2 ))=2
+MainQD	UnderVela29	_	((=2 ))=2 <<=1 >>=1
+MainQD	UnderVelaP18	_	<<=1 >>=1
+MainQD	UnderVela30	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	UnderVela31	_	<<=1 >>=1 ##=1
+MainQD	UnderVela33	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVela34	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVela35	_	((=2 ))=2
+MainQD	UnderVela36	_	((=1 ))=1
+MainQD	UnderVela37	_	((=2 ))=2 ##=1
+MainQD	UnderVela38	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVela39	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	UnderVelaP19	_	((=1 ))=1
+MainQD	UnderVela40	_	<<=1 >>=1
+MainQD	UnderVelaP20	_	((=1 ))=1
+MainQD	UnderVela42	_	((=3 ))=3
+MainQD	UnderVela44	_	<<=1 >>=1
+MainQD	UnderVela45	_	((=1 ))=1
+MainQD	UnderVelaP22	_	((=1 ))=1
+MainQD	UnderVela46	_	((=3 ))=3 <<=1 >>=1
+MainQD	UnderVela47	_	<<=1 >>=1 ##=1
+MainQD	UnderVela48	_	((=2 ))=2
+MainQD	UnderVelaP26	_	((=1 ))=1
+MainQD	UnderVela49	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	UnderVelaP27	_	@@
+MainQD	UnderVela50	_	%% ((=3 ))=3 ##=1
+MainQD	UnderVela51	_	&& ((=2 ))=2
+MainQD	UnderVelaP23	_	((=1 ))=1
+MainQD	UnderVela53	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVela54	_	((=1 ))=1 <<=1 >>=1 ##=2
+MainQD	UnderVelaP30	_	((=1 ))=1
+MainQD	UnderVela52	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderVelaP24	_	((=1 ))=1
+MainQD	UnderVela55	_	((=1 ))=1 <<=1 >>=1
+MainQD	UnderVela56	_	<<=1 >>=1
+MainQD	UnderVela57	_	<<=1 >>=1
+MainQD	UnderVela57a	_	<<=1 >>=1 ##=1
+MainQD	UnderVela58	_	((=3 ))=3 <<=1 >>=1 ##=1
+MainQD	UnderVela59	_	<<=1 >>=1 ##=1
+MainQD	UnderVela60	_	((=1 ))=1
+MainQD	UnderVela61	_	((=1 ))=1
+MainQD	UnderVela62a	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	UnderVela62b	_	<<=1 >>=1
+MainQD	UnderVela62c	_	((=1 ))=1
+MainQD	CradleBasaltA2	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleBasaltA3	_	((=2 ))=2
+MainQD	CradleBasaltA4	_	[[=1 ]]=1
+MainQD	CradleBasaltA4b	_	[[=1 ]]=1
+MainQD	CradleBasaltA5	_	[[=1 ]]=1 ((=2 ))=2
+MainQD	CradleBasaltA7	_	[[=2 ]]=2
+MainQD	CradleBasaltA8	_	[[=1 ]]=1 ##=1
+MainQD	CradleEmberianA1	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleEmberianA2	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleEmberianA3	_	<<=1 >>=1 ##=1
+MainQD	CradleEmberianA4	_	((=1 ))=1
+MainQD	CradleEmberianAP1	_	((=1 ))=1
+MainQD	CradleEmberianA5	_	<<=1 >>=1
+MainQD	CradleEmberianA6	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleEmberianA7	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleEmberianA8	_	((=3 ))=3
+MainQD	CradleEmberianA9	_	((=2 ))=2 <<=1 >>=1
+MainQD	CradleEmberianA10	_	((=2 ))=2 ##=1
+MainQD	CradleEmberianA11	_	((=2 ))=2
+MainQD	CradleEmberianAP5	_	((=1 ))=1
+MainQD	CradleEmberianA12	_	((=2 ))=2 <<=1 >>=1
+MainQD	CradleEmberianA13	_	<<=1 >>=1
+MainQD	CradleEmberianA14	_	((=2 ))=2 ##=1
+MainQD	CradleEmberianA15	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleEmberianA16	_	((=2 ))=2
+MainQD	CradleEmberianA17	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleEmberianA18	_	((=1 ))=1
+MainQD	CradleEmberianA19	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleEmberianA20	_	((=1 ))=1
+MainQD	CradleEmberianA21	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleEmberianA22	_	((=1 ))=1
+MainQD	CradleEmberianA23	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleEmberianA24	_	((=1 ))=1
+MainQD	CradleEmberianA25	_	<<=1 >>=1
+MainQD	CradleEmberianA26	_	<<=1 >>=1
+MainQD	CradleFrostA1	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostA2	_	##=1
+MainQD	CradleFrostA3a	_	((=2 ))=2 <<=1 >>=1
+MainQD	CradleFrostA3b	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleFrostA4	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	CradleFrostA5	_	##=1
+MainQD	CradleFrostA7	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostA8	_	##=1
+MainQD	CradleFrostA9	_	((=1 ))=1
+MainQD	CradleFrostA10	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostA11	_	##=1
+MainQD	CradleFrostA12	_	((=1 ))=1
+MainQD	CradleFrostA13	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleFrostA14	_	((=1 ))=1
+MainQD	CradleFrostA17a	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostA17b	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostA18	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostA19	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostA20	_	<<=1 >>=1
+MainQD	CradleFrostA21	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleDuchessA1	_	((=1 ))=1 ##=1
+MainQD	CradleDuchessA2	_	((=3 ))=3
+MainQD	CradleDuchessA2b	_	<<=1 >>=1 ##=1
+MainQD	CradleDuchessA2c	_	((=2 ))=2
+MainQD	CradleDuchessA2d	_	((=2 ))=2
+MainQD	CradleDuchessA2e	_	((=2 ))=2
+MainQD	CradleDuchessA3	_	##=1
+MainQD	CradleDuchessA4	_	<<=1 >>=1
+MainQD	CradleDuchessA5	_	<<=1 >>=1
+MainQD	CradleDuchessA7	_	##=1
+MainQD	CradleDuchessA8	_	##=1
+MainQD	CradleDuchessA10	_	##=1
+MainQD	CradleDuchessA13	_	((=1 ))=1
+MainQD	CradleDuchessAP1	_	((=1 ))=1
+MainQD	CradleDuchessA14	_	<<=1 >>=1
+MainQD	CradleDuchessA15	_	<<=1 >>=1 ##=1
+MainQD	CradleDuchessA16	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleDuchessA17	_	((=1 ))=1
+MainQD	CradleDuchessA18	_	<<=1 >>=1
+MainQD	CradleDuchessA20	_	((=1 ))=1
+MainQD	CradleBasaltB1	_	<<=1 >>=1 ##=1
+MainQD	CradleEmberianB1	_	((=1 ))=1
+MainQD	CradleEmberianB2	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleDuchessB1	_	[[=1 ]]=1
+MainQD	CradleDuchessB2	_	[[=1 ]]=1 ##=1
+MainQD	CradleFrostB1	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleFrostB2	_	<<=1 >>=1 ##=1
+MainQD	CradleBasaltC1	_	[[=1 ]]=1
+MainQD	CradleEmberianC1	_	[[=2 ]]=2 ((=1 ))=1
+MainQD	CradleDuchessC1	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	CradleDuchessC2	_	[[=1 ]]=1 ((=1 ))=1
+MainQD	CradleFrostC1	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleFrostC2	_	[[=2 ]]=2 ##=1
+MainQD	CradleFrostC3	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostD1R	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostD1a	_	<<=1 >>=1
+MainQD	CradleFrostD1b	_	((=1 ))=1
+MainQD	CradleFrostD2	_	<<=2 >>=2 ##=1
+MainQD	CradleFrostD3	_	<<=1 >>=1
+MainQD	CradleFrostD4	_	<<=1 >>=1
+MainQD	CradleFrostD5	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostD6	_	<<=1 >>=1
+MainQD	CradleFrostD8	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostD9	_	<<=1 >>=1 ##=1
+MainQD	CradleFrostD9b	_	<<=1 >>=1 ##=1
+MainQD	CradleDuchessD1R	_	[[=1 ]]=1 ((=1 ))=1
+MainQD	CradleDuchessD1	_	<<=1 >>=1
+MainQD	CradleDuchessD2	_	<<=1 >>=1
+MainQD	CradleDuchessD4	_	##=1
+MainQD	CradleDuchessD8	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+MainQD	CradleDuchessDP6	_	<<=1 >>=1
+MainQD	CradleDuchessD9	_	((=1 ))=1 <<=1 >>=1
+MainQD	CradleDuchessDP8	_	<<=1 >>=1
+MainQD	CradleDuchessD11	_	<<=1 >>=1
+MainQD	CradleDuchessD12	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	CradleBasaltD1	_	[[=1 ]]=1 ((=1 ))=1
+MainQD	CradleBasaltD1b	_	[[=2 ]]=2
+MainQD	CradleBasaltD1c	_	[[=2 ]]=2
+MainQD	CradleBasaltD1d	_	[[=2 ]]=2
+MainQD	CradleBasaltD2	_	<<=1 >>=1
+MainQD	CradleBasaltD3	_	((=1 ))=1
+MainQD	CradleBasaltD3b	_	((=1 ))=1
+MainQD	CradleBasaltD4	_	<<=1 >>=1 ##=1
+MainQD	CradleBasaltD5a	_	((=1 ))=1
+MainQD	CradleBasaltD5b	_	((=1 ))=1
+MainQD	CradleBasaltD6	_	((=1 ))=1
+MainQD	cradleCharm2	_	##=1
+MainQD	cradleCharm3	_	@@ ((=1 ))=1
+MainQD	cradleCharm4	_	((=1 ))=1
+MainQD	cradleCharm5	_	%% #=2
+MainQD	cradleCharm10	_	##=1
+MainQD	cradleCharm11	_	&& ##=1
+MainQD	cradleCharm12	_	@@
+MainQD	cradleCharm13	_	%%
+MainQD	cradleCharm14	_	##=1
+MainQD	cradleCharm17	_	((=1 ))=1
+MainQD	VelaCradleAngry1	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	VelaCradleAngry2	_	((=2 ))=2
+MainQD	VelaCradleAngry3	_	((=1 ))=1 <<=1 >>=1
+MainQD	p101	_	((=1 ))=1
+MainQD	VelaCradleAngry4	_	((=2 ))=2
+MainQD	p102	_	((=1 ))=1
+MainQD	VelaCradleAngry5	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	p103	_	((=1 ))=1
+MainQD	VelaCradleAngry6	_	((=1 ))=1
+MainQD	VelaCradleAngry7	_	((=1 ))=1
+MainQD	VelaCradleAngry8	_	((=2 ))=2
+MainQD	VelaCradleAngry9	_	((=1 ))=1 <<=1 >>=1
+MainQD	p106	_	((=1 ))=1
+MainQD	VelaCradleAngry10	_	((=2 ))=2 <<=1 >>=1
+MainQD	p107	_	((=1 ))=1
+MainQD	VelaCradleAngry11	_	((=3 ))=3 <<=1 >>=1
+MainQD	VelaCradleAngry12	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	p109	_	((=2 ))=2
+MainQD	VelaCradleAngry14	_	((=3 ))=3 <<=1 >>=1
+MainQD	VelaCradleAngry15	_	<<=1 >>=1 ##=1
+MainQD	VelaCradleAngry16	_	((=2 ))=2
+MainQD	p110	_	((=1 ))=1
+MainQD	VelaCradleAngry17	_	((=2 ))=2 <<=1 >>=1
+MainQD	VelaCradleAngry18	_	@@ ((=2 ))=2
+MainQD	VelaCradleAngry19	_	%% ((=3 ))=3 <<=1 >>=1 ##=1
+MainQD	VelaCradleAngry20	_	&& ((=3 ))=3 <<=1 >>=1 ##=1
+MainQD	VelaCradleAngry21	_	<<=1 >>=1
+MainQD	VelaCradleAngry22	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	VelaCradleAngry23	_	((=3 ))=3 <<=1 >>=1 ##=1
+MainQD	VelaCradleAngry24	_	((=2 ))=2
+MainQD	VelaCradleAngry25	_	##=1
+MainQD	VelaCradleAngry26	_	<<=1 >>=1 ##=1
+MainQD	VelaCradleAngry27	_	((=1 ))=1 <<=1 >>=1
+MainQD	VelaCradleAngry28	_	((=1 ))=1
+MainQD	p113	_	((=1 ))=1
+MainQD	VelaCradleAngry29	_	<<=1 >>=1 ##=1
+MainQD	VelaCradleAngry30	_	((=1 ))=1 <<=1 >>=1
+MainQD	VelaCradleAngry31	_	((=2 ))=2
+MainQD	VelaCradleAngry32	_	<<=1 >>=1
+MainQD	VelaCradleAngry33	_	((=1 ))=1
+MainQD	VelaCradleAngry34	_	((=2 ))=2
+MainQD	VelaCradleSad1	_	<<=1 >>=1
+MainQD	VelaCradleSad2	_	((=2 ))=2 <<=1 >>=1 ##=1
+MainQD	p120	_	((=1 ))=1
+MainQD	VelaCradleSad3	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	VelaCradleSad6	_	<<=1 >>=1 ##=1
+MainQD	VelaCradleSad7	_	((=1 ))=1
+MainQD	VelaCradleSad8	_	((=4 ))=4 ##=1
+MainQD	VelaCradleSad9	_	((=2 ))=2 ##=1
+MainQD	VelaCradleSad10	_	<<=1 >>=1 ##=1
+MainQD	VelaCradleSad11	_	((=2 ))=2
+MainQD	VelaCradleSad12	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	VelaCradleSad13	_	((=1 ))=1 <<=1 >>=1
+MainQD	VelaCradleSad14	_	<<=1 >>=1
+MainQD	Angel1	_	((=1 ))=1 <<=1 >>=1
+MainQD	AngelP1	_	((=1 ))=1
+MainQD	AngelP2	_	((=1 ))=1
+MainQD	Angel2	_	((=1 ))=1 <<=1 >>=1
+MainQD	AngelP3	_	((=1 ))=1
+MainQD	Angel3	_	((=1 ))=1 <<=1 >>=1
+MainQD	Angel4	_	((=2 ))=2 <<=1 >>=1
+MainQD	Angel5	_	((=1 ))=1 <<=1 >>=1
+MainQD	Angel5a	_	((=1 ))=1 <<=1 >>=1
+MainQD	Angel6	_	<<=1 >>=1
+MainQD	Angel7	_	((=1 ))=1 <<=1 >>=1
+MainQD	Angel8	_	<<=1 >>=1
+MainQD	Angel9	_	((=2 ))=2 <<=1 >>=1
+MainQD	Angel10	_	((=1 ))=1 <<=1 >>=1
+MainQD	Angel11	_	<<=1 >>=1 ##=1
+MainQD	AngelP8	_	((=1 ))=1
+MainQD	Angel12	_	((=1 ))=1 <<=1 >>=1
+MainQD	Angel13	_	<<=1
+MainQD	Angel14	_	<<=1 >>=1
+MainQD	Angel15	_	((=1 ))=1 <<=1 >>=1
+MainQD	Angel16	_	<<=1 >>=1
+MainQD	Angel17	_	<<=1 >>=1
+MainQD	Angel18	_	<<=1 >>=1
+MainQD	Angel19	_	<<=1 >>=1
+MainQD	Angel20	_	<<=1 >>=1
+MainQD	Angel21	_	<<=1 >>=1
+MainQD	Angel22	_	<<=1 >>=1
+MainQD	Angel23	_	<<=1 >>=1
+MainQD	Angel24	_	<<=1 >>=1
+MainQD	Angel25	_	<<=1 >>=1
+MainQD	Angel26	_	<<=1 >>=1
+MainQD	Angel27	_	<<=1 >>=1
+MainQD	Angel28	_	<<=1 >>=1
+MainQD	p0	_	<<=1 >>=1
+MainQD	drone1	_	[[=1 ]]=1
+MainQD	drone5	_	##=1
+MainQD	drone6	_	[[=1 ]]=1
+MainQD	drone7	_	[[=4 ]]=4 ##=1
+MainQD	drone8	_	[[=2 ]]=2
+HighCD	hc1	_	<<=1 >>=1
+HighCD	hc2	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	hc3	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	hc5	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	hc6	_	[[=1 ]]=1
+HighCD	hc7	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+HighCD	hc8	_	((=2 ))=2 <<=1 >>=1 ##=1
+HighCD	hc9	_	((=2 ))=2 <<=1 >>=1 ##=1
+HighCD	hc11	_	[[=1 ]]=1 ##=1
+HighCD	hc12	_	[[=2 ]]=2
+HighCD	hc13	_	[[=1 ]]=1
+HighCD	hc15	_	((=1 ))=1
+HighCD	hc16	_	((=1 ))=1
+HighCD	hc17	_	((=1 ))=1
+HighCD	hc18	_	[[=1 ]]=1 <<=1 >>=1 ##=2
+HighCD	hc19	_	[[=2 ]]=2
+HighCD	hc20	_	[[=1 ]]=1
+MainQD	droneBC1	_	[[=2 ]]=2 ##=1
+MainQD	droneBC2	_	[[=2 ]]=2 ##=1
+MainQD	droneBC3	_	[[=1 ]]=1
+HighCD	coop106	_	[[=1 ]]=1
+HighCD	coop1	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop2	_	<<=1 >>=1
+HighCD	coop3	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop4	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop5	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop6	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop7	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	coop8	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	coop9	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	coop10	_	<<=1 >>=1 ##=1
+HighCD	coop11	_	<<=1 >>=1
+HighCD	coop12	_	<<=1 >>=1
+HighCD	coop13	_	<<=1 >>=1 ##=1
+HighCD	p26	_	((=1 ))=1
+HighCD	coop14	_	<<=1 >>=1
+HighCD	p27	_	((=1 ))=1
+HighCD	coop15	_	((=1 ))=1 <<=1 >>=1
+HighCD	p28	_	((=1 ))=1
+HighCD	coop16	_	<<=1 >>=1
+HighCD	coop17	_	[[=1 ]]=1 <<=1 >>=1
+HighCD	coop20	_	[[=1 ]]=1 ##=1
+HighCD	coop21	_	[[=1 ]]=1
+HighCD	coop22	_	[[=2 ]]=2
+HighCD	coop23	_	[[=2 ]]=2 ((=1 ))=1
+HighCD	coop24	_	[[=1 ]]=1 <<=1 >>=1
+HighCD	coop25	_	[[=2 ]]=2
+HighCD	coop26	_	<<=1 >>=1
+HighCD	coop27	_	<<=1 >>=1
+HighCD	coop28	_	[[=2 ]]=2
+HighCD	coop29	_	<<=1 >>=1
+HighCD	coop30	_	((=1 ))=1
+HighCD	coop31	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1
+HighCD	coop108	_	[[=2 ]]=2
+HighCD	coop109	_	[[=1 ]]=1
+MainQD	drone12	_	[[=1 ]]=1
+MainQD	drone13	_	[[=2 ]]=2
+MainQD	drone15	_	[[=1 ]]=1
+MainQD	drone16	_	[[=1 ]]=1 ##=1
+MainQD	drone17	_	##=1
+MainQD	drone19	_	[[=2 ]]=2
+MainQD	agent1	_	<<=1 >>=1 ##=1
+MainQD	p11	_	@@
+MainQD	agent2	_	%% <<=1 >>=1
+MainQD	agent5	_	##=1
+MainQD	agent6	_	&&
+MainQD	drone20	_	[[=1 ]]=1
+MainQD	drone21	_	[[=1 ]]=1
+MainQD	drone22	_	##=1
+MainQD	drone23	_	[[=2 ]]=2 ##=1
+MainQD	drone24	_	[[=1 ]]=1
+MainQD	drone27	_	[[=3 ]]=3 ##=1
+MainQD	drone29	_	[[=2 ]]=2 ##=1
+MainQD	drone30	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+MainQD	drone31	_	[[=2 ]]=2
+MainQD	drone32	_	[[=2 ]]=2
+MainQD	drone33	_	[[=3 ]]=3
+MainQD	drone34	_	[[=3 ]]=3
+MainQD	drone35	_	[[=2 ]]=2
+MainQD	vela1-1	_	<<=1 >>=1
+MainQD	vela1-2	_	<<=1 >>=1 ##=1
+MainQD	vela1-4	_	((=1 ))=1 <<=1 >>=1 ##=1
+MainQD	vela1-6	_	<<=1 >>=1 ##=1
+HighCD	coop48	_	((=1 ))=1
+HighCD	coop50	_	((=1 ))=1
+HighCD	coop51	_	<<=1 >>=1
+HighCD	coop52	_	((=2 ))=2 ##=1
+HighCD	coop53	_	((=2 ))=2
+HighCD	coop54	_	((=1 ))=1 ##=1
+HighCD	coop57	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop59	_	((=2 ))=2 <<=1 >>=1
+HighCD	coop60	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop61	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop62	_	((=1 ))=1
+HighCD	coop63	_	((=1 ))=1
+HighCD	coop66	_	((=2 ))=2 <<=1 >>=1
+HighCD	coop67	_	((=1 ))=1
+HighCD	coop70	_	<<=1 >>=1 ##=1
+HighCD	coop71	_	((=1 ))=1 <<=1 >>=1
+HighCD	coop75	_	((=1 ))=1 <<=1 >>=1 ##=1
+HighCD	coop76	_	<<=1 >>=1
+HighCD	coop79	_	((=1 ))=1
+HighCD	coop80	_	((=1 ))=1
+HighCD	coop82	_	[[=1 ]]=1
+HighCD	coop83	_	((=1 ))=1
+HighCD	coop84	_	((=1 ))=1
+HighCD	coop86	_	((=2 ))=2
+HighCD	coop87	_	<<=1 >>=1
+HighCD	coop88	_	((=1 ))=1
+HighCD	coop89	_	((=1 ))=1
+HighCD	coop90	_	[[=1 ]]=1
+HighCD	coop94	_	((=2 ))=2
+CharQD	rustburg2	_	((=2 ))=2
+CharQD	rustburg5	_	((=2 ))=2
+PwyllD	lludd1	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+PwyllD	lludd2	_	<<=2 >>=2 ##=1
+PwyllD	p11	_	((=1 ))=1
+PwyllD	lludd3	_	[[=1 ]]=1 <<=2 >>=2 ##=1
+PwyllD	lludd4	_	[[=1 ]]=1 <<=2 >>=2 ##=1
+PwyllD	lludd5	_	[[=1 ]]=1 <<=1 >>=1
+PwyllD	lludd6	_	((=2 ))=2 <<=2 >>=2 ##=1
+PwyllD	lludd7	_	<<=1 >>=1
+PwyllD	lludd8	_	[[=1 ]]=1 <<=1 >>=1
+PwyllD	lludd9	_	<<=1 >>=1 ##=1
+PwyllD	lludd10	_	((=3 ))=3 <<=2 >>=2 ##=1
+PwyllD	lludd11	_	((=3 ))=3 <<=2 >>=2 ##=1
+PwyllD	lludd12	_	((=1 ))=1 <<=1 >>=1
+PwyllD	lludd13	_	<<=1 >>=1
+PwyllD	lludd14	_	[[=1 ]]=1
+PwyllD	lludd15	_	[[=2 ]]=2
+PwyllD	lludd16	_	<<=1 >>=1
+PwyllD	lludd17	_	[[=2 ]]=2 <<=1 >>=1
+PwyllD	lludd18	_	[[=2 ]]=2 ((=1 ))=1 ##=1
+PwyllD	lludd19	_	((=1 ))=1
+PwyllD	lludd21	_	[[=1 ]]=1 ((=3 ))=3 <<=1 >>=1
+PwyllD	lludd22	_	<<=1 >>=1
+PwyllD	lludd24	_	((=1 ))=1
+PwyllD	lludd26	_	<<=1 >>=1
+PwyllD	lludd27	_	<<=1 >>=1
+PwyllD	lludd29	_	<<=1 >>=1
+PwyllD	lludd30	_	<<=1 >>=1 ##=1
+PwyllD	lludd32	_	((=1 ))=1 <<=1 >>=1
+PwyllD	lludd33	_	<<=1 >>=1
+PwyllD	lludd37	_	((=3 ))=3 <<=2 >>=2 ##=1
+PwyllD	lludd38	_	[[=2 ]]=2 <<=1 >>=1
+PwyllD	lludd50	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	lludd51	_	<<=1 >>=1 ##=1
+PwyllD	lludd52	_	((=3 ))=3 <<=1 >>=1
+PwyllD	lludd53	_	[[=1 ]]=1
+PwyllD	p42	_	((=1 ))=1
+PwyllD	lludd54	_	((=1 ))=1
+PwyllD	lludd55	_	((=1 ))=1
+PwyllD	lludd56	_	((=1 ))=1 <<=1 >>=1
+PwyllD	lludd57	_	((=2 ))=2 ##=1
+PwyllD	lludd58	_	((=1 ))=1
+PwyllD	p45	_	((=1 ))=1
+PwyllD	lludd59	_	((=2 ))=2
+PwyllD	lludd60	_	((=1 ))=1
+PwyllD	lludd61	_	((=3 ))=3
+PwyllD	lludd62	_	((=1 ))=1
+PwyllD	p49	_	@@ ((=1 ))=1
+PwyllD	lludd63	_	&& ((=2 ))=2
+PwyllD	lludd64	_	%% <<=1 >>=1
+PwyllD	lludd65	_	((=2 ))=2
+PwyllD	lludd66	_	((=1 ))=1
+PwyllD	lludd67	_	<<=1 >>=1
+PwyllD	lludd69	_	[[=1 ]]=1 <<=1 >>=1
+PwyllD	p51	_	((=1 ))=1
+PwyllD	lludd70	_	<<=1 >>=1
+PwyllD	lludd71	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	lludd72	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	lludd73	_	<<=1 >>=1
+PwyllD	p55	_	((=1 ))=1
+PwyllD	lludd74	_	((=1 ))=1
+PwyllD	lludd76	_	<<=2 >>=2 ##=1
+PwyllD	lludd77	_	<<=1 >>=1
+PwyllD	lludd79	_	<<=1 >>=1
+PwyllD	lludd79b	_	<<=1 >>=1
+PwyllD	lludd80	_	##=1
+PwyllD	lludd82	_	##=1
+PwyllD	cul1	_	<<=1 >>=1
+PwyllD	cul3	_	((=1 ))=1 <<=1 >>=1
+PwyllD	p100	_	((=1 ))=1
+PwyllD	cul4	_	((=1 ))=1 <<=1 >>=1
+PwyllD	p101	_	((=1 ))=1
+PwyllD	cul6	_	<<=1 >>=1
+PwyllD	cul8	_	<<=1 >>=1
+PwyllD	cul9	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	p105	_	((=1 ))=1
+PwyllD	cul10	_	((=1 ))=1 <<=1 >>=1
+PwyllD	cul11	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	cul12	_	((=1 ))=1
+PwyllD	cul13	_	((=2 ))=2 <<=1 >>=1
+PwyllD	cul14	_	((=1 ))=1
+PwyllD	cul17	_	((=2 ))=2
+PwyllD	cul19	_	((=2 ))=2
+PwyllD	cul20	_	((=2 ))=2
+PwyllD	cul21	_	((=1 ))=1
+PwyllD	cul22	_	((=2 ))=2
+PwyllD	cul23	_	((=1 ))=1
+PwyllD	cul24	_	((=2 ))=2
+PwyllD	cul25	_	<<=1 >>=1 ##=1
+PwyllD	cul26	_	((=2 ))=2
+PwyllD	cul27	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	cul28	_	((=1 ))=1
+PwyllD	p106	_	((=1 ))=1
+PwyllD	cul29	_	<<=1 >>=1 ##=1
+PwyllD	cul30	_	##=1
+PwyllD	cul31	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+PwyllD	cul32	_	((=2 ))=2 <<=1 >>=1
+PwyllD	cul34	_	((=1 ))=1 <<=1 >>=1
+PwyllD	cul35	_	[[=2 ]]=2
+PwyllD	cul36	_	[[=2 ]]=2
+PwyllD	cul37	_	[[=1 ]]=1
+PwyllD	cul38	_	[[=1 ]]=1
+PwyllD	cul39	_	[[=1 ]]=1
+PwyllD	cul40	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	cul41	_	((=2 ))=2
+PwyllD	cul42	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	cul43	_	((=1 ))=1
+PwyllD	cul46	_	[[=2 ]]=2
+PwyllD	cul47	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	cul48	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	cul50	_	((=1 ))=1
+PwyllD	cul51	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	cul52	_	((=2 ))=2
+PwyllD	cul53	_	((=1 ))=1
+PwyllD	cul55	_	((=1 ))=1
+PwyllD	cul56	_	[[=1 ]]=1
+PwyllD	cul57	_	[[=1 ]]=1
+PwyllD	cul58	_	((=1 ))=1
+PwyllD	cul60	_	<<=1 >>=1
+PwyllD	cul62	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	cul63	_	((=1 ))=1 <<=1 >>=1
+PwyllD	cul64	_	((=2 ))=2
+PwyllD	cul66	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	cul67	_	[[=1 ]]=1
+PwyllD	cul68	_	((=1 ))=1
+PwyllD	cul71	_	((=2 ))=2 <<=1 >>=1
+PwyllD	p124	_	((=1 ))=1
+PwyllD	cul72	_	((=3 ))=3 <<=1 >>=1 ##=1
+PwyllD	cul73	_	((=2 ))=2
+PwyllD	cul74	_	((=4 ))=4
+PwyllD	cul76	_	((=3 ))=3
+PwyllD	cul77	_	[[=3 ]]=3 ((=1 ))=1 ##=1
+PwyllD	cul78	_	((=1 ))=1 <<=1 >>=1
+PwyllD	p127	_	((=2 ))=2
+PwyllD	cul79	_	<<=1 >>=1
+PwyllD	cul80	_	<<=1 >>=1
+PwyllD	cul81	_	<<=1 >>=1
+PwyllD	cul82	_	[[=2 ]]=2 ((=1 ))=1
+PwyllD	cul84	_	((=1 ))=1 <<=1 >>=1
+PwyllD	cul85	_	((=3 ))=3
+PwyllD	cul86	_	<<=1 >>=1 ##=1
+PwyllD	cul87	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+PwyllD	cul88	_	[[=2 ]]=2
+PwyllD	cul89	_	[[=2 ]]=2
+PwyllD	cul90	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+PwyllD	p137	_	((=1 ))=1
+PwyllD	cul92	_	((=2 ))=2
+PwyllD	cul95	_	[[=1 ]]=1
+PwyllD	cul96	_	[[=1 ]]=1
+PwyllD	cul98	_	((=1 ))=1
+PwyllD	cul99	_	((=2 ))=2 <<=2 >>=2
+PwyllD	cul100	_	((=2 ))=2
+PwyllD	cul101	_	<<=1 >>=1
+PwyllD	cul102	_	((=2 ))=2 <<=1 >>=1
+PwyllD	cul103	_	((=1 ))=1
+PwyllD	cul104	_	[[=3 ]]=3
+PwyllD	cul105	_	((=2 ))=2
+PwyllD	cul106	_	((=1 ))=1 <<=1 >>=1
+PwyllD	cul107	_	((=1 ))=1 <<=1 >>=1
+PwyllD	cul108	_	[[=3 ]]=3
+PwyllD	olwen1	_	<<=1 >>=1
+PwyllD	olwen2	_	((=2 ))=2 <<=1 >>=1
+PwyllD	p201	_	((=1 ))=1
+PwyllD	olwen3	_	<<=1 >>=1
+PwyllD	olwen4	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	olwen5	_	((=2 ))=2
+PwyllD	olwen6	_	((=1 ))=1
+PwyllD	p204	_	((=2 ))=2
+PwyllD	olwen7	_	((=2 ))=2
+PwyllD	olwen8	_	<<=1 >>=1 ##=1
+PwyllD	olwen9	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+PwyllD	p207	_	((=1 ))=1
+PwyllD	olwen10	_	((=1 ))=1 <<=1 >>=1
+PwyllD	olwen11	_	((=1 ))=1 <<=1 >>=1
+PwyllD	olwen12	_	<<=1 >>=1
+PwyllD	olwen13	_	((=3 ))=3
+PwyllD	olwen14	_	[[=1 ]]=1 <<=1 >>=1
+PwyllD	p210	_	((=1 ))=1
+PwyllD	olwen15	_	<<=1 >>=1 ##=1
+PwyllD	p211	_	((=1 ))=1
+PwyllD	olwen16	_	((=2 ))=2 ##=1
+PwyllD	olwen17	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	olwen18	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	olwen19	_	((=1 ))=1 <<=1 >>=1
+PwyllD	p214	_	((=1 ))=1
+PwyllD	olwen20	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	olwen21	_	((=1 ))=1
+PwyllD	olwen22	_	[[=3 ]]=3 ((=1 ))=1
+PwyllD	olwen23	_	<<=1 >>=1 ##=1
+PwyllD	p216	_	((=1 ))=1
+PwyllD	olwen24	_	((=1 ))=1
+PwyllD	olwen25	_	((=2 ))=2 <<=1 >>=1
+PwyllD	olwen26	_	<<=1 >>=1
+PwyllD	olwen27	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	olwen28	_	<<=1 >>=1
+PwyllD	olwen29	_	((=1 ))=1
+PwyllD	olwen30	_	((=2 ))=2
+PwyllD	olwen31	_	((=1 ))=1
+PwyllD	olwen33	_	((=1 ))=1
+PwyllD	olwen34	_	((=1 ))=1
+PwyllD	p222	_	((=1 ))=1
+PwyllD	olwen36	_	((=1 ))=1 <<=1 >>=1
+PwyllD	olwen37	_	[[=1 ]]=1 ((=2 ))=2
+PwyllD	olwen38	_	((=1 ))=1 <<=1 >>=1
+PwyllD	olwen39	_	<<=1 >>=1
+PwyllD	olwen40	_	((=1 ))=1
+PwyllD	olwen42	_	[[=1 ]]=1
+PwyllD	olwen43	_	((=1 ))=1
+PwyllD	olwen44	_	((=2 ))=2 <<=1 >>=1
+PwyllD	olwen45	_	((=1 ))=1
+PwyllD	olwen46	_	((=3 ))=3 <<=1 >>=1 ##=1
+PwyllD	p227	_	((=1 ))=1
+PwyllD	olwen48	_	((=2 ))=2
+PwyllD	olwen49	_	((=2 ))=2
+PwyllD	olwen50	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	olwen51	_	((=2 ))=2
+PwyllD	olwen52	_	((=3 ))=3 <<=1 >>=1
+PwyllD	olwen54	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	olwen55	_	<<=1 >>=1
+PwyllD	olwen56	_	((=2 ))=2
+PwyllD	olwen57	_	<<=1 >>=1
+PwyllD	olwen58	_	((=2 ))=2 <<=2 >>=2
+PwyllD	olwen59	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	olwen60	_	((=1 ))=1
+PwyllD	olwen61	_	((=1 ))=1
+PwyllD	olwen62	_	((=3 ))=3
+PwyllD	olwen63	_	((=2 ))=2
+PwyllD	olwen64	_	[[=2 ]]=2 <<=1 >>=1
+PwyllD	olwen65	_	((=2 ))=2
+PwyllD	olwen65b	_	((=2 ))=2
+PwyllD	p231	_	((=1 ))=1
+PwyllD	olwen66	_	((=1 ))=1
+PwyllD	olwen69	_	((=2 ))=2 <<=1 >>=1
+PwyllD	olwen70	_	((=1 ))=1
+PwyllD	olwen71	_	((=2 ))=2
+PwyllD	olwen72	_	((=3 ))=3
+PwyllD	olwen73	_	((=1 ))=1 <<=1 >>=1
+PwyllD	olwen74	_	((=2 ))=2
+PwyllD	olwen75	_	((=2 ))=2
+PwyllD	olwen76	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	olwen77	_	((=1 ))=1
+PwyllD	olwen79	_	[[=2 ]]=2 ((=1 ))=1
+PwyllD	olwen80	_	<<=1 >>=1
+PwyllD	p240	_	((=1 ))=1
+PwyllD	olwen82	_	((=1 ))=1 <<=1 >>=1
+PwyllD	olwen83	_	((=2 ))=2
+PwyllD	dwynn1	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	dwynn2	_	((=3 ))=3
+PwyllD	dwynn3	_	((=1 ))=1
+PwyllD	dwynn4	_	((=2 ))=2
+PwyllD	dwynn5	_	((=3 ))=3
+PwyllD	p302	_	((=1 ))=1
+PwyllD	dwynn7	_	((=2 ))=2 <<=1 >>=1
+PwyllD	dwynn8	_	<<=1 >>=1
+PwyllD	dwynn9	_	[[=2 ]]=2
+PwyllD	p305	_	((=1 ))=1
+PwyllD	dwynn10	_	((=2 ))=2 <<=1 >>=1
+PwyllD	p306	_	((=1 ))=1
+PwyllD	dwynn11	_	((=2 ))=2
+PwyllD	dwynn12	_	((=3 ))=3
+PwyllD	dwynn13	_	((=1 ))=1
+PwyllD	dwynn14	_	((=1 ))=1 <<=1 >>=1
+PwyllD	dwynn16	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1
+PwyllD	dwynn17	_	[[=2 ]]=2
+PwyllD	p308	_	((=1 ))=1
+PwyllD	dwynn19	_	<<=1 >>=1
+PwyllD	dwynn21	_	[[=2 ]]=2 ##=1
+PwyllD	dwynn23	_	##=1
+PwyllD	dwynn26	_	((=1 ))=1
+PwyllD	dwynn29	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	p315	_	((=1 ))=1
+PwyllD	dwynn31	_	((=1 ))=1 <<=1 >>=1
+PwyllD	dwynn32	_	((=1 ))=1
+PwyllD	dwynn33	_	((=2 ))=2 <<=1 >>=1
+PwyllD	dwynn34	_	[[=1 ]]=1
+PwyllD	p317	_	((=1 ))=1
+PwyllD	dwynn35	_	((=2 ))=2 <<=1 >>=1
+PwyllD	p318	_	@@
+PwyllD	dwynn36	_	%% ((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	dwynn37	_	[[=2 ]]=2
+PwyllD	dwynn38	_	((=1 ))=1
+PwyllD	dwynn39	_	&& ((=1 ))=1
+PwyllD	dwynn40	_	<<=1 >>=1
+PwyllD	dwynn41	_	<<=1 >>=1
+PwyllD	nudd1	_	((=1 ))=1 <<=1 >>=1
+PwyllD	nudd2	_	((=1 ))=1 <<=1 >>=1
+PwyllD	nudd3	_	((=1 ))=1 <<=1 >>=1
+PwyllD	nudd4	_	((=1 ))=1
+PwyllD	nudd5	_	<<=1 >>=1
+PwyllD	nudd6	_	<<=1 >>=1
+PwyllD	p352	_	((=1 ))=1
+PwyllD	nudd7	_	<<=1 >>=1
+PwyllD	nudd9	_	[[=1 ]]=1 ((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	nudd10	_	((=1 ))=1 <<=1 >>=1
+PwyllD	nudd12	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	nudd13	_	[[=1 ]]=1
+PwyllD	nudd14	_	<<=1 >>=1 ##=1
+PwyllD	nudd15	_	((=1 ))=1
+PwyllD	nudd18	_	<<=1 >>=1
+PwyllD	nudd19	_	((=1 ))=1 <<=1 >>=1
+PwyllD	nudd20	_	((=1 ))=1 <<=1 >>=1
+PwyllD	nudd21	_	((=2 ))=2
+PwyllD	nudd22	_	((=3 ))=3
+PwyllD	nudd23	_	<<=1 >>=1
+PwyllD	nudd24	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	nudd25	_	[[=1 ]]=1
+PwyllD	nudd26	_	[[=1 ]]=1
+PwyllD	nudd27	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	nudd28	_	[[=1 ]]=1 ((=3 ))=3
+PwyllD	nudd29	_	((=2 ))=2 <<=1 >>=1
+PwyllD	nudd30	_	((=1 ))=1 <<=1 >>=1
+PwyllD	nudd31	_	((=1 ))=1
+PwyllD	nudd32	_	((=2 ))=2
+PwyllD	nudd33	_	((=2 ))=2 ##=1
+PwyllD	nudd34	_	((=2 ))=2 <<=1 >>=1
+PwyllD	nudd35	_	((=2 ))=2
+PwyllD	nudd36	_	((=1 ))=1
+PwyllD	nudd37	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	nudd38	_	[[=2 ]]=2 ((=1 ))=1
+PwyllD	nudd39	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+PwyllD	nudd40	_	[[=2 ]]=2
+PwyllD	nudd41	_	[[=1 ]]=1 ((=2 ))=2
+PwyllD	nudd42	_	[[=3 ]]=3
+PwyllD	nudd43	_	((=2 ))=2
+PwyllD	nudd44	_	[[=1 ]]=1
+PwyllD	nudd45	_	[[=1 ]]=1
+PwyllD	nudd46	_	[[=1 ]]=1
+PwyllD	nudd47	_	<<=1 >>=1
+PwyllD	nudd48	_	<<=1 >>=1
+PwyllD	nudd50	_	((=1 ))=1
+PwyllD	onion1	_	[[=2 ]]=2
+PwyllD	p400	_	((=1 ))=1
+PwyllD	onion2	_	((=3 ))=3
+PwyllD	p401	_	((=1 ))=1
+PwyllD	onion3	_	((=1 ))=1
+PwyllD	onion4	_	((=2 ))=2 <<=1 >>=1
+PwyllD	onion5	_	<<=1 >>=1
+PwyllD	p404	_	((=1 ))=1
+PwyllD	onion6	_	<<=1 >>=1
+PwyllD	onion7	_	((=1 ))=1 <<=1 >>=1
+PwyllD	onion8	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+PwyllD	onion9	_	[[=1 ]]=1
+PwyllD	onion10	_	<<=1 >>=1 ##=1
+PwyllD	onion12	_	[[=1 ]]=1 <<=1 >>=1
+PwyllD	onion13	_	((=1 ))=1
+PwyllD	onion14	_	[[=1 ]]=1
+PwyllD	p410	_	((=1 ))=1
+PwyllD	p411	_	((=1 ))=1
+PwyllD	onion16	_	((=1 ))=1 <<=1 >>=1
+PwyllD	onion17	_	<<=1 >>=1
+PwyllD	onion18	_	[[=1 ]]=1
+PwyllD	onion19	_	@@ ((=1 ))=1
+PwyllD	onion20	_	%% <<=2 >>=2 ##=1
+PwyllD	onion22	_	&& ((=2 ))=2 ##=1
+PwyllD	onion23	_	((=2 ))=2
+PwyllD	onion24	_	<<=1 >>=1
+PwyllD	onion26	_	((=1 ))=1
+PwyllD	onion28	_	[[=1 ]]=1 <<=2 >>=2
+PwyllD	onionCap1	_	((=1 ))=1
+PwyllD	onionCap2	_	((=1 ))=1
+PwyllD	onionCap3	_	((=1 ))=1
+PwyllD	p451	_	((=1 ))=1
+PwyllD	onionCap4	_	((=3 ))=3
+PwyllD	onionCap6	_	((=1 ))=1 <<=1 >>=1
+PwyllD	onionCap7	_	@@
+PwyllD	onionCap8	_	%%
+PwyllD	onionCap9	_	((=2 ))=2
+PwyllD	onionCap10	_	((=1 ))=1
+PwyllD	onionCap11	_	&& <<=1 >>=1
+PwyllD	onionCap12	_	((=1 ))=1
+PwyllD	onionCap13	_	((=3 ))=3
+PwyllD	onionCap14	_	((=1 ))=1
+PwyllD	onionCap15	_	((=1 ))=1
+PwyllD	onionGrunt1	_	((=1 ))=1
+PwyllD	onionGrunt2	_	((=2 ))=2
+PwyllD	onionGrunt3	_	((=4 ))=4
+PwyllD	onionGrunt4	_	((=1 ))=1
+PwyllD	onionGrunt5	_	((=1 ))=1
+PwyllD	emyr1	_	<<=1 >>=1
+PwyllD	emyr2	_	<<=1 >>=1
+PwyllD	emyr3	_	((=1 ))=1
+PwyllD	emyr4	_	((=1 ))=1
+PwyllD	emyr5	_	<<=1 >>=1
+PwyllD	emyr6	_	<<=1 >>=1
+PwyllD	emyr8	_	((=1 ))=1
+PwyllD	emyr10	_	((=2 ))=2
+PwyllD	emyr12	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	ghutrid1	_	((=2 ))=2
+PwyllD	ghutrid2	_	((=1 ))=1 <<=2 >>=2 ##=1
+PwyllD	ghutrid3	_	[[=1 ]]=1 ((=1 ))=1 <<=1 >>=1
+PwyllD	ghutrid5	_	((=1 ))=1 <<=1 >>=1
+PwyllD	ghutrid6	_	[[=1 ]]=1 <<=1 >>=1 ##=1
+PwyllD	ghutrid7	_	((=2 ))=2
+PwyllD	ghutrid8	_	[[=1 ]]=1 ((=2 ))=2
+PwyllD	ghutrid9	_	((=1 ))=1 ##=1
+PwyllD	ghutrid10	_	[[=1 ]]=1
+PwyllD	ghutrid11	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	ghutrid12	_	[[=2 ]]=2 <<=1 >>=1
+PwyllD	mechFarmer1	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	p601	_	((=1 ))=1
+PwyllD	mechFarmer2	_	((=2 ))=2 <<=1 >>=1 ##=1
+PwyllD	mechFarmer3	_	((=1 ))=1
+PwyllD	p602	_	((=1 ))=1
+PwyllD	mechFarmer4	_	<<=1 >>=1
+PwyllD	mechFarmer5	_	<<=1 >>=1
+PwyllD	mechFarmer6	_	((=1 ))=1 <<=1 >>=1 ##=1
+PwyllD	p604	_	((=1 ))=1
+PwyllD	mechFarmer7	_	<<=1 >>=1
+PwyllD	mechFarmer8	_	[[=2 ]]=2 ((=1 ))=1
+PwyllD	mechFarmer9	_	[[=3 ]]=3
+PwyllD	p606	_	((=1 ))=1
+PwyllD	mechFarmer10	_	[[=3 ]]=3
+PwyllD	mechFarmer13	_	((=1 ))=1 <<=2 >>=2 ##=1
+PwyllD	mechFarmer14	_	((=1 ))=1
+PwyllD	mechFarmer15	_	[[=1 ]]=1 ((=1 ))=1
+PwyllD	mechFarmer16	_	((=2 ))=2 <<=2 >>=2
+PwyllD	mechFarmer17	_	[[=1 ]]=1
+PwyllD	mechFarmer18	_	[[=4 ]]=4
+PwyllD	mechFarmer19	_	[[=2 ]]=2
+PwyllD	mechFarmer20	_	<<=1 >>=1
+PwyllD	mechFarmer21	_	<<=1 >>=1
+PwyllD	mechFarmer22	_	((=1 ))=1 <<=2 >>=2
+PwyllD	mechFarmer24	_	<<=1 >>=1
+PwyllD	mechFarmer25	_	((=1 ))=1 <<=1 >>=1
+PwyllD	mechFarmer26	_	[[=1 ]]=1
+PwyllD	mechFarmer27	_	<<=1 >>=1
+PwyllD	mechFarmer28	_	[[=1 ]]=1
+PwyllD	mechFarmer29	_	((=2 ))=2 <<=1 >>=1
+PwyllD	mechFarmer30	_	((=2 ))=2 <<=1 >>=1
+PwyllD	mechFarmer31	_	((=1 ))=1 <<=1 >>=1
+PwyllD	mechFarmer32	_	[[=1 ]]=1 ((=1 ))=1 ##=1
+PwyllD	mechFarmer33	_	[[=2 ]]=2
+PwyllD	mechFarmer35	_	((=1 ))=1 ##=1
+PwyllD	mechFarmer36	_	<<=1 >>=1
+PwyllD	mechVassal1	_	<<=1 >>=1
+PwyllD	mechVassal2	_	[[=1 ]]=1
+PwyllD	mechVassal3	_	[[=1 ]]=1 ##=1
+PwyllD	mechVassal4	_	[[=3 ]]=3 ##=2
+PwyllD	mechVassal5b	_	[[=2 ]]=2 ##=1
+PwyllD	mechVassal6	_	[[=2 ]]=2
+PwyllD	p622	_	((=1 ))=1
+PwyllD	mechVassal7	_	<<=1 >>=1
+PwyllD	mechVassal8	_	[[=2 ]]=2 ##=1
+PwyllD	p625	_	@@
+PwyllD	mechVassal9	_	&& [[=2 ]]=1 ##=1
+PwyllD	mechVassal10	_	%% [[=1 ]]=1 ##=1
+PwyllD	mechVassal11	_	[[=2 ]]=2
+PwyllD	mechVassal13	_	<<=1 >>=1
+PwyllD	mechVassal14	_	[[=1 ]]=1 ##=1
+PwyllD	mechVassal15	_	[[=3 ]]=3 ##=2
+PwyllD	mechVassal16	_	[[=2 ]]=2 ((=1 ))=1 ##=2
+PwyllD	mechVassal17	_	<<=1 >>=1
+PwyllD	mechPasssive1	_	<<=1 >>=1
+TASK	mainQuest|15	_	##=1
+TASK	mainQuest|20	_	##=1
+TASK	mainQuest|22	_	##=1
+TASK	mainQuest|30	_	##=1
+TASK	mainQuest|40	_	[[=2 ]]=2 ##=2
+TASK	mainQuest|50	_	##=1
+TASK	mainQuest|60	_	##=1
+TASK	mainQuest|70	_	[[=2 ]]=2
+TASK	mainQuest|80	_	##=1
+TASK	mainQuest|90	_	[[=2 ]]=2 ##=1
+TASK	mainQuest|100	_	[[=1 ]]=1 ##=1
+TASK	mainQuest|110	_	##=1
+TASK	mainQuest|120	_	[[=2 ]]=2 ##=1
+TASK	mainQuest|130	_	[[=1 ]]=1 ##=1
+TASK	mainQuest|140	_	##=1
+TASK	highConfessor|10	_	[[=1 ]]=1 ##=1
+TASK	highConfessor|20	_	[[=1 ]]=1 ##=1
+TASK	highConfessor|30	_	##=1
+TASK	highConfessor|40	_	##=1
+TASK	highConfessor|45	_	##=1
+TASK	highConfessor|50	_	##=1
+TASK	ignaviusTea|10	_	[[=2 ]]=2 ##=1
+TASK	ignaviusTea|20	_	[[=1 ]]=1 ##=1
+TASK	pwyllShroom|10	_	##=1
+TASK	pwyllShroom|20	_	##=1
+TASK	pwyllShroom|25	_	##=1
+TASK	pwyllShroom|30	_	##=1
+TASK	pwyllShroom|32	_	##=1
+TASK	pwyllShroom|35	_	##=1
+TASK	pwyllShroom|40	_	##=1
+TASK	pwyllShroom|45	_	##=1
+TASK	pwyllShroom|80	_	##=1
+TASK	pwyllShroom|100	_	##=1
+TASK	pwyllMercs|20	_	##=1
+TASK	pwyllMercs|30	_	##=1
+TASK	pwyllMercs|40	_	##=1
+TASK	pwyllMercs|50	_	##=1
+TASK	pwyllMercs|60	_	##=1
+TASK	pwyllMercs|70	_	##=1
+TASK	pwyllLedger|10	_	##=1
+TASK	pwyllLedger|15	_	##=1
+TASK	pwyllLedger|20	_	##=1
+TASK	pwyllMech|20	_	##=1
+TASK	pwyllMech|30	_	##=1
+TASK	pwyllMech|40	_	##=1
+TASK	charMentor|10	_	##=1
+TASK	charMentor|20	_	##=1
+TASK	charEmberian|10	_	##=1
+TASK	charEmberian|20	_	##=1
+TASK	charEmberian|30	_	##=1
+TASK	charEmberian|40	_	##=1
+TASK	charEmberian|50	_	##=1
+TASK	charEmberian|55	_	##=1
+TASK	charEmberian|60	_	##=1
+TASK	charEmberian|70	_	##=1
+TASK	charEmberian|80	_	##=1
+TASK	charEmberian|100	_	##=1
+TASK	charEmberian|120	_	##=1
+TASK	charEmberian|130	_	##=1
+TASK	godHunt|10	_	##=1
+TASK	godHunt|20	_	##=1
+TASK	godHunt|30	_	##=1
+TASK	godHunt|35	_	##=1
+TASK	godHunt|40	_	##=1
+TASK	godHunt|50	_	##=1
+TASK	godHunt|60	_	##=2
+TASK	godHunt|70	_	##=1
+TASK	godHunt|80	_	##=1
+TASK	godHunt|85	_	##=1
+TASK	castle|30	_	##=1
+TASK	castle|40	_	##=1
+TASK	castle|50	_	##=1
+TASK	castle|60	_	##=1
+TASK	thievesOne|10	_	##=1
+TASK	thievesOne|20	_	##=2
+TASK	thievesOne|30	_	##=1
+TASK	thievesOne|40	_	##=1
+TASK	thievesOne|50	_	##=1
+TASK	thievesTwo|10	_	##=1
+TASK	paeguthCargo|20	_	##=1
+TASK	paeguthCargo|30	_	[[=1 ]]=1 ##=1
+TASK	dreamJournal|10	_	##=1
+TASK	dreamJournal|20	_	##=1
+TASK	mapHallow|10	_	##=1
+TASK	academyEntry|20	_	##=1
+TASK	academyEntry|30	_	##=1
+TASK	academyEntry|40	_	##=1
+TASK	playerManor|10	_	##=1
+TASK	playerManor|20	_	##=1
+TASK	playerManor|30	_	##=1
+TASK	playerManor|60	_	##=1
+TASK	playerManor|90	_	##=2
+TASK	playerManor|100	_	##=1
+TASK	playerManor|120	_	##=1
+TASK	bottledVisions|20	_	##=1
+TASK	bottledVisions|30	_	##=1
+TASK	godWarIsle|10	_	[[=1 ]]=1
+TASK	godWarIsle|20	_	[[=1 ]]=1 ##=1
+TASK	godWarIsle|30	_	##=1
+TASK	charCaer|10	_	[[=2 ]]=2 ##=1
+TASK	charCaer|20	_	[[=2 ]]=2 ##=1
+TASK	charCaer|30	_	[[=2 ]]=2 ##=1
+TASK	charCaer|40	_	[[=2 ]]=2 ##=1
+TASK	charCaer|50	_	[[=2 ]]=2 ##=1
+TASK	charCaer|60	_	[[=2 ]]=2 ##=1
+TASK	charCaer|70	_	##=1
+TASK	airshipGet|10	_	[[=2 ]]=2 ##=1
+TASK	airshipGet|20	_	[[=3 ]]=3 ##=1
+TASK	underlands|10	_	##=1
+TASK	underlands|20	_	##=1
+TASK	underlands|30	_	[[=2 ]]=2 ##=1
+TASK	underlands|35	_	[[=1 ]]=1 ##=1
+TASK	underlands|40	_	[[=2 ]]=2 ##=1
+TASK	underlands|50	_	##=1
+TASK	underlands|60	_	##=1
+TASK	underlands|70	_	##=1
+TASK	underlands|80	_	##=1
+TASK	underlands|90	_	[[=1 ]]=1 ##=1
+TASK	underlands|100	_	##=1
+TASK	underlands|110	_	##=1
+TASK	shipwreck|10	_	[[=2 ]]=2 ##=1
+TASK	shipwreck|15	_	[[=2 ]]=2 ##=1
+TASK	shipwreck|20	_	[[=3 ]]=3 ##=1
+TASK	shipwreck|25	_	[[=2 ]]=2 ##=1
+TASK	shipwreck|26	_	[[=3 ]]=3 ##=1
+TASK	shipwreck|30	_	[[=2 ]]=2 ##=1
+TASK	shipwreck|35	_	[[=1 ]]=1 ##=1
+TASK	shipwreck|40	_	[[=1 ]]=1
+TASK	cradle|10	_	##=1
+TASK	cradle|20	_	##=1
+TASK	cradle|30	_	[[=1 ]]=1 ##=1
+TASK	cradle|40	_	[[=3 ]]=3 ##=1
+TASK	cradle|45	_	[[=1 ]]=1 ##=1
+TASK	cradle|50	_	##=1
+TASK	cradle|60	_	[[=1 ]]=1 ##=1
+TASK	cradle|70	_	##=1
+TASK	cradle|75	_	##=1
+TASK	cradle|80	_	##=1
+TASK	cradle|82	_	##=1
+TASK	charEndless|10	_	##=1
+TASK	charEndless|30	_	##=1
+TASK	charEndless|35	_	##=1
+TASK	charEndless|40	_	##=1
+TASK	charEndless|45	_	##=1
+TASK	charEndless|50	_	##=1
+TASK	charEndless|65	_	##=1
+TASK	charEndless|70	_	##=1
+TASK	charEndless|100	_	##=1
+TASK	charEndless|110	_	##=1
+TASK	charEndless|120	_	##=1
+TASK	endless|10	_	##=1
+TASK	endless|15	_	##=1
+TASK	endless|20	_	##=1
+TASK	endless|30	_	##=1
+TASK	endless|40	_	##=1
+TASK	endless|50	_	##=1
+TASK	endless|60	_	##=1
+TASK	endless|70	_	##=1
+TASK	endless|80	_	##=2
+TASK	endless|90	_	##=2
+TASK	endless|94	_	##=2
+TASK	endless|96	_	##=2
+TASK	endless|97	_	##=2
+TASK	endless|98	_	##=2
+TASK	endless|100	_	##=1
+TASK	endless|110	_	##=1
+TASK	endless|120	_	##=1
+TASK	endless|130	_	##=1
+TASK	flesh|10	_	##=1
+TASK	flesh|20	_	##=1
+TASK	flesh|30	_	##=1
+TASK	flesh|35	_	##=1
+TASK	flesh|40	_	##=1
+TASK	flesh|50	_	##=1
+TASK	flesh|60	_	##=1
+TASK	flesh|70	_	##=1
+TASK	flesh|80	_	##=1
+TASK	flesh|90	_	##=1
+TASK	flesh|100	_	##=1
+TASK	wyrm|10	_	##=1
+TASK	wyrm|20	_	##=1
+TASK	wyrm|30	_	##=1
+TASK	endlessMines|20	_	##=1
+TASK	endlessMines|30	_	##=1
+TASK	endlessMines|40	_	##=1
+TASK	endlessMines|45	_	##=1
+TASK	endlessMines|60	_	##=1
+TASK	endlessMines|65	_	##=1
+TASK	academyGod|10	_	##=1
+TASK	academyGod|20	_	##=1
+TASK	academyGod|30	_	##=1
+TASK	academyGod|40	_	##=2
+TASK	academyGod|50	_	##=1
+TASK	academyGod|60	_	##=1
+TASK	academyPortals|10	_	##=1
+TASK	academyPortals|20	_	##=1
+TASK	academyPortals|30	_	##=1
+TASK	cwkSkiff|1	_	##=1
+TASK	cwkSkiff|5	_	##=1
+TASK	cwkSkiff|10	_	##=1
+TASK	cwkSkiff|20	_	##=1
+TASK	cwkSkiff|25	_	##=1
+TASK	cwkSkiff|30	_	##=1
+TASK	cwkSkiff|33	_	##=1
+TASK	cwkSkiff|37	_	##=1
+TASK	cwkSkiff|40	_	##=1
+TASK	cwkSkiff|50	_	##=1
+TASK	cwkFrost|10	_	##=1
+TASK	cwkFrost|20	_	##=1
+TASK	cwkFrost|30	_	##=1
+TASK	cwkFrost|35	_	##=1
+TASK	cwkFrost|40	_	##=2
+TASK	cwkFrost|50	_	##=1
+TASK	cwkFrost|60	_	##=1
+TASK	cwkFrost|70	_	##=2
+TASK	cwkFrost|75	_	##=2
+TASK	cwkFrost|80	_	##=2
+TASK	cwkFrost|90	_	##=2
+TASK	cwkFrost|100	_	##=2
+TASK	cwkFrost|105	_	##=1
+TASK	cwkFrost|109	_	##=1
+TASK	cwkFrost|120	_	##=1
+TASK	cwkFrost|130	_	##=1
+TASK	cwkFrost|140	_	##=1
+TASK	cwkMadness|20	_	##=1
+TASK	cwkMadness|30	_	[[=3 ]]=3 ##=1
+TASK	cwkMadness|40	_	##=1
+TASK	cwkMadness|45	_	##=1
+TASK	cwkMadness|50	_	[[=2 ]]=2 ##=1
+TASK	cwkMadness|60	_	##=1
+TASK	cwkMadness|64	_	##=1
+TASK	cwkMadness|65	_	##=1
+TASK	cwkMadness|70	_	##=2
+TASK	cwkMadness|80	_	##=1
+TASK	cwkMadness|85	_	##=2
+TASK	cwkMadness|90	_	##=2
+TASK	cwkMadness|100	_	##=2
+TASK	cwkMadness|110	_	##=2
+TASK	cwkMadness|115	_	##=2
+TASK	cwkMadness|120	_	##=2
+TASK	cwkMadness|125	_	##=3
+TASK	cwkMadness|130	_	##=3
+TASK	cwkMadness|140	_	##=1
+TASK	cwkMadness|150	_	##=1
+TASK	cwkMadness|200	_	##=1
+TASK	cwkMadness|205	_	##=1
+TASK	cwkMadness|210	_	##=1
+TASK	cwkMadness|215	_	##=2
+TASK	cwkMadness|220	_	##=1
+TASK	cwkMissing|10	_	##=1
+TASK	cwkMissing|20	_	##=1
+TASK	cwkMissing|25	_	##=1
+TASK	cwkMissing|30	_	##=1
+TASK	cwkMissing|35	_	##=1
+TASK	cwkMissing|40	_	##=1
+TASK	cwkMissing|50	_	##=2
+TASK	cwkMissing|60	_	##=2
+TASK	cwkMissing|63	_	##=1
+TASK	cwkMissing|65	_	##=2
+TASK	cwkMissing|70	_	##=2
+TASK	cwkMissing|80	_	##=2
+TASK	cwkMissing|90	_	##=1
+TASK	cwkMissing|95	_	##=1
+TASK	cwkMissing|100	_	##=2
+TASK	cwkMissing|110	_	##=2
+TASK	cwkMissing|120	_	##=2
+TASK	cwkMissing|130	_	##=2
+TASK	cwkMissing|140	_	##=1
+TASK	cwkMissing|150	_	##=2
+TASK	cwkMissing|160	_	##=2
+TASK	cwkVisionTrade|10	_	##=1
+TASK	cwkVisionTrade|20	_	##=1
+TASK	cwkVisionTrade|30	_	##=1
+TASK	cwkVisionTrade|40	_	##=1
+TASK	cwkVisionTrade|50	_	##=1
+TASK	cwkVisionTrade|60	_	##=3
+TASK	cwkVisionTrade|65	_	##=3
+TASK	cwkVisionTrade|70	_	##=2
+TASK	cwkVisionTrade|80	_	##=1
+TASK	cwkVisionTrade|90	_	##=1
+TASK	creaturePickaxe|10	_	##=1
+TASK	creaturePickaxe|20	_	##=1
+TASK	crystalSkulls|10	_	##=1
+TASK	crystalSkulls|20	_	##=1
+TASK	crystalSkulls|30	_	##=1
+TASK	crystalSkulls|40	_	##=1
+HallowQD	chainedGod1	_	<<=1 >>=1 ##=1
+HallowQD	chainedGod3	_	<<=1 >>=1 ##=1
+HallowQD	chainedGod8	_	((=1 ))=1
+HallowQD	chainedGod17	_	((=1 ))=1
