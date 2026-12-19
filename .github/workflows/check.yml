@@ -60,3 +60,15 @@ jobs:
           diff -r windows/payload deck/payload
           cmp windows/README.md deck/README.md
           cmp windows/NOTICES.txt deck/NOTICES.txt
+      - name: Save verified installers for private testing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DelusionUA-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/DelusionUA-*-Windows-x64.zip
+            dist/DelusionUA-*-SteamDeck-x64.tar.gz
+            dist/SHA256SUMS.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
