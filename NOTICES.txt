@@ -10,6 +10,7 @@ https://opengameart.org/content/pixel-fonts-by-pix3m
 Creative Commons Attribution 3.0
 https://creativecommons.org/licenses/by/3.0/
 Modified to include Cyrillic, Ukrainian characters, redrawn glyphs and punctuation.
+The project's own changes to the font are under the same CC BY 3.0 license.
 
 Cyrillic additions from RailCollaps by Tearevo
 https://github.com/DobriyDc/RailCollaps/tree/033c4f1a1b94e04eee1f718481cce8107dd3ae37
