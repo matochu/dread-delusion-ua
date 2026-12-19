@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.6
+
+Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3, 0.1.4 and 0.1.5.
 
 - The installer accepts `globalgamemanagers` with the changes of another mod, adds only its own line and removes only that line. It still refuses a changed plugin list or layout.
 - When Steam or another mod has replaced this file, the installer offers «Повернути». It repairs the localization in one step and keeps the language choice.
