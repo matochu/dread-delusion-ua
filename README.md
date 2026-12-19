@@ -14,7 +14,9 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 Це неофіційний український переклад рольової гри Dread Delusion. Перекладено діалоги, завдання, предмети, книжки й меню. Озвучення та назва гри лишаються оригінальними.
 
-Після встановлення відкрийте налаштування гри й увімкніть українську внизу праворуч. Там само можна повернутися до попередньої мови. Як встановити, оновити чи видалити переклад, описано нижче англійською.
+Коротко про встановлення: закрийте гру, розпакуйте архів в окрему теку й запустіть `DelusionUA`. Введіть `status` і шлях до теки гри, потім так само `install`. Перед оновленням гри видаліть переклад командою `remove`. Докладно все описано нижче англійською.
+
+Після встановлення відкрийте налаштування гри й увімкніть українську внизу праворуч. Там само можна повернутися до попередньої мови.
 
 Що важливо в самому перекладі:
 
@@ -46,6 +48,10 @@ Close the game first. Use the same prompts and game folder as above. Keep the or
 - If interrupted, use `status`. When a pending operation is reported, run `recover` with the same package and check again. It normally rolls back the operation. If the game changed during removal, recovery completes verified removal instead. If an upgrade was interrupted and Steam changed the game, keep the game closed, preserve the journal and backup and request help. Never delete a pending journal manually. Temporary files reported without a pending operation are left alone. Retry only from a verified state.
 - If Steam changed the build, keep the game closed. Use the matching installer to remove verified files even if Steam has restored the original registration. Status can still report an unsupported build after removal. If the registration is unfamiliar or files are modified, keep the backup and ask for help. Never force a restore.
 - If the selector shows an error, exit without saving, verify the installation and report the game build and error.
+
+## Contributing
+
+In the repository, `docs/translation/corrections.md` explains how to suggest a correction of the text, and `BUILDING.md` how to build, test and commit.
 
 ## If an assistant is helping you
 
