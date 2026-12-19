@@ -18,6 +18,17 @@ var (
 	russianChars = "ыэъёЫЭЪЁ"
 )
 
+// retired lists wordings the glossary rejects, in lower case.
+var retired = map[string]string{
+	"полімат":            "полігістор",
+	"міліці":             "ополчення",
+	"корупці":            "Спотворення or гнилість",
+	"царство безмежних":  "Королівство Безмежних",
+	"царства безмежних":  "Королівства Безмежних",
+	"царстві безмежних":  "Королівстві Безмежних",
+	"царством безмежних": "Королівством Безмежних",
+}
+
 // signature lists the markup of a line: its prefix, the count of each token
 // and the placeholders. It is empty for a line without markup. Some lines of
 // the game have unbalanced brackets, so counts are compared, not balance.
@@ -83,6 +94,11 @@ func check(rows []row, saved, font []byte) ([]string, error) {
 		plain := cipher.ReplaceAllString(r.text, "")
 		if strings.ContainsAny(plain, russianChars) {
 			add("Russian letter")
+		}
+		for old, use := range retired {
+			if strings.Contains(strings.ToLower(plain), old) {
+				add("retired term %q, use %s", old, use)
+			}
 		}
 		for _, w := range word.FindAllString(plain, -1) {
 			if hasScript(w, unicode.Latin) && hasScript(w, unicode.Cyrillic) {

@@ -48,6 +48,7 @@ func TestDamage(t *testing.T) {
 		{"Russian letter", "и", "ы", "Russian letter"},
 		{"Latin letter", "Вікно", "Biкно", "one word"},
 		{"glyph", "Українська", "Українська☃", "font has no"},
+		{"retired term", "Українська", "Поліматка", "retired term"},
 	} {
 		source := table
 		if !strings.Contains(source, c.old) {
