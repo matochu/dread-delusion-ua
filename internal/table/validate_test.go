@@ -33,6 +33,22 @@ func TestNativeLimits(t *testing.T) {
 	}
 }
 
+func TestLiteralTargetMatchesLaterSource(t *testing.T) {
+	b, err := os.ReadFile("../../content/uk.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Synthetic FNV-1a token for "hello", used by a later rule.
+	b = bytes.Replace(b, []byte("a60862846befa909"), []byte("a430d84680aabd0b"), 1)
+	if err := Validate(b); err != nil {
+		t.Fatal(err)
+	}
+	b = bytes.Replace(b, []byte("[ОЧИСТИТИ]"), []byte(" hello "), 1)
+	if err := Validate(b); err == nil || !strings.Contains(err.Error(), "literal target") {
+		t.Fatalf("expected a literal target collision, got %v", err)
+	}
+}
+
 func TestCompositeKeys(t *testing.T) {
 	for _, tc := range []struct {
 		tag, key string

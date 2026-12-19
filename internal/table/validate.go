@@ -4,6 +4,7 @@ package table
 import (
 	"bytes"
 	"fmt"
+	"hash/fnv"
 	"regexp"
 	"strings"
 	"unicode/utf8"
@@ -42,6 +43,7 @@ func Validate(b []byte) error {
 	literal := regexp.MustCompile("^[0-9a-f]{16}$")
 	counts := map[string]int{"GEN": 949, "ITEM": 648, "BOOK": 58, "TASK": 390, "UILIT": 23, "dialogue": 10285}
 	seen := map[string]bool{}
+	literalTargets := map[int]string{}
 	for i, row := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
 		f := strings.Split(row, "\t")
 		if len(f) != 4 || strings.TrimSpace(f[0]) == "" || strings.TrimSpace(f[1]) == "" || strings.TrimSpace(f[3]) == "" || (i < 949) != (f[0] == "GEN") ||
@@ -63,6 +65,7 @@ func Validate(b []byte) error {
 			if f[1] != "*" || !literal.MatchString(f[2]) {
 				return fmt.Errorf("invalid literal row %d", i+1)
 			}
+			literalTargets[i+1] = f[3]
 		} else if f[2] != "_" {
 			return fmt.Errorf("unexpected source text at row %d", i+1)
 		}
@@ -76,6 +79,17 @@ func Validate(b []byte) error {
 			group = "dialogue"
 		}
 		counts[group]--
+	}
+	// Match world::rule after collecting all source tokens, including later rows.
+	for row, target := range literalTargets {
+		if strings.IndexFunc(target, func(r rune) bool { return r > 127 }) >= 0 {
+			continue
+		}
+		h := fnv.New64a()
+		h.Write([]byte(strings.Trim(target, " ")))
+		if seen[fmt.Sprintf("UILIT\t*\t%016x", h.Sum64())] {
+			return fmt.Errorf("literal target matches a source at row %d", row)
+		}
 	}
 	for group, n := range counts {
 		if n != 0 {
