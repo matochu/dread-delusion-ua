@@ -20,7 +20,7 @@ func TestWindowsDialog(t *testing.T) {
 		proc := syscall.NewCallback(func(hwnd, msg, w, l uintptr) uintptr {
 			if msg == 0x110 {
 				controls = true
-				for _, id := range []uintptr{1, 2, 3, 100} {
+				for _, id := range []uintptr{1, 2, 3, 100, heading} {
 					child, _, _ := user32.NewProc("GetDlgItem").Call(hwnd, id)
 					controls = controls && child != 0
 				}
@@ -30,7 +30,7 @@ func TestWindowsDialog(t *testing.T) {
 			}
 			return dialogProc(hwnd, msg, w, l)
 		})
-		answer, err := showDialog(template(dialog{text: "Перевірка", primary: "Встановити", secondary: another, dismiss: shut, closing: tc.closing}), proc)
+		answer, err := showDialog(template(dialog{title: "Заголовок", text: "Перевірка", primary: "Встановити", secondary: another, dismiss: shut, closing: tc.closing}), proc)
 		if err != nil || answer != 0 || !controls || standard != tc.button {
 			t.Fatalf("Windows dialog: answer %d, controls %v, default %d, error %v", answer, controls, standard, err)
 		}

@@ -2,6 +2,8 @@ package main
 
 import (
 	"errors"
+	"fmt"
+	"html"
 	"io"
 	"os"
 	"os/exec"
@@ -55,15 +57,42 @@ func background(cmd *exec.Cmd) func() {
 	}
 }
 
+// rich formats a dialog for Qt, which reads HTML, or for GTK, which reads Pango
+// markup. Every text is escaped, so a path cannot change the format.
+func (ui linuxUI) rich(d dialog) string {
+	var b strings.Builder
+	if !ui.kde {
+		fmt.Fprintf(&b, "<big><b>%s</b></big>\n\n%s", html.EscapeString(d.title), html.EscapeString(d.text))
+		for _, line := range d.notes() {
+			fmt.Fprintf(&b, "\n\n<small>%s</small>", html.EscapeString(line))
+		}
+		return b.String()
+	}
+	// KDialog has no width option. The table keeps all windows alike.
+	fmt.Fprintf(&b, `<html><table width="460"><tr><td><h3>%s</h3>`, html.EscapeString(d.title))
+	for _, part := range strings.Split(d.text, "\n\n") {
+		fmt.Fprintf(&b, "<p>%s</p>", html.EscapeString(part))
+	}
+	for _, line := range d.notes() {
+		fmt.Fprintf(&b, "<p><small>%s</small></p>", html.EscapeString(line))
+	}
+	// KDialog turns a backslash with a letter into a control character.
+	return strings.ReplaceAll(b.String()+"</td></tr></table></html>", `\`, "&#92;")
+}
+
 func (ui linuxUI) prompt(d dialog) (int, error) {
 	var args []string
+	kind := "--"
+	if d.warning {
+		kind = "--warning"
+	}
 	switch {
 	case ui.kde && d.secondary != "":
-		args = []string{"--yesnocancel", d.text, "--yes-label", d.primary, "--no-label", d.secondary, "--cancel-label", d.dismiss}
+		args = []string{kind + "yesnocancel", ui.rich(d), "--yes-label", d.primary, "--no-label", d.secondary, "--cancel-label", d.dismiss}
 	case ui.kde:
-		args = []string{"--yesno", d.text, "--yes-label", d.primary, "--no-label", d.dismiss}
+		args = []string{kind + "yesno", ui.rich(d), "--yes-label", d.primary, "--no-label", d.dismiss}
 	default:
-		args = []string{"--question", "--no-markup", "--width=450", "--text", d.text, "--ok-label", d.primary, "--cancel-label", d.dismiss}
+		args = []string{"--question", "--width=460", "--text", ui.rich(d), "--ok-label", d.primary, "--cancel-label", d.dismiss}
 		if d.secondary != "" {
 			args = append(args, "--extra-button", d.secondary)
 		}
@@ -101,10 +130,13 @@ func (ui linuxUI) folder(start string) (string, error) {
 	return out, nil
 }
 
-func (ui linuxUI) notice(text string) error {
-	args := []string{"--info", "--no-markup", "--width=450", "--text", text}
+func (ui linuxUI) notice(d dialog) error {
+	args := []string{"--info", "--width=460", "--text", ui.rich(d), "--ok-label", d.dismiss}
 	if ui.kde {
-		args = []string{"--msgbox", text}
+		args = []string{"--msgbox", ui.rich(d), "--ok-label", d.dismiss}
+	}
+	if d.warning {
+		args[0] = map[bool]string{true: "--sorry", false: "--warning"}[ui.kde]
 	}
 	_, _, err := ui.call(args...)
 	return err

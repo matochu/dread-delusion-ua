@@ -19,7 +19,7 @@ type fakeUI struct {
 
 func (ui *fakeUI) prompt(d dialog) (int, error) {
 	ui.shown = append(ui.shown, d)
-	if len(ui.answers) == 0 || d.text == "" || d.primary == "" || d.dismiss == "" {
+	if len(ui.answers) == 0 || d.title == "" || d.text == "" || d.primary == "" || d.dismiss == "" {
 		return 0, errors.New("unexpected dialog: " + d.text)
 	}
 	answer := ui.answers[0]
@@ -27,14 +27,20 @@ func (ui *fakeUI) prompt(d dialog) (int, error) {
 	return answer, nil
 }
 func (ui *fakeUI) folder(string) (string, error) { return ui.path, nil }
-func (ui *fakeUI) notice(text string) error      { ui.notices = append(ui.notices, text); return nil }
 func (ui *fakeUI) busy(string) func()            { ui.open++; return func() { ui.open-- } }
+func (ui *fakeUI) notice(d dialog) error {
+	if d.title == "" || d.text == "" || d.dismiss == "" || d.primary != "" {
+		return errors.New("incomplete notice: " + d.title)
+	}
+	ui.notices = append(ui.notices, d.title+"\n"+d.text)
+	return nil
+}
 
 // text returns everything the player saw.
 func (ui *fakeUI) text() string {
 	var all []string
 	for _, d := range ui.shown {
-		all = append(all, d.text)
+		all = append(all, d.title, d.text)
 	}
 	return strings.Join(append(all, ui.notices...), "\n")
 }
@@ -72,9 +78,10 @@ func TestGraphicalCycle(t *testing.T) {
 	// The default answers never remove the installed version.
 	check([]string{g.dir}, false, 1, 0)
 	ui := check([]string{g.dir}, false, 2, 1, 0)
-	if !ui.shown[0].closing || !ui.shown[1].closing || strings.Contains(ui.shown[1].primary, "Так") {
+	if !ui.shown[0].closing || ui.shown[0].primary != another || ui.shown[1].primary != "Назад" {
 		t.Fatal("removal is a default answer", ui.shown)
 	}
+	check([]string{g.dir}, false, 2, 0)
 	g.state(true)
 	check([]string{g.dir}, true, 2, 2)
 	g.state(false)

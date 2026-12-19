@@ -1,8 +1,10 @@
 package main
 
 import (
+	"errors"
 	"os/exec"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 )
@@ -30,6 +32,23 @@ func TestDesktopButtons(t *testing.T) {
 		d := dialog{text: "Game", primary: "Встановити", secondary: another, dismiss: shut, closing: true}
 		if got, err := ui.prompt(d); err != nil || got != tc.want {
 			t.Fatal(tc, got, err)
+		}
+	}
+}
+
+// A path or an error may hold characters of the markup.
+func TestDesktopText(t *testing.T) {
+	t.Setenv("HOME", "/home/deck")
+	d := dialog{title: "A & B", text: "one\n\ntwo", folder: "/home/deck/<b>\\n", problem: errors.New("bad <i>")}
+	for _, kde := range []bool{true, false} {
+		text := linuxUI{kde: kde}.rich(d)
+		for _, want := range []string{"A &amp; B", "~/&lt;b&gt;", "bad &lt;i&gt;"} {
+			if !strings.Contains(text, want) {
+				t.Fatalf("no %q in %s", want, text)
+			}
+		}
+		if kde && strings.Contains(text, `\`) {
+			t.Fatal("KDialog would change", text)
 		}
 	}
 }

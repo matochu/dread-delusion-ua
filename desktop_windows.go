@@ -13,6 +13,7 @@ type windowsUI struct{}
 
 var (
 	user32 = syscall.NewLazyDLL("user32.dll")
+	gdi    = syscall.NewLazyDLL("gdi32.dll")
 	kernel = syscall.NewLazyDLL("kernel32.dll")
 	shell  = syscall.NewLazyDLL("shell32.dll")
 	ole    = syscall.NewLazyDLL("ole32.dll")
@@ -61,6 +62,11 @@ func template(d dialog) []uint16 {
 		buttons = append([]button{buttons[last]}, buttons[:last]...)
 	}
 	count := uint16(1 + len(buttons))
+	top, parts := uint16(12), append([]string{d.text}, d.notes()...)
+	if d.title != "" {
+		count++
+		top = 32
+	}
 	buf := []uint16{0x0840, 0x80c8, 0, 0, count, 0, 0, 330, 142, 0, 0}
 	put := func(s string) {
 		u, _ := syscall.UTF16FromString(strings.ReplaceAll(s, "\x00", ""))
@@ -77,7 +83,10 @@ func template(d dialog) []uint16 {
 		put(label)
 		buf = append(buf, 0)
 	}
-	control(0x5020, 0x0844, 12, 12, 306, 90, 100, 0x81, strings.ReplaceAll(d.text, "\n", "\r\n"))
+	if d.title != "" {
+		control(0x5000, 0x0080, 12, 10, 306, 16, heading, 0x82, d.title) // SS_NOPREFIX
+	}
+	control(0x5020, 0x0844, 12, top, 306, 102-top, 100, 0x81, strings.ReplaceAll(strings.Join(parts, "\n\n"), "\n", "\r\n"))
 	for i, b := range buttons {
 		var style uint16
 		if i == 0 {
@@ -88,9 +97,33 @@ func template(d dialog) []uint16 {
 	return buf
 }
 
+// heading is the control with the title of a dialog.
+const heading = 101
+
+// enlarge gives the title a larger bold version of the dialog font.
+func enlarge(hwnd uintptr) {
+	control, _, _ := user32.NewProc("GetDlgItem").Call(hwnd, heading)
+	if control == 0 {
+		return
+	}
+	// LOGFONTW starts with five LONG fields: height, width, two angles, weight.
+	var font [23]int32
+	current, _, _ := user32.NewProc("SendMessageW").Call(control, 0x31, 0, 0) // WM_GETFONT
+	size, _, _ := gdi.NewProc("GetObjectW").Call(current, unsafe.Sizeof(font), uintptr(unsafe.Pointer(&font[0])))
+	if size == 0 {
+		return
+	}
+	font[0], font[4] = font[0]*5/4, 700
+	// The few fonts live until the program ends.
+	if bold, _, _ := gdi.NewProc("CreateFontIndirectW").Call(uintptr(unsafe.Pointer(&font[0]))); bold != 0 {
+		user32.NewProc("SendMessageW").Call(control, 0x30, bold, 1) // WM_SETFONT
+	}
+}
+
 func dialogProc(hwnd, msg, w, l uintptr) uintptr {
 	switch msg {
 	case 0x110: // WM_INITDIALOG
+		enlarge(hwnd)
 		return 1
 	case 0x111: // WM_COMMAND
 		if id := w & 0xffff; id >= 1 && id <= 3 {
@@ -170,7 +203,7 @@ func (windowsUI) folder(string) (string, error) {
 	return syscall.UTF16ToString(path[:]), nil
 }
 
-func (windowsUI) notice(text string) error {
-	user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(wide(text))), uintptr(unsafe.Pointer(wide(caption()))), 0x40)
-	return nil
+func (windowsUI) notice(d dialog) error {
+	_, err := showDialog(template(d), callback)
+	return err
 }
