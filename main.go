@@ -590,8 +590,8 @@ func main() {
 		args = []string{ask("Action (status/install/update/remove/recover): "), ask("Folder containing Dread Delusion.exe: ")}
 	}
 	if len(args) != 2 || args[1] == "" {
-		fmt.Println("Usage: DelusionUA status|install|update|remove|recover GAME_FOLDER")
-		return
+		fmt.Fprintln(os.Stderr, "Usage: DelusionUA status|install|update|remove|recover GAME_FOLDER")
+		os.Exit(2)
 	}
 	if err := run(args[0], args[1]); err != nil {
 		fmt.Fprintln(os.Stderr, err)
