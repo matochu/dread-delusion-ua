@@ -32,7 +32,8 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 ### Видалення й проблеми
 
 - **Видалити мод:** закрийте гру, відкрийте інсталятор і виберіть «Видалити», потім «Так, видалити». Зробіть це перед оновленням гри.
-- **Steam уже оновив гру або перевірив її файли:** відкрийте інсталятор і виберіть «Прибрати залишки». Якщо версія гри підтримується, далі він запропонує встановити мод знову.
+- **Українська зникла після оновлення чи перевірки файлів у Steam або після встановлення іншого мода:** відкрийте інсталятор і виберіть «Повернути». Вибір мови збережеться. Якщо ця версія гри не підтримується, інсталятор запропонує лише «Прибрати залишки».
+- **Інші моди:** інсталятор додає у файл гри `globalgamemanagers` лише свій рядок, а під час видалення забирає тільки його. Зміни інших модів у налаштуваннях гри лишаються. Якщо інший мод змінив список плагінів або будову файлу, інсталятор відмовиться його змінювати. Роботу гри разом з іншими модами не перевірено.
 - **Операцію перервано:** відкрийте той самий інсталятор і виберіть «Відновити». Не видаляйте файли мода вручну.
 - **Помилка:** натисніть «Зберегти звіт». Файл з’явиться поруч з інсталятором або в домашній теці. Перегляньте його й додайте до повідомлення про проблему.
 
@@ -61,13 +62,16 @@ The graphical dialogs are in Ukrainian. Windows uses native controls. Linux uses
 
 The installer backs up Unity's plugin registration file and registers the bundled plugin. It does not need a mod loader, a separate font install, changes to Steam launch options or a development environment. Remove the mod before updating the game.
 
+The installer adds one line to `globalgamemanagers` and removes only that line. Changes that another mod made to other settings in this file stay. If the other mod replaces the whole file later, open the installer again and choose «Повернути». The installer refuses a file whose plugin list or layout was changed. Playing with other mods was not tested.
+
 ## Update, remove or recover
 
-Close the game first. Keep the original extracted package. Reopen the installer and check the folder and proposed action. Choose «Оновити» to update, «Відновити» for an interrupted operation, «Видалити» followed by «Так, видалити» to remove, or «Прибрати залишки» to clean up after Steam updated or repaired the game. On an error choose «Зберегти звіт» to save a report next to the installer, or in the home folder. Check it before sharing. The installer checks the result automatically. For explicit commands use the syntax in [the command guide](#if-an-assistant-is-helping-you).
+Close the game first. Keep the original extracted package. Reopen the installer and check the folder and proposed action. Choose «Оновити» to update, «Відновити» for an interrupted operation, «Видалити» followed by «Так, видалити» to remove, «Повернути» to repair the localization after Steam or another mod replaced the settings file, or «Прибрати залишки» to delete its remaining files. On an error choose «Зберегти звіт» to save a report next to the installer, or in the home folder. Check it before sharing. The installer checks the result automatically. For explicit commands use the syntax in [the command guide](#if-an-assistant-is-helping-you).
 
 - For an update, run `status` from the new package. Compare the receipt and incoming package IDs. Matching IDs mean the plugin, translation and font are identical. If status succeeded and the IDs differ, run `update` and check both IDs now match. Your language choice should persist after restarting the game.
-- To uninstall, run `remove`, then `status`. Any version of the installer can remove an intact installation. Expect the original registration and `Installed: false`. Removal also deletes this mod's language choice.
+- To uninstall, run `remove`, then `status`. Any version of the installer can remove an intact installation. Expect `Installed: false`. The settings file keeps the changes of other mods. Removal also deletes this mod's language choice.
 - If interrupted, use `status`. After recovery from interrupted cleanup, confirm removal again only if you intend to delete the restored leftover files. When a pending operation is reported, run `recover` with the same package and check again. It normally rolls back the operation. If the game changed during removal, recovery completes verified removal instead. If an upgrade was interrupted and Steam changed the game, keep the game closed, preserve the journal and backup and request help. Never delete a pending journal manually. Temporary files reported without a pending operation are left alone. Retry only from a verified state.
+- If `status` says that another program replaced `globalgamemanagers` and the build is supported, run `install` to repair the localization. It keeps the language choice. Run `remove` to delete the remaining files instead.
 - If Steam changed the build, keep the game closed. Run `remove`: it deletes the verified files of the mod and leaves the settings file that Steam installed. Status can still report an unsupported build after removal. If files of the mod are modified, keep the backup and ask for help. Never force a restore.
 - If the selector shows an error, exit without saving, verify the installation and report the game build and error.
 

@@ -187,7 +187,7 @@ func selectGame(games []string, ask func(string) string) string {
 	return ""
 }
 
-var errDetached = errors.New("registration replaced, leftover files of the mod: run remove")
+var errDetached = errors.New("another program replaced globalgamemanagers, the files of the mod remain: install repairs a supported game, remove deletes them")
 
 // Return an available operation separately from the CLI status error.
 // A changed build can still allow verified removal or recovery.
@@ -215,9 +215,12 @@ func inspect(w io.Writer, r *os.Root, buildErr error) (string, error) {
 		fmt.Fprintln(w, "Receipt package:", prior)
 	}
 	if leftovers(img) {
+		if buildErr == nil && plainSettings(img[manager]) {
+			return "install", errDetached
+		}
 		return "remove", errDetached
 	}
-	if absent(img) && digest(img[manager]) != stock {
+	if absent(img) && !plainSettings(img[manager]) {
 		fmt.Fprintln(w, "Installed:", false)
 		if buildErr == nil {
 			buildErr = fmt.Errorf("%w: %s", errAnother, manager)
@@ -307,8 +310,8 @@ func guide(games []string, ask func(string) string, execute func(string, string)
 					return err
 				}
 				next, err := suggested(dir)
-				if action == "recover" && next == "remove" && errors.Is(err, errDetached) {
-					fmt.Println("Recovery complete. Confirm removal again to clean up the remaining files.")
+				if action == "recover" && errors.Is(err, errDetached) {
+					fmt.Println("Recovery complete. The files of the mod remain.")
 					continue
 				}
 				if err := completed(action, next, err); err != nil {

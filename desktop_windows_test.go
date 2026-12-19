@@ -172,6 +172,7 @@ func TestWindowsDialogs(t *testing.T) {
 		{"installed", screen("remove", nil, sampleFolder)},
 		{"other", screen("remove", errOther, sampleFolder)},
 		{"leftovers", screen("remove", errDetached, sampleFolder)},
+		{"repair", screen("install", errDetached, sampleFolder)},
 		{"recover", screen("recover", errPending, sampleFolder)},
 		{"unsupported", screen("", fmt.Errorf("%w: UnityPlayer.dll", errBuild), sampleFolder)},
 		{"another-mod", screen("", fmt.Errorf("%w: %s", errAnother, manager), sampleFolder)},

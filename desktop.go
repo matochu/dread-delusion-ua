@@ -64,6 +64,7 @@ const (
 	choose    = "Вибрати теку…" // Only when no game is found.
 	cancel    = "Скасувати"
 	shut      = "Закрити"
+	sweep     = "Прибрати залишки"
 	technical = "Подробиці"
 	found     = "Гру знайдено й перевірено:"
 	closeGame = "Спершу закрийте гру й дочекайтеся синхронізації Steam."
@@ -128,6 +129,12 @@ func explain(err error) string {
 func screen(action string, issue error, dir string) dialog {
 	d := dialog{folder: dir, secondary: newFolder, dismiss: cancel}
 	switch {
+	case action == "install" && errors.Is(issue, errDetached):
+		d.title, d.primary, d.secondary, d.warning = "Повернути українську?", "Повернути", sweep, true
+		d.text = "Steam або інший мод замінив файл гри, потрібний для локалізації, тому вона не працює. " +
+			"Інсталятор знову додасть до нього свій рядок. Зміни іншого мода, вибір мови та збереження гри лишаться як є.\n\n" + closeGame
+		d.detail = "Змінений файл: " + manager
+		return d
 	case action == "install" || action == "update":
 		d.title, d.primary, d.text = "Встановити українську локалізацію?", "Встановити", adds+"\n\n"+closeGame
 		d.label, d.detail = found, "Змінений файл: "+manager
@@ -145,7 +152,7 @@ func screen(action string, issue error, dir string) dialog {
 		d.text = "Минулого разу робота не закінчилася. Відновіть файли тим самим інсталятором, яким її починали.\n\n" + closeGame
 		return d
 	case action == "remove" && errors.Is(issue, errDetached):
-		d.title, d.primary, d.warning = "Локалізація не працює", "Прибрати залишки", true
+		d.title, d.primary, d.warning = "Локалізація не працює", sweep, true
 		d.text = "Steam замінив файл гри, потрібний для локалізації. Приберіть її залишки. " +
 			"Якщо ця версія гри підтримується, потім локалізацію можна буде встановити знову.\n\n" + closeGame
 		return d
@@ -219,8 +226,12 @@ func graphical(ui desktop, games []string, scan func(string) (string, error), ex
 		if err != nil || answer == 0 {
 			return err
 		}
-		installed := action == "remove" && !errors.Is(issue, errDetached)
+		broken := errors.Is(issue, errDetached)
+		installed := action == "remove" && !broken
+		sweeping := action == "install" && broken && answer == 2
 		switch {
+		case sweeping:
+			action = "remove"
 		case action == "" && answer == 2:
 			if err := storeReport(ui, dir, issue); err != nil {
 				return err
@@ -251,7 +262,10 @@ func graphical(ui desktop, games []string, scan func(string) (string, error), ex
 		}
 		done := success[action]
 		done.dismiss = "Готово"
-		if action == "remove" && next == "install" && issue != nil {
+		if action == "install" && broken {
+			done.title, done.text = "Українську повернуто", "Запустіть гру через Steam. Вибір мови збережено."
+		}
+		if action == "remove" && next == "install" && issue != nil && !sweeping {
 			// The player came to repair or replace the mod, so go on to install.
 			done.text, done.dismiss = "Тепер можна встановити локалізацію з цього інсталятора.", "Далі"
 			if err := ui.notice(done); err != nil {

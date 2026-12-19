@@ -7,7 +7,6 @@ import (
 	"bytes"
 	"crypto/rand"
 	"crypto/sha256"
-	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -35,12 +34,7 @@ const (
 )
 
 // The supported game build. Tests replace these values with a synthetic one.
-var (
-	stock      = "943fba3f2b88893d44355063b801f17a366244985486549cb893917e41aa0835"
-	registered = "e0ec1b0aa4ebf630ce543ec63d9c15a94eb0972f6492370e16d0088b5a55ec9f"
-	register   = registerPlugin
-)
-
+// The settings file has its own checks in settings.go.
 var game = map[string]string{
 	data + "resources.assets": "c05186b4f7402ebc436159309607e1cb4155b868843ba6f1d8443721b7c3f1e3",
 	executable:                "0125ac741a7a31eeba0f0c17cb38076f71ec25be72c8f8dca904b04acc304356",
@@ -86,31 +80,6 @@ func canUpgrade(prior, incoming string) bool {
 }
 
 func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
-
-// The exact stock digest pins all offsets. Object 11 grows by 28 bytes,
-// consuming four alignment bytes before object 12. Verify against the
-// independently serialized reference before writing anything.
-func registerPlugin(src []byte) ([]byte, error) {
-	if digest(src) != stock {
-		return nil, errors.New("unsupported or modified Unity settings")
-	}
-	dst := make([]byte, len(src)+28)
-	copy(dst, src[:129128])
-	binary.BigEndian.PutUint64(dst[24:], uint64(len(dst)))
-	binary.LittleEndian.PutUint32(dst[768:], 1320)
-	for i := 784; i <= 952; i += 24 {
-		binary.LittleEndian.PutUint64(dst[i:], binary.LittleEndian.Uint64(src[i:])+24)
-	}
-	dst[129124] = 1
-	dst[129128] = byte(len(plugin))
-	copy(dst[129132:], plugin)
-	copy(dst[129156:], src[129128:129260])
-	copy(dst[129288:], src[129264:])
-	if digest(dst) != registered {
-		return nil, errors.New("registration result mismatch")
-	}
-	return dst, nil
-}
 
 func checkBuild(root *os.Root) error {
 	var changed error
@@ -227,6 +196,8 @@ func manifest(img image) []byte {
 	return []byte(s)
 }
 
+// validate reports whether the mod is installed. A game that lost only the
+// registration counts as not installed, and an installation repairs it.
 func validate(img image) (bool, error) {
 	if len(img) != len(paths) {
 		return false, errors.New("incomplete state")
@@ -236,7 +207,10 @@ func validate(img image) (bool, error) {
 			return false, errors.New("unknown state")
 		}
 	}
-	if digest(img[manager]) == stock {
+	if plainSettings(img[manager]) {
+		if leftovers(img) {
+			return false, nil
+		}
 		for _, p := range paths {
 			if p != manager && img[p] != nil {
 				return false, fmt.Errorf("%w: %s", errForeign, p)
@@ -244,7 +218,7 @@ func validate(img image) (bool, error) {
 		}
 		return false, nil
 	}
-	if digest(img[manager]) != registered || digest(img[backup]) != stock ||
+	if !hasPlugin(img[manager]) || !plainSettings(img[backup]) ||
 		!bytes.Equal(img[receipt], manifest(img)) || (string(img[choice]) != "0" && string(img[choice]) != "1") {
 		return false, errModified
 	}
@@ -256,12 +230,12 @@ func validate(img image) (bool, error) {
 	return true, nil
 }
 
-// Steam replaced the settings file, by a repair or a game update, and left the
-// files of the mod. They belong to the mod when the receipt describes them
-// exactly. Settings that still name the plugin need a restore, not a cleanup.
+// Steam or another mod replaced the settings file and left the files of this
+// mod. They belong to the mod when the receipt describes them exactly. Settings
+// that still name the plugin need another way.
 func leftovers(img image) bool {
 	settings := img[manager]
-	if settings == nil || digest(settings) == registered || bytes.Contains(settings, []byte(plugin)) {
+	if settings == nil || hasPlugin(settings) || bytes.Contains(settings, []byte(plugin)) {
 		return false
 	}
 	for _, n := range names {
@@ -280,7 +254,7 @@ func absent(img image) bool {
 			return false
 		}
 	}
-	return img[manager] != nil && !bytes.Contains(img[manager], []byte(plugin)) && digest(img[manager]) != registered
+	return img[manager] != nil && !bytes.Contains(img[manager], []byte(plugin)) && !hasPlugin(img[manager])
 }
 
 func plan(before image, action string, payload image, id string) (image, error) {
@@ -289,7 +263,7 @@ func plan(before image, action string, payload image, id string) (image, error) 
 		return nil, err
 	}
 	// Any intact version can be removed: validate compared the files with the
-	// receipt and the backup with the original settings.
+	// receipt.
 	if installed && action != "remove" {
 		prior := digest(before[receipt])
 		if action == "install" && canUpgrade(prior, id) {
@@ -311,7 +285,12 @@ func plan(before image, action string, payload image, id string) (image, error) 
 		for _, p := range paths {
 			after[p] = nil
 		}
-		after[manager] = before[backup]
+		// Take out only our line. The backup may be older than the settings
+		// of another mod.
+		after[manager], err = unregister(before[manager])
+		if err != nil {
+			return nil, err
+		}
 	case "install", "update":
 		if digest(manifest(payload)) != id {
 			return nil, errPackage
@@ -325,9 +304,11 @@ func plan(before image, action string, payload image, id string) (image, error) 
 			if err != nil {
 				return nil, err
 			}
-			// Who installs the translation wants to see it. An update and the
-			// option in the game keep the choice of the player.
-			after[choice] = []byte("1")
+			// Who installs the translation wants to see it. An update, a repair
+			// and the option in the game keep the choice of the player.
+			if before[choice] == nil {
+				after[choice] = []byte("1")
+			}
 		}
 		for _, n := range names {
 			after[plugins+n] = payload[plugins+n]
@@ -453,8 +434,10 @@ func apply(r *os.Root, tx transaction, rollback bool, hook func(int) error) erro
 		want = tx.Before
 	}
 	for i := range paths {
+		// Register last and unregister first: Unity must never be told to load
+		// a plugin whose files are incomplete.
 		j := i
-		if digest(want[manager]) == stock {
+		if !hasPlugin(want[manager]) {
 			j = len(paths) - 1 - i
 		}
 		p := paths[j]
@@ -494,14 +477,14 @@ func transition(tx transaction, id string) (string, error) {
 	} else if old {
 		action = "remove"
 	}
-	if (!old && !next) || same(tx.Before[receipt], tx.After[receipt]) {
+	if (!old && !next) || (old && next && same(tx.Before[receipt], tx.After[receipt])) {
 		return "", errors.New("invalid journal transition")
 	}
 	expected, err := plan(tx.Before, action, tx.After, id)
 	if err != nil {
 		return "", err
 	}
-	if action == "install" {
+	if action == "install" && tx.Before[choice] == nil {
 		// Installers up to 0.1.4 started with Ukrainian off and can hold the
 		// same package. The state above accepts only a valid choice.
 		expected[choice] = tx.After[choice]
@@ -594,7 +577,7 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 		return err
 	}
 	if err := apply(r, tx, false, hook); err != nil {
-		if digest(tx.Before[manager]) == registered && checkBuild(r) != nil {
+		if hasPlugin(tx.Before[manager]) && checkBuild(r) != nil {
 			return fmt.Errorf("%w, game build changed, journal retained for recovery", err)
 		}
 		if back := apply(r, tx, true, nil); back != nil {

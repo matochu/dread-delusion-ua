@@ -27,19 +27,25 @@ func must(t *testing.T, err error) {
 // useSyntheticBuild replaces the supported game build with small text files,
 // so the tests need no file of the game.
 func useSyntheticBuild(t *testing.T) {
-	oldStock, oldRegistered, oldRegister, oldGame := stock, registered, register, game
-	oldID, oldPredecessors, oldStage := packageID, predecessors, stageEvent
+	oldPlain, oldHas, oldRegister, oldUnregister := plainSettings, hasPlugin, register, unregister
+	oldID, oldPredecessors, oldStage, oldGame := packageID, predecessors, stageEvent, game
 	t.Cleanup(func() {
-		stock, registered, register, game = oldStock, oldRegistered, oldRegister, oldGame
-		packageID, predecessors, stageEvent = oldID, oldPredecessors, oldStage
+		plainSettings, hasPlugin, register, unregister = oldPlain, oldHas, oldRegister, oldUnregister
+		packageID, predecessors, stageEvent, game = oldID, oldPredecessors, oldStage, oldGame
 	})
-	stock, registered = digest([]byte(originalSettings)), digest([]byte(changedSettings))
-	register = func(b []byte) ([]byte, error) {
-		if string(b) != originalSettings {
-			return nil, errors.New("unexpected settings")
+	// The words after the known start stand for the settings of another mod.
+	plainSettings = func(b []byte) bool { return bytes.HasPrefix(b, []byte(originalSettings)) }
+	hasPlugin = func(b []byte) bool { return bytes.HasPrefix(b, []byte(changedSettings)) }
+	swap := func(from, to string) func([]byte) ([]byte, error) {
+		return func(b []byte) ([]byte, error) {
+			rest, ok := bytes.CutPrefix(b, []byte(from))
+			if !ok {
+				return nil, errors.New("unexpected settings")
+			}
+			return append([]byte(to), rest...), nil
 		}
-		return []byte(changedSettings), nil
 	}
+	register, unregister = swap(originalSettings, changedSettings), swap(changedSettings, originalSettings)
 	synthetic := map[string]string{}
 	for path := range game {
 		synthetic[path] = digest([]byte(path))

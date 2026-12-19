@@ -169,19 +169,105 @@ func TestRemoveAfterGameUpdate(t *testing.T) {
 	}
 	must(t, change(g.root, "remove", p, id, nil))
 
-	// A later installer for the next build cleans up and then installs.
+	// A later installer for the next build repairs the mod in one step.
 	must(t, g.root.WriteFile(manager, []byte(originalSettings), 0644))
 	must(t, change(g.root, "install", p, id, nil))
 	must(t, g.root.WriteFile(manager, []byte(updated), 0644))
-	stock = digest([]byte(updated))
+	old := plainSettings
+	plainSettings = func(b []byte) bool { return string(b) == updated || old(b) }
 	game["GameAssembly.dll"] = digest([]byte("next build"))
 	register = func([]byte) ([]byte, error) { return []byte(changedSettings), nil }
 	p, packageID = testPayload("second")
-	ui = &fakeUI{answers: []int{1, 1}}
+	ui = &fakeUI{answers: []int{1}}
 	must(t, graphical(ui, []string{g.dir}, suggested, execute))
 	g.state(true)
 	if g.content(plugins+names[1]) != "second "+names[1] {
 		t.Fatal("the new version is not installed")
+	}
+}
+
+// Another mod changes its own part of the settings file, before or after ours.
+func TestOtherModInSettings(t *testing.T) {
+	const theirs = " with far details"
+	g := newInstall(t)
+	p, id := testPayload("first")
+	packageID = id
+	execute := func(action, dir string) error { return change(g.root, action, p, packageID, nil) }
+	run := func(notices int, answers ...int) *fakeUI {
+		t.Helper()
+		ui := &fakeUI{answers: answers}
+		must(t, graphical(ui, []string{g.dir}, suggested, execute))
+		if len(ui.notices) != notices || len(ui.answers) != 0 {
+			t.Fatal(ui.notices, ui.answers)
+		}
+		return ui
+	}
+	// Theirs first: both stay, and the removal leaves theirs.
+	must(t, g.root.WriteFile(manager, []byte(originalSettings+theirs), 0644))
+	run(1, 1)
+	if g.content(manager) != changedSettings+theirs || g.content(choice) != "1" {
+		t.Fatal(g.content(manager))
+	}
+	// They are taken away while ours stays.
+	must(t, g.root.WriteFile(manager, []byte(changedSettings), 0644))
+	run(1, 2, 2)
+	if g.content(manager) != originalSettings {
+		t.Fatal("the old settings of the other mod came back", g.content(manager))
+	}
+	g.state(false)
+
+	// Ours first, then they replace the whole file. One press repairs it.
+	run(1, 1)
+	must(t, g.root.WriteFile(choice, []byte("0"), 0644))
+	must(t, g.root.WriteFile(manager, []byte(originalSettings+theirs), 0644))
+	ui := run(1, 1)
+	if g.content(manager) != changedSettings+theirs || g.content(choice) != "0" || !strings.Contains(ui.text(), "Повернути українську?") {
+		t.Fatal(g.content(manager), ui.text())
+	}
+	g.state(true)
+	// Or the player deletes the rest of the mod.
+	must(t, g.root.WriteFile(manager, []byte(originalSettings+theirs), 0644))
+	run(1, 2)
+	if g.content(manager) != originalSettings+theirs {
+		t.Fatal(g.content(manager))
+	}
+	g.state(false)
+}
+
+// A repair that stops halfway returns to the files it started from.
+func TestInterruptedRepair(t *testing.T) {
+	g := newInstall(t)
+	first, firstID := testPayload("first")
+	second, secondID := testPayload("second")
+	for step := range paths {
+		must(t, change(g.root, "install", first, firstID, nil))
+		must(t, g.root.WriteFile(choice, []byte("0"), 0644))
+		must(t, g.root.WriteFile(manager, []byte(originalSettings+" theirs"), 0644))
+		before, err := snapshot(g.root)
+		must(t, err)
+		if change(g.root, "install", second, secondID, failAt(step)) == nil {
+			t.Fatal("missed a failed repair")
+		}
+		// The same stop without a rollback, as after a power cut.
+		after, err := plan(before, "install", second, secondID)
+		must(t, err)
+		tx := transaction{Before: before, After: after}
+		raw, err := json.Marshal(tx)
+		must(t, err)
+		must(t, g.root.WriteFile(journal, raw, 0600))
+		if apply(g.root, tx, false, failAt(step)) == nil {
+			t.Fatal("not interrupted")
+		}
+		must(t, change(g.root, "recover", second, secondID, nil))
+		now, err := snapshot(g.root)
+		must(t, err)
+		for _, path := range paths {
+			if !same(now[path], before[path]) {
+				t.Fatal("not restored", step, path)
+			}
+		}
+		must(t, change(g.root, "remove", second, secondID, nil))
+		must(t, g.root.WriteFile(manager, []byte(originalSettings), 0644))
 	}
 }
 
