@@ -56,6 +56,10 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
   package:
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      archive: ${{ steps.check.outputs.archive }}
+      manifest: ${{ steps.check.outputs.manifest }}
     needs: [test, version]
     if: needs.version.outputs.changed == 'true'
     permissions:
@@ -80,6 +84,7 @@ jobs:
           fi
           go run ./cmd/bundle
       - name: Verify the two archives and compare their payloads
+        id: check
         working-directory: dist
         shell: bash
         run: |
@@ -91,7 +96,10 @@ jobs:
           test -s windows/DelusionUA.exe
           test -x deck/DelusionUA
           test ! -e windows/payload && test ! -e deck/payload
-          deck/DelusionUA verify
+          deck/DelusionUA verify | tee embedded.sha256
+          echo "version=$(cat ../VERSION)" >> "$GITHUB_OUTPUT"
+          echo "archive=$(sha256sum DelusionUA-*-Windows-x64.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "manifest=$(sha256sum embedded.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           cmp windows/README.md deck/README.md
           cmp windows/NOTICES.txt deck/NOTICES.txt
       - name: Keep verified installers in private Releases
@@ -116,3 +124,25 @@ jobs:
             --notes "Private test build for $tag from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Verify the archive against SHA256SUMS.txt. Keep the matching installer for removal. Do not redistribute." \
             "DelusionUA-$version-Windows-x64.zip" "DelusionUA-$version-SteamDeck-x64.tar.gz" SHA256SUMS.txt
           echo "[Download verified installers]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
+
+  verify-windows:
+    needs: package
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check the published Windows executable against the Linux manifest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.package.outputs.version }}
+          ARCHIVE: ${{ needs.package.outputs.archive }}
+          MANIFEST: ${{ needs.package.outputs.manifest }}
+        run: |
+          set -euo pipefail
+          zip="DelusionUA-$VERSION-Windows-x64.zip"
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$zip"
+          printf '%s  %s\n' "$ARCHIVE" "$zip" | sha256sum --check -
+          unzip -q "$zip"
+          ./DelusionUA.exe verify | tr -d '\r' | tee embedded.sha256
+          printf '%s  embedded.sha256\n' "$MANIFEST" | sha256sum --check -
