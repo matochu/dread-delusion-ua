@@ -1,6 +1,8 @@
 package main
 
 import (
+	"archive/tar"
+	"bytes"
 	"encoding/json"
 	"errors"
 	"os"
@@ -287,4 +289,25 @@ func TestGameUpdate(t *testing.T) {
 	must(t, g.root.WriteFile(manager, []byte(originalSettings), 0644)) // Steam restored the settings.
 	must(t, change(g.root, "remove", p, id, nil))
 	g.state(false)
+}
+
+func TestEmbeddedIntegrity(t *testing.T) {
+	p, id := testPayload("bundle")
+	var b bytes.Buffer
+	w := tar.NewWriter(&b)
+	for _, name := range names {
+		data := p[plugins+name]
+		must(t, w.WriteHeader(&tar.Header{Name: "payload/" + name, Size: int64(len(data))}))
+		_, err := w.Write(data)
+		must(t, err)
+	}
+	must(t, w.Close())
+	_, err := unpack(b.Bytes(), id)
+	must(t, err)
+	b.Bytes()[512] ^= 1
+	for _, bad := range [][]byte{nil, b.Bytes()[:520], b.Bytes()} {
+		if _, err := unpack(bad, id); err == nil {
+			t.Fatal("damaged payload accepted")
+		}
+	}
 }

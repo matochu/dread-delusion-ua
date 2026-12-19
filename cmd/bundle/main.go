@@ -86,6 +86,27 @@ func pack(windows bool, list []entry) []byte {
 	return buf.Bytes()
 }
 
+func stage(root, dir string, payload []entry) []byte {
+	must(os.Mkdir(dir, 0700))
+	files, err := filepath.Glob(filepath.Join(root, "*.go"))
+	must(err)
+	for _, name := range append(files, filepath.Join(root, "go.mod")) {
+		if !strings.HasSuffix(name, "_test.go") {
+			must(os.WriteFile(filepath.Join(dir, filepath.Base(name)), file(name), 0600))
+		}
+	}
+	var buf bytes.Buffer
+	w := tar.NewWriter(&buf)
+	for _, p := range payload {
+		must(w.WriteHeader(&tar.Header{Name: p.path, Mode: 0644, Size: int64(len(p.b)), Format: tar.FormatUSTAR}))
+		_, err := w.Write(p.b)
+		must(err)
+	}
+	must(w.Close())
+	must(os.WriteFile(filepath.Join(dir, "assets.tar"), buf.Bytes(), 0600))
+	return buf.Bytes()
+}
+
 func main() {
 	if len(os.Args) != 1 {
 		fmt.Println("go run ./cmd/bundle (requires clang++ and LLD, see BUILDING.md)")
@@ -134,6 +155,8 @@ func main() {
 	id := hash([]byte(manifest))
 	fmt.Println("Version:", version)
 	fmt.Println("Package ID:", id)
+	src := filepath.Join(tmp, "src")
+	assets := stage(".", src, payload)
 	checks := ""
 	for _, platform := range []string{"windows", "linux"} {
 		name, archive := "DelusionUA", archiveName(version, platform)
@@ -141,9 +164,12 @@ func main() {
 			name += ".exe"
 		}
 		exe := filepath.Join(tmp, name)
-		run([]string{"GOOS=" + platform, "GOARCH=amd64", "CGO_ENABLED=0", "GOPROXY=off", "GOWORK=off"}, "go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w -buildid= -X main.packageID="+id+" -X main.version="+version, "-o", exe, ".")
+		run([]string{"GOOS=" + platform, "GOARCH=amd64", "CGO_ENABLED=0", "GOPROXY=off", "GOWORK=off"}, "go", "-C", src, "build", "-tags=bundled", "-trimpath", "-buildvcs=false", "-ldflags=-s -w -buildid= -X main.packageID="+id+" -X main.version="+version, "-o", filepath.Join("..", name), ".")
+		if !bytes.Contains(file(exe), assets) || !bytes.Contains(file(exe), []byte(id)) {
+			panic("missing embedded payload or package ID")
+		}
 		entries := []entry{{name, file(exe), 0755}, {"README.md", file("README.md"), 0644}, {"NOTICES.txt", notices, 0644}}
-		b := pack(platform == "windows", append(entries, payload...))
+		b := pack(platform == "windows", entries)
 		must(os.WriteFile(filepath.Join(tmp, archive), b, 0644))
 		checks += hash(b) + "  " + archive + "\n"
 	}

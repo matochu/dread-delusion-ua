@@ -8,3 +8,4 @@ Not released yet. For Steam build 25907859.
 - An «Українська» option in the game's settings. The choice is kept after a restart.
 - An installer for Steam Deck and Windows that can update, remove and recover the mod.
 - Automatic Steam library discovery, folder selection and a guided check before and after each operation.
+- Embed the plugin, translation and font in each installer so no separate payload directory is needed.

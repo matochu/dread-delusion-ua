@@ -7,6 +7,9 @@ import (
 	"compress/gzip"
 	"io"
 	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -82,5 +85,32 @@ func TestArchives(t *testing.T) {
 		if strings.Join(got, ",") != "installer,payload/data" {
 			t.Fatal(got)
 		}
+	}
+}
+
+func TestStandaloneInstaller(t *testing.T) {
+	tmp := t.TempDir()
+	src := filepath.Join(tmp, "src")
+	exe := filepath.Join(tmp, "DelusionUA")
+	if runtime.GOOS == "windows" {
+		exe += ".exe"
+	}
+	var entries []entry
+	var manifest string
+	for _, name := range []string{"DelusionLanguageProbe.dll", "DelusionMenu.tsv", "AlagardUA.ttf"} {
+		b := []byte("fixture for " + name)
+		entries = append(entries, entry{"payload/" + name, b, 0644})
+		manifest += hash(b) + "  " + name + "\n"
+	}
+	stage("../..", src, entries)
+	cmd := exec.Command("go", "build", "-tags=bundled", "-buildvcs=false", "-ldflags=-X main.packageID="+hash([]byte(manifest)), "-o", exe, ".")
+	cmd.Dir = src
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+	cmd = exec.Command(exe, "verify")
+	cmd.Dir = tmp
+	if out, err := cmd.CombinedOutput(); err != nil || string(out) != manifest {
+		t.Fatalf("standalone verification: %v %s", err, out)
 	}
 }

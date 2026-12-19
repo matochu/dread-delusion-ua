@@ -2,6 +2,7 @@
 package main
 
 import (
+	"archive/tar"
 	"bufio"
 	"bytes"
 	"crypto/rand"
@@ -515,6 +516,30 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 	return r.Remove(journal)
 }
 
+var embedded []byte
+
+// Decode only the expected files into memory. The linked ID is independent
+// of the embedded data and covers all three contents in installation order.
+func unpack(raw []byte, id string) (image, error) {
+	out := image{}
+	r := tar.NewReader(bytes.NewReader(raw))
+	for _, name := range names {
+		h, err := r.Next()
+		if err != nil || h.Name != "payload/"+name || h.Typeflag != tar.TypeReg || h.Size <= 0 || h.Size > 8<<20 {
+			return nil, errors.New("invalid embedded file: " + name)
+		}
+		b, err := io.ReadAll(r)
+		if err != nil {
+			return nil, err
+		}
+		out[plugins+name] = b
+	}
+	if _, err := r.Next(); err != io.EOF || digest(manifest(out)) != id {
+		return nil, errors.New("embedded package integrity check failed")
+	}
+	return out, nil
+}
+
 func run(action, dir string) error {
 	if action == "install" || action == "update" {
 		if err := checkLocation(dir); err != nil {
@@ -545,16 +570,9 @@ func run(action, dir string) error {
 	}
 	payload := image{}
 	if action == "install" || action == "update" {
-		exe, err := os.Executable()
+		payload, err = unpack(embedded, packageID)
 		if err != nil {
 			return err
-		}
-		for _, n := range names {
-			b, err := os.ReadFile(filepath.Join(filepath.Dir(exe), "payload", n))
-			if err != nil {
-				return err
-			}
-			payload[plugins+n] = b
 		}
 	}
 	return change(r, action, payload, packageID, nil)
@@ -562,6 +580,15 @@ func run(action, dir string) error {
 
 func main() {
 	args := os.Args[1:]
+	if len(args) == 1 && args[0] == "verify" {
+		img, err := unpack(embedded, packageID)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		fmt.Print(string(manifest(img)))
+		return
+	}
 	input := bufio.NewReader(os.Stdin)
 	ask := func(prompt string) string {
 		fmt.Print(prompt)
