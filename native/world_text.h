@@ -250,14 +250,50 @@ static bool verifyRules() {
 // Original texts of the labels changed by scanUI, to put them back later.
 struct Caption {
     int id, rule, size;
+    bool alive;
     unsigned short original[96];
 };
-static Caption captions[2048];
+static constexpr U32 captionLimit = 2048;
+static Caption captions[captionLimit];
 static U32 captionCount;
 static bool restoring;
 
+// Frees the places of labels that Unity has destroyed, for example with an old
+// scene. Called only when the list is full. A free place has the id 0. Entries
+// are not moved: the plugin has no C runtime and therefore no memcpy.
+static bool freeLostCaptions() {
+    for (U32 k = 0; k < captionCount; ++k) captions[k].alive = false;
+    Class* types[] = {family.text, tmpTextType};
+    for (auto type : types) {
+        auto all = allOf(type);
+        if (!all) return false;
+        for (U32 j = 0; j < fonts.length(all); ++j) {
+            auto obj = uiAt(all, j);
+            int id = obj ? uiNumber(obj, "GetInstanceID") : 0;
+            for (U32 k = 0; id && k < captionCount; ++k)
+                if (captions[k].id == id) { captions[k].alive = true; break; }
+        }
+    }
+    U32 freed = 0;
+    for (U32 k = 0; k < captionCount; ++k)
+        if (!captions[k].alive) { captions[k].id = 0; ++freed; }
+    measure("literal-freed", freed);
+    return true;
+}
+
+// The place of a known label, else a free one, else captionLimit.
+static U32 captionPlace(int id) {
+    U32 empty = captionCount;
+    for (U32 k = 0; k < captionCount; ++k) {
+        if (captions[k].id == id) return k;
+        if (!captions[k].id && empty == captionCount) empty = k;
+    }
+    return empty;
+}
+
 static bool scanUI(bool report) {
     U32 changed = 0;
+    bool swept = false;
     Class* types[] = {family.text, tmpTextType};
     for (auto type : types) {
         auto all = allOf(type);
@@ -285,9 +321,16 @@ static bool scanUI(bool report) {
             int i = rule(current);
             if (i >= 0) {
                 int id = uiNumber(obj, "GetInstanceID");
-                U32 k = 0;
-                while (k < captionCount && captions[k].id != id) ++k;
-                if (!id || k >= 2048) return false;
+                if (!id) return false;
+                U32 k = captionPlace(id);
+                if (k == captionLimit) {
+                    if (!swept && !freeLostCaptions()) return false;
+                    swept = true;
+                    k = captionPlace(id);
+                    // Too many live labels: this one keeps its original text,
+                    // because it could not be restored later.
+                    if (k == captionLimit) continue;
+                }
                 if (k == captionCount) ++captionCount;
                 auto& c = captions[k];
                 c.id = id;
