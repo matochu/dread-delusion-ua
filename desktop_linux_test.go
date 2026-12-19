@@ -16,10 +16,10 @@ func TestDesktopButtons(t *testing.T) {
 		code, want int
 	}{
 		{true, "", 0, 1}, {true, "", 1, 2}, {true, "", 2, 0},
-		{false, "", 0, 1}, {false, another, 1, 2}, {false, "", 1, 0},
+		{false, "", 0, 1}, {false, newFolder, 1, 2}, {false, "", 1, 0},
 	} {
 		ui := linuxUI{kde: tc.kde, call: func(args ...string) (string, int, error) {
-			for _, label := range []string{"Встановити", another, shut} {
+			for _, label := range []string{"Встановити", newFolder, shut} {
 				if !slices.Contains(args, label) {
 					t.Fatal(args)
 				}
@@ -29,7 +29,7 @@ func TestDesktopButtons(t *testing.T) {
 			}
 			return tc.out, tc.code, nil
 		}}
-		d := dialog{text: "Game", primary: "Встановити", secondary: another, dismiss: shut, closing: true}
+		d := dialog{text: "Game", primary: "Встановити", secondary: newFolder, dismiss: shut, closing: true}
 		if got, err := ui.prompt(d); err != nil || got != tc.want {
 			t.Fatal(tc, got, err)
 		}

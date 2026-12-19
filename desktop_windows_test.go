@@ -166,7 +166,7 @@ func TestWindowsDialogs(t *testing.T) {
 		name string
 		d    dialog
 	}{
-		{"not-found", dialog{title: "Гру не знайдено", text: missing, primary: choose, dismiss: cancel}},
+		{"not-found", notFound},
 		{"install", screen("install", nil, sampleFolder)},
 		{"update", screen("update", nil, sampleFolder)},
 		{"installed", screen("remove", nil, sampleFolder)},
@@ -206,7 +206,7 @@ func TestWindowsDialogs(t *testing.T) {
 func TestWindowsBusy(t *testing.T) {
 	ui := testUI(t)
 	for range 2 {
-		done := ui.busy(working)
+		done := ui.busy(working["install"])
 		hwnd := waitWindow(caption())
 		if hwnd == 0 {
 			t.Fatal("no window during the work")

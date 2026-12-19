@@ -61,27 +61,37 @@ func background(cmd *exec.Cmd) func() {
 // markup. Every text is escaped, so a path cannot change the format.
 func (ui linuxUI) rich(d dialog) string {
 	var b strings.Builder
+	place, reason := html.EscapeString(d.place()), ""
+	if d.label != "" {
+		place = html.EscapeString(d.label) + "\n" + place
+	}
+	if d.problem != nil {
+		reason = html.EscapeString(technical + " для звіту: " + d.reason())
+	}
+	// The small lines keep the colour of the text: no fixed grey is readable
+	// on both the light and the dark theme.
 	if !ui.kde {
 		fmt.Fprintf(&b, "<big><b>%s</b></big>", html.EscapeString(d.title))
 		if d.folder != "" {
-			fmt.Fprintf(&b, "\n<small><span alpha=\"65%%\">%s</span></small>", html.EscapeString(d.place()))
+			fmt.Fprintf(&b, "\n<small>%s</small>", place)
 		}
 		fmt.Fprintf(&b, "\n\n%s", html.EscapeString(d.text))
-		if d.problem != nil {
-			fmt.Fprintf(&b, "\n\n<small><span alpha=\"65%%\">%s: %s</span></small>", technical, html.EscapeString(d.reason()))
+		if reason != "" {
+			fmt.Fprintf(&b, "\n\n<small>%s</small>", reason)
 		}
 		return b.String()
 	}
+	lines := func(s string) string { return strings.ReplaceAll(s, "\n", "<br>") }
 	// KDialog has no width option. The table keeps all windows alike.
 	fmt.Fprintf(&b, `<html><table width="460"><tr><td><h3 style="margin-bottom:2px">%s</h3>`, html.EscapeString(d.title))
 	if d.folder != "" {
-		fmt.Fprintf(&b, `<p style="margin-top:0"><small><font color="gray">%s</font></small></p>`, html.EscapeString(d.place()))
+		fmt.Fprintf(&b, `<p style="margin-top:0"><small>%s</small></p>`, lines(place))
 	}
 	for _, part := range strings.Split(d.text, "\n\n") {
-		fmt.Fprintf(&b, "<p>%s</p>", html.EscapeString(part))
+		fmt.Fprintf(&b, "<p>%s</p>", lines(html.EscapeString(part)))
 	}
-	if d.problem != nil {
-		fmt.Fprintf(&b, `<p><small><font color="gray">%s: %s</font></small></p>`, technical, html.EscapeString(d.reason()))
+	if reason != "" {
+		fmt.Fprintf(&b, `<p><small>%s</small></p>`, reason)
 	}
 	// KDialog turns a backslash with a letter into a control character.
 	return strings.ReplaceAll(b.String()+"</td></tr></table></html>", `\`, "&#92;")
@@ -151,7 +161,8 @@ func (ui linuxUI) notice(d dialog) error {
 
 // KDialog needs D-Bus to close a progress window. Its short notification
 // disappears without any help.
-func (ui linuxUI) busy(text string) func() {
+func (ui linuxUI) busy(work string) func() {
+	text := work + ". " + keepShut
 	if ui.kde {
 		return ui.start("--passivepopup", text, "5")
 	}

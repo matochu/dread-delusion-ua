@@ -159,17 +159,25 @@ func (ui windowsUI) taskDialog(d dialog, moving bool) (int, error) {
 		}
 	}
 	const none, zero = uint64(0), uint32(0)
-	// The reason stays folded until the player opens it.
-	content, show, hide := d.text, "", ""
+	// The body has one font, so a label and an empty line set the folder apart.
+	// The details stay folded until the player opens them.
+	content, details, show, hide := d.text, d.detail, "", ""
 	if d.folder != "" {
-		content = d.place() + "\n\n" + content
+		label := d.label
+		if label == "" {
+			label = "Тека гри:"
+		}
+		content = label + "\n" + d.place() + "\n\n" + content
 	}
 	if d.problem != nil {
+		details = d.reason()
+	}
+	if details != "" {
 		show, hide = technical, "Сховати подробиці"
 	}
 	put(uint32(160), none, none, flags, zero, text(caption()), icon, text(d.title), text(content),
 		count, uint64(uintptr(unsafe.Pointer(&buttons[0]))), standard, zero, none, zero,
-		none, text(d.reason()), text(hide), text(show), none, none, uint64(hook), none, uint32(300))
+		none, text(details), text(hide), text(show), none, none, uint64(hook), none, uint32(300))
 	defer ui.activate()()
 	var pressed int32
 	result, _, _ := common.NewProc("TaskDialogIndirect").Call(uintptr(unsafe.Pointer(&config[0])), uintptr(unsafe.Pointer(&pressed)), 0, 0)
@@ -233,13 +241,13 @@ var progressCallback = syscall.NewCallback(func(hwnd, msg, w, l, data uintptr) u
 })
 
 // busy shows a progress window. Its failure is not an error.
-func (ui windowsUI) busy(text string) func() {
+func (ui windowsUI) busy(work string) func() {
 	p := &progress{created: make(chan struct{})}
 	current.Store(p)
 	ended := make(chan struct{})
 	go func() {
 		defer close(ended)
-		_, _ = ui.taskDialog(dialog{title: "Зачекайте", text: text, dismiss: shut}, true)
+		_, _ = ui.taskDialog(dialog{title: work, text: "Змінюємо та перевіряємо файли. " + keepShut, dismiss: shut}, true)
 	}()
 	select {
 	case <-p.created:

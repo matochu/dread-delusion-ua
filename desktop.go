@@ -19,7 +19,8 @@ import (
 // answer. KDialog always uses the first, so it must not be a removal either.
 type dialog struct {
 	title, text                 string
-	folder                      string
+	label, folder               string // Windows gives the folder a label always, the others only this one.
+	detail                      string // Worth folding, not worth a line where nothing folds.
 	problem                     error
 	primary, secondary, dismiss string
 	warning, closing            bool
@@ -50,30 +51,45 @@ type desktop interface {
 	folder(start string) (string, error)
 	// notice shows a dialog with only the dismiss button.
 	notice(dialog) error
-	// busy shows a message until the returned function is called.
-	busy(text string) func()
+	// busy names the work until the returned function is called.
+	busy(work string) func()
 }
 
-func caption() string { return "Українська для Dread Delusion " + version }
+func caption() string {
+	return "Dread Delusion: неофіційний український переклад " + version
+}
 
 const (
-	another   = "Інша тека"
+	newFolder = "Змінити теку…"
+	choose    = "Вибрати теку…" // Only when no game is found.
 	cancel    = "Скасувати"
 	shut      = "Закрити"
-	choose    = "Вибрати теку"
 	technical = "Подробиці"
+	found     = "Гру знайдено й перевірено:"
 	closeGame = "Спершу закрийте гру й дочекайтеся синхронізації Steam."
-	adds      = "Інсталятор додасть у теку гри файли локалізації та змінить один файл гри, globalgamemanagers. Його копія збережеться для видалення. Збереження гри лишаться як є."
+	adds      = "Інсталятор додасть файли локалізації та змінить один файл гри. Копію цього файлу він збереже, щоб локалізацію можна було видалити. Збереження гри лишаться як є."
 	replaces  = "Інсталятор замінить лише файли локалізації. Вибір мови та збереження гри лишаться як є."
-	working   = "Інсталятор змінює та перевіряє файли."
-	missing   = "Виберіть теку, у якій лежить файл Dread Delusion.exe.\n\n" +
-		"Щоб побачити її, у Steam клацніть гру правою кнопкою й виберіть «Керування», а потім «Переглянути локальні файли»."
+	removes   = "Гра працюватиме з оригінальними мовами, а вибір української скинеться. Збереження гри лишаться як є."
+	keepShut  = "Не запускайте гру."
 )
 
+var notFound = dialog{title: "Покажіть, де встановлено гру",
+	text: "Інсталятор не знайшов Dread Delusion сам. Виберіть теку, у якій лежить файл Dread Delusion.exe.\n\n" +
+		"Щоб побачити її, у Steam клацніть гру правою кнопкою й виберіть «Керування», а потім «Переглянути локальні файли».",
+	primary: choose, dismiss: cancel}
+
+var working = map[string]string{
+	"install": "Встановлюємо локалізацію",
+	"update":  "Оновлюємо локалізацію",
+	"remove":  "Видаляємо локалізацію",
+	"recover": "Відновлюємо файли",
+}
+
 var success = map[string]dialog{
-	"install": {title: "Локалізацію встановлено", text: "Запустіть гру через Steam. Українська вмикається внизу праворуч у налаштуваннях гри."},
-	"update":  {title: "Локалізацію оновлено", text: "Вибір мови збережено."},
-	"remove":  {title: "Локалізацію видалено", text: "Гра знову працює з оригінальними мовами."},
+	"install": {title: "Локалізацію встановлено", text: "Тепер увімкніть її у грі:\n\n" +
+		"1. Запустіть гру через Steam.\n2. Відкрийте налаштування (Options).\n3. Унизу праворуч увімкніть «Українська»."},
+	"update": {title: "Локалізацію оновлено", text: "Вибір мови збережено."},
+	"remove": {title: "Локалізацію видалено", text: "Гра знову працює з оригінальними мовами."},
 }
 
 // explain turns a known problem into advice for the player.
@@ -82,16 +98,15 @@ func explain(err error) string {
 	case errors.Is(err, errNoGame):
 		return "У цій теці немає гри. Виберіть теку, у якій лежить Dread Delusion.exe."
 	case errors.Is(err, errAnother):
-		return "Версія гри підходить, але її дані змінено. Найімовірніше, це зробив інший мод або переклад. " +
-			"Інсталятор нічого не чіпатиме, щоб його не пошкодити.\n\n" +
-			"Щоб установити цю локалізацію, спершу видаліть інший мод за його інструкцією. Потім відкрийте у Steam властивості гри та перевірте цілісність файлів."
+		return "Найімовірніше, це зробив інший мод або переклад. Щоб його не пошкодити, інсталятор нічого не змінив.\n\n" +
+			"1. Видаліть інший мод за його інструкцією.\n2. Відкрийте у Steam властивості гри та перевірте цілісність файлів.\n3. Відкрийте цей інсталятор знову."
 	case errors.Is(err, errBuild):
 		return "Ця версія гри не підтримується або її файли змінено. Локалізація працює лише зі збіркою Steam 25907859.\n\n" +
 			"Якщо у вас саме ця збірка, відкрийте у Steam властивості гри та перевірте цілісність файлів."
 	case errors.Is(err, errLocation):
 		return "Шлях до гри задовгий або містить нелатинські літери. Перемістіть гру через Steam в іншу бібліотеку з коротким шляхом латиницею."
 	case errors.Is(err, errRunning):
-		return "Закрийте гру, дочекайтеся синхронізації Steam і спробуйте ще раз."
+		return "Гру запущено, тому інсталятор не може змінити файли. Закрийте її, дочекайтеся синхронізації Steam і спробуйте ще раз."
 	case errors.Is(err, errJournal):
 		return "Операцію почав інший інсталятор або її журнал пошкоджено. Скористайтеся тим інсталятором, яким її починали."
 	case errors.Is(err, errPackage):
@@ -111,12 +126,14 @@ func explain(err error) string {
 
 // screen describes the state of one game folder.
 func screen(action string, issue error, dir string) dialog {
-	d := dialog{folder: dir, secondary: another, dismiss: cancel}
+	d := dialog{folder: dir, secondary: newFolder, dismiss: cancel}
 	switch {
 	case action == "install" || action == "update":
-		d.title, d.primary, d.text = "Гру знайдено й перевірено", "Встановити", adds+"\n\n"+closeGame
+		d.title, d.primary, d.text = "Встановити українську локалізацію?", "Встановити", adds+"\n\n"+closeGame
+		d.label, d.detail = found, "Змінений файл: "+manager
 		if action == "update" {
-			d.title, d.primary, d.text = "Можна оновити локалізацію", "Оновити", replaces+"\n\n"+closeGame
+			d.title, d.primary, d.text = "Оновити локалізацію?", "Оновити", replaces+"\n\n"+closeGame
+			d.detail = ""
 		}
 		if name := loader(dir); name != "" {
 			d.warning = true
@@ -125,15 +142,15 @@ func screen(action string, issue error, dir string) dialog {
 		return d
 	case action == "recover":
 		d.title, d.primary, d.warning = "Попередню операцію перервано", "Відновити", true
-		d.text = "Відновіть файли тим самим інсталятором, яким її починали. " + closeGame
+		d.text = "Минулого разу робота не закінчилася. Відновіть файли тим самим інсталятором, яким її починали.\n\n" + closeGame
 		return d
 	case action == "remove" && errors.Is(issue, errDetached):
 		d.title, d.primary, d.warning = "Локалізація не працює", "Прибрати залишки", true
-		d.text = "Steam замінив файл налаштувань гри. Приберіть залишки локалізації. " +
-			"Якщо ця версія гри підтримується, після цього можна буде встановити її знову.\n\n" + closeGame
+		d.text = "Steam замінив файл гри, потрібний для локалізації. Приберіть її залишки. " +
+			"Якщо ця версія гри підтримується, потім локалізацію можна буде встановити знову.\n\n" + closeGame
 		return d
 	case action == "remove":
-		d.primary, d.secondary, d.dismiss, d.closing = another, "Видалити", shut, true
+		d.primary, d.secondary, d.dismiss, d.closing = newFolder, "Видалити", shut, true
 		switch {
 		case errors.Is(issue, errOther):
 			d.title, d.text = "Встановлено іншу версію", explain(issue)+" Після цього можна буде встановити нову."
@@ -141,12 +158,16 @@ func screen(action string, issue error, dir string) dialog {
 			d.title, d.text = "Версія гри не підходить", "Гру оновлено або змінено, тому локалізацію краще видалити."
 			d.problem, d.warning = issue, true
 		default:
-			d.title, d.text = "Локалізацію вже встановлено", "Це та сама версія, що й у цьому інсталяторі. Українська вмикається внизу праворуч у налаштуваннях гри."
+			d.title, d.text = "Локалізацію вже встановлено", "Це та сама версія, що й у цьому інсталяторі. Якщо гра не українською, відкрийте налаштування (Options) і внизу праворуч увімкніть «Українська»."
 		}
 		return d
 	}
-	return dialog{title: "Не вдалося перевірити гру", text: explain(issue) + "\n\nЗміни не внесено.", folder: dir, problem: issue,
-		primary: choose, secondary: "Зберегти звіт", dismiss: shut, warning: true}
+	d = dialog{title: "Не вдалося перевірити гру", text: explain(issue) + "\n\nЗміни не внесено.", folder: dir, problem: issue,
+		primary: newFolder, secondary: "Зберегти звіт", dismiss: shut, warning: true}
+	if errors.Is(issue, errAnother) {
+		d.title, d.text = "Файли гри вже змінено", explain(issue)
+	}
+	return d
 }
 
 func storeReport(ui desktop, dir string, cause error) error {
@@ -155,7 +176,7 @@ func storeReport(ui desktop, dir string, cause error) error {
 		return ui.notice(dialog{title: "Не вдалося зберегти звіт", text: explain(err), problem: err, dismiss: shut, warning: true})
 	}
 	return ui.notice(dialog{title: "Звіт збережено", text: "Перегляньте його, перш ніж комусь надсилати.\n\n" + filepath.Base(path),
-		folder: filepath.Dir(path), dismiss: shut})
+		label: "Тека звіту:", folder: filepath.Dir(path), dismiss: shut})
 }
 
 func pick(ui desktop, games []string) (string, error) {
@@ -164,7 +185,7 @@ func pick(ui desktop, games []string) (string, error) {
 	}
 	for _, path := range games {
 		answer, err := ui.prompt(dialog{title: "Знайдено кілька копій гри", text: "Використати цю?", folder: path,
-			primary: "Вибрати", secondary: another, dismiss: cancel})
+			primary: "Вибрати", secondary: "Інша тека", dismiss: cancel})
 		if err != nil || answer == 0 {
 			return "", err
 		}
@@ -173,7 +194,7 @@ func pick(ui desktop, games []string) (string, error) {
 		}
 	}
 	if len(games) == 0 {
-		answer, err := ui.prompt(dialog{title: "Гру не знайдено", text: missing, primary: choose, dismiss: cancel})
+		answer, err := ui.prompt(notFound)
 		if err != nil || answer != 1 {
 			return "", err
 		}
@@ -212,7 +233,7 @@ func graphical(ui desktop, games []string, scan func(string) (string, error), ex
 			continue
 		}
 		if installed {
-			answer, err := ui.prompt(dialog{title: "Видалити локалізацію?", text: "Вибір української мови теж скинеться. " + closeGame,
+			answer, err := ui.prompt(dialog{title: "Видалити локалізацію?", text: removes + "\n\n" + closeGame,
 				folder: dir, primary: "Назад", secondary: "Так, видалити", dismiss: shut, warning: true})
 			if err != nil || answer == 0 {
 				return err
@@ -247,11 +268,11 @@ func graphical(ui desktop, games []string, scan func(string) (string, error), ex
 // operation. It reports false when the player gives up while the game is running.
 func perform(ui desktop, action, dir string, scan func(string) (string, error), execute func(string, string) error) (string, bool, error) {
 	for {
-		done := ui.busy(working)
+		done := ui.busy(working[action])
 		err := execute(action, dir)
 		if errors.Is(err, errRunning) {
 			done()
-			answer, err := ui.prompt(dialog{title: "Гру запущено", text: explain(errRunning), primary: "Спробувати ще раз", dismiss: cancel, warning: true})
+			answer, err := ui.prompt(dialog{title: "Закрийте гру", text: explain(errRunning), primary: "Спробувати ще раз", dismiss: cancel, warning: true})
 			if err != nil || answer != 1 {
 				return "", false, err
 			}

@@ -78,7 +78,7 @@ func TestGraphicalCycle(t *testing.T) {
 	// The default answers never remove the installed version.
 	check([]string{g.dir}, false, 1, 0)
 	ui := check([]string{g.dir}, false, 2, 1, 0)
-	if !ui.shown[0].closing || ui.shown[0].primary != another || ui.shown[1].primary != "Назад" {
+	if !ui.shown[0].closing || ui.shown[0].primary != newFolder || ui.shown[1].primary != "Назад" {
 		t.Fatal("removal is a default answer", ui.shown)
 	}
 	check([]string{g.dir}, false, 2, 0)
@@ -259,9 +259,14 @@ func TestAnnouncedChanges(t *testing.T) {
 	if same(before[manager], after[manager]) || !same(before[manager], after[backup]) {
 		t.Fatal("the copy of the changed file is missing")
 	}
-	text := screen("install", nil, g.dir).text
-	if !strings.Contains(text, filepath.Base(manager)) || !strings.Contains(text, "Збереження") {
-		t.Fatal(text)
+	d := screen("install", nil, g.dir)
+	if !strings.Contains(d.detail, manager) || strings.Contains(d.text, filepath.Base(manager)) || !strings.Contains(d.text, "один файл гри") {
+		t.Fatal(d)
+	}
+	for _, action := range []string{"install", "update", "remove", "recover"} {
+		if working[action] == "" {
+			t.Fatal("no name for the work", action)
+		}
 	}
 }
 

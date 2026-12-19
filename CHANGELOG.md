@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- The dialogs show the game folder right below the heading. On Windows the technical reason of a problem is folded under «Подробиці».
+- The dialogs ask in the heading and answer with the button. The game folder stands right below the heading.
+- After an installation the installer lists the steps that turn Ukrainian on. Advice on a game changed by another mod is a list of steps too.
+- File names and technical reasons moved out of the main text. On Windows they are folded under «Подробиці».
 
 ## 0.1.3
 
