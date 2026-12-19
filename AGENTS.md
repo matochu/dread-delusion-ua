@@ -11,8 +11,8 @@ Read [README](README.md) and [NOTICES.txt](NOTICES.txt) first. Use English for d
 
 ## Offline verification
 
-1. Use a clean checkout with no dist directory and the toolchain in the README. Run `GOPROXY=off GOWORK=off go test -count=1 ./...` and `GOPROXY=off GOWORK=off go run ./cmd/bundle`. Never delete an existing build to make room.
-2. Compare SHA-256 for both archives with an independent clean build using the same toolchain. Inspect both archives for the same DLL, table and font. Keep agent instructions out of player downloads.
+1. Use a clean checkout with no dist directory, Go 1.25 or newer, clang++ targeting Windows x64 and lld-link on PATH. Alternatively set LLD to the absolute path of rust-lld. Run `GOPROXY=off GOWORK=off go test -count=1 ./...` and `GOPROXY=off GOWORK=off go run ./cmd/bundle`. Never delete an existing build to make room.
+2. Compare SHA-256 for both archives with an independent clean build using the same toolchain. Inspect both archives for the same DLL, table and font. Keep developer instructions in this checkout. The README is the single guide for players and their assistants.
 3. Run the development project's private fixture tests separately. Cover modified files, wrong version, interrupted writes, recovery, update with selection retained and exact uninstall. Standalone Go tests do not cover the installed game.
 
 ## Device acceptance

@@ -1,21 +1,48 @@
 # Dread Delusion Ukrainian localization
 
-Private test build. Do not redistribute. For the Steam Windows build 25907859 only. The new installer and packaged DLL still require runtime testing. Back up your game and close it before testing. Do not run as administrator. No game files are included.
+Private test package for Steam build 25907859, Windows x64 or Steam Deck. Do not redistribute. In-game verification of this package is pending. See [NOTICES.txt](NOTICES.txt) for credits.
 
-## Installation
+## Quick install
 
-Extract the complete archive to a separate, writable folder. Keep the payload folder beside the installer. Use Steam's Browse local files command and locate the folder containing Dread Delusion.exe. On Windows run DelusionUA.exe. In Steam Deck Desktop Mode open a terminal in the extracted directory and run `./DelusionUA`. Enter one action and the game folder when prompted. The same arguments work on the command line.
+1. Close the game and let Steam finish syncing. Back up your game and saves. In Steam, browse the local files for Dread Delusion. Use the folder containing `Dread Delusion.exe`, not the data folder.
+2. Check the archive SHA-256 against the checksum from the trusted provider. Extract the whole archive into a new folder outside the game. Keep the payload folder beside the installer. Use a writable game filesystem that supports hard links. Run one installer at a time as your normal user.
+3. On Windows open `DelusionUA.exe`. On Steam Deck use Desktop Mode, open a terminal in the extracted folder and run `./DelusionUA`. Enter `status` and the game folder. If it says `Installed: false` and `Verified.`, run it again with `install` and the same folder. Repeat `status` and expect `Installed: true` and `Verified.`.
+4. Start the game through Steam. Open Options and enable Ukrainian in the lower right. Check the menu, then restart and check that the choice persists. Turn the option off to return to your original language.
 
-- `status` checks the game build and existing installation.
-- `install` backs up Unity's plugin registration file and registers the plugin locally. Launch through Steam, then enable Ukrainian in the lower right of Options.
-- `update` uses the new package and keeps your current selection.
-- `remove` restores the verified backup and removes the managed files including your language selection.
-- `recover` rolls an interrupted operation back to its previous state. If recovery fails, preserve the files and report the error. Never replace a different game version with an old backup.
+The installer backs up Unity's plugin registration file and registers the bundled plugin. It does not need a mod loader, a separate font install, changes to Steam launch options or a development environment. Remove the mod before updating the game.
 
-Remove the mod before updating the game. If files differ or another mod already changed the registration, stop and investigate. The installer requires a writable filesystem with hard links. Run one instance at a time and keep the game closed until verification finishes. It does not change saves, Steam settings or system fonts.
+## If an assistant is helping you
 
-## Local build
+Give the assistant this README and the trusted package. For example, ask it to check compatibility, install the localization if absent and report what it verified. Specify whether it may launch the game.
 
-From a clean private source checkout run `go test ./...` and `go run ./cmd/bundle`. This requires Go 1.25 or newer, clang++ with the Windows x64 target and lld-link on PATH. Alternatively set LLD to the absolute path of rust-lld. The output directory dist must not already exist. Check the two archives against SHA256SUMS.txt. The Windows plugin is shared by both packages. No game installation, network access or hosted CI is needed for the build.
+**For the assistant:** follow only the action the player requested. Confirm the game folder through Steam if possible. If there are multiple copies, ask which to use. Check the archive before running code. If its origin or checksum cannot be established, stop. Do not elevate privileges, close the player's running game, change other mods, edit saves or change Steam settings.
 
-No permission to publish this project is implied. See [NOTICES.txt](NOTICES.txt).
+Run from the extracted folder. Replace the example path with the actual game directory. Run each command separately and inspect its result before proceeding.
+
+Windows PowerShell
+
+```powershell
+$Game = 'D:\SteamLibrary\steamapps\common\Dread Delusion'
+.\DelusionUA.exe status "$Game"
+```
+
+Steam Deck Desktop Mode
+
+```sh
+game="/path/to/Dread Delusion"
+./DelusionUA status "$game"
+```
+
+Replace only the action word in the command above. Require exit code 0 and `Verified.` on success. Always repeat `status` after a change.
+
+| Requested action | When to run | Expected result |
+|---|---|---|
+| `status` | First, and after each operation | `Installed: false` or `Installed: true` |
+| `install` | Absent and installation requested | Installed, Ukrainian initially off |
+| `update` | Installed and update requested, using the new package | Installed, existing choice retained |
+| `remove` | Installed and removal requested | Absent, original registration restored, local language choice removed |
+| `recover` | Only for a known interrupted operation, with player approval | Previous state restored, check status again |
+
+If already in the requested state, leave it alone. On a version mismatch, modified files, missing backup, pending operation or other error, stop and show the exact message. Keep the backup and pending files. Never force a replacement or restore files from another build.
+
+Report the platform, action, before and after status, and any errors. Report launch, Ukrainian rendering and persistence separately, only when observed. Leave loading saves to the player.
