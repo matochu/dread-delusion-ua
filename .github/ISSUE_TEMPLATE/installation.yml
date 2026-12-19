@@ -1,0 +1,29 @@
+name: Installation problem / Проблема з установкою
+description: The mod does not install, update, start or uninstall
+title: "Install: "
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Платформа
+      options:
+        - Steam Deck
+        - Windows
+        - Other / Інше
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened / Що сталося
+      description: What you did, what you expected and the exact error text.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `status` / Вивід команди `status`
+      description: Run the installer with the action `status`. Remove your user name from any paths.
+      render: text
+    validations:
+      required: true

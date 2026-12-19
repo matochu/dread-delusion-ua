@@ -1,0 +1,28 @@
+name: Помилка в перекладі
+description: Описка, незрозумілий текст або невдалий переклад
+title: "Переклад: "
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Де в грі
+      description: Місце, персонаж, предмет або завдання.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Теперішній текст
+      description: Можна додати знімок екрана.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Ваш варіант і причина
+  - type: input
+    id: key
+    attributes:
+      label: Таблиця й ключ
+      description: Якщо знайшли рядок в uk.tsv.
+      placeholder: HallowQD care44
