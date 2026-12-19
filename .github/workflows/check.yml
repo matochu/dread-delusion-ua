@@ -25,6 +25,8 @@ jobs:
       - run: go run ./cmd/uatool check
 
   package:
+    permissions:
+      contents: write
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -60,15 +62,20 @@ jobs:
           diff -r windows/payload deck/payload
           cmp windows/README.md deck/README.md
           cmp windows/NOTICES.txt deck/NOTICES.txt
-      - name: Save verified installers for private testing
+      - name: Keep verified installers in private Releases
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: DelusionUA-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            dist/DelusionUA-*-Windows-x64.zip
-            dist/DelusionUA-*-SteamDeck-x64.tar.gz
-            dist/SHA256SUMS.txt
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 14
+        working-directory: dist
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          version=$(cat ../VERSION)
+          tag="ci-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "DelusionUA $version · CI $GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" \
+            --notes "Private test build from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Verify the archive against SHA256SUMS.txt. Keep the matching installer for removal. Do not redistribute." \
+            "DelusionUA-$version-Windows-x64.zip" "DelusionUA-$version-SteamDeck-x64.tar.gz" SHA256SUMS.txt
+          echo "[Download verified installers]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
