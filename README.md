@@ -18,6 +18,8 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 **Версія для тестування.** Потрібна збірка Steam 25907859. Цю версію моду ще не перевіряли в грі. На попередній версії на Steam Deck працювали хрестовина й кнопка A. Поки чекаємо на дозвіл на поширення перекладу, не передавайте архіви іншим.
 
+Якщо мод уже встановлено, а інсталятор без попереджень пропонує лише «Видалити», файли цієї версії вже на місці. Закрийте вікно. Після відновлення перерваного видалення інсталятор може повторно запропонувати прибрати залишки. Підтверджуйте це лише тоді, коли справді хочете видалити мод.
+
 ### Перед встановленням
 
 Закрийте гру, дочекайтеся синхронізації Steam Cloud і зробіть резервні копії гри та збережень. Потрібні оригінальні файли гри, порожні параметри запуску й відсутність завантажувачів модів. Шлях до гри має бути коротким, лише із символами ASCII. Пробіли допустимі. Потрібні права запису та підтримка жорстких посилань.
@@ -60,7 +62,7 @@ Close the game first. Keep the original extracted package. Reopen the appropriat
 
 - For an update, run `status` from the new package. Compare the receipt and incoming package IDs. Matching IDs mean the plugin, translation and font are identical. If status succeeded and the IDs differ, run `update` and check both IDs now match. Your language choice should persist after restarting the game.
 - To uninstall, run `remove` with the installed package, then `status`. Expect the original registration and `Installed: false`. Removal also deletes this mod's language choice.
-- If interrupted, use `status`. When a pending operation is reported, run `recover` with the same package and check again. It normally rolls back the operation. If the game changed during removal, recovery completes verified removal instead. If an upgrade was interrupted and Steam changed the game, keep the game closed, preserve the journal and backup and request help. Never delete a pending journal manually. Temporary files reported without a pending operation are left alone. Retry only from a verified state.
+- If interrupted, use `status`. After recovery from interrupted cleanup, confirm removal again only if you intend to delete the restored leftover files. When a pending operation is reported, run `recover` with the same package and check again. It normally rolls back the operation. If the game changed during removal, recovery completes verified removal instead. If an upgrade was interrupted and Steam changed the game, keep the game closed, preserve the journal and backup and request help. Never delete a pending journal manually. Temporary files reported without a pending operation are left alone. Retry only from a verified state.
 - If Steam changed the build, keep the game closed. Use the matching installer to remove verified files even if Steam has restored the original registration. Status can still report an unsupported build after removal. If the registration is unfamiliar or files are modified, keep the backup and ask for help. Never force a restore.
 - If the selector shows an error, exit without saving, verify the installation and report the game build and error.
 
