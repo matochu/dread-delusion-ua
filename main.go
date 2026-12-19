@@ -589,6 +589,21 @@ func main() {
 		fmt.Print(string(manifest(img)))
 		return
 	}
+	if len(args) == 0 {
+		runtime.LockOSThread()
+		if ui := nativeDesktop(); ui != nil {
+			if err := graphical(ui, discover(steamRoots()), suggested, run); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				_ = ui.notice(err.Error(), true)
+				os.Exit(1)
+			}
+			return
+		}
+		runtime.UnlockOSThread()
+	}
+	if len(args) == 1 && args[0] == "--cli" {
+		args = nil
+	}
 	input := bufio.NewReader(os.Stdin)
 	ask := func(prompt string) string {
 		fmt.Print(prompt)

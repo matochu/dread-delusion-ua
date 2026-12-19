@@ -234,8 +234,8 @@ func guide(games []string, ask func(string) string, execute func(string, string)
 				if err != nil {
 					return fmt.Errorf("%s completed, follow-up check: %w", action, err)
 				}
-				if ((action == "install" || action == "update") && next != "remove") || (action == "remove" && next != "install") {
-					return errors.New("unexpected installation state after operation")
+				if err := verifyTransition(action, next); err != nil {
+					return err
 				}
 				fmt.Println("Verified.")
 				return nil

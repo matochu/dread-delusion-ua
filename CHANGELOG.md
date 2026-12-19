@@ -9,3 +9,4 @@ Not released yet. For Steam build 25907859.
 - An installer for Steam Deck and Windows that can update, remove and recover the mod.
 - Automatic Steam library discovery, folder selection and a guided check before and after each operation.
 - Embed the plugin, translation and font in each installer so no separate payload directory is needed.
+- Open Ukrainian desktop dialogs by default and retain the guided terminal mode with `--cli`.
