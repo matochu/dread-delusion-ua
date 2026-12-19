@@ -70,7 +70,7 @@ Write `type(scope): what the commit does` in English, in lower case, as an instr
 
 Pushes and pull requests run the Go checks on Linux and Windows. Once both pass, Linux builds the Windows DLL and both archives, checks SHA-256 and compares their payloads. The workflow does not start the game.
 
-On a private push to main, open Actions, choose the successful Check run for your commit and download the DelusionUA artifact under Artifacts within 14 days. Extract the outer ZIP to get both installers and SHA256SUMS.txt. Compare the archive hashes with the package job log before extracting the installer for your platform. Keep that installer for removal. A CI artifact is a test build, not a release.
+For each successful private main push, CI saves both verified archives and SHA256SUMS.txt in [Releases](https://github.com/matochu/dread-delusion-ua/releases) under a distinct test tag for the run and attempt. The workflow sets no expiration and never overwrites earlier builds. Match the commit and platform, verify the archive checksum and keep the installer for removal. Pull requests only run checks.
 
 ## Supported game
 
