@@ -217,6 +217,54 @@ func TestRemoveFromChangedBuild(t *testing.T) {
 	}
 }
 
+// The programs tell the build apart from a game that another mod changed.
+func TestAnotherMod(t *testing.T) {
+	const resources = data + "resources.assets"
+	execute := func(string, string) error { t.Fatal("unexpected write"); return nil }
+	for _, tc := range []struct {
+		files   []string
+		another bool
+	}{{[]string{resources}, true}, {[]string{manager}, true}, {[]string{resources, manager}, true},
+		{[]string{"UnityPlayer.dll"}, false}, {[]string{resources, "UnityPlayer.dll"}, false}, {[]string{manager, "GameAssembly.dll"}, false}} {
+		g := newInstall(t)
+		for _, path := range tc.files {
+			must(t, g.root.WriteFile(path, []byte("changed"), 0644))
+		}
+		action, issue := suggested(g.dir)
+		if action != "" || !errors.Is(issue, errBuild) || errors.Is(issue, errAnother) != tc.another {
+			t.Fatal(tc.files, action, issue)
+		}
+		ui := &fakeUI{answers: []int{0}}
+		must(t, graphical(ui, []string{g.dir}, suggested, execute))
+		if strings.Contains(ui.text(), "інший мод") != tc.another {
+			t.Fatal(tc.files, ui.text())
+		}
+	}
+}
+
+// The announced changes are exactly the ones an installation makes.
+func TestAnnouncedChanges(t *testing.T) {
+	g := newInstall(t)
+	p, id := testPayload("first")
+	before, err := snapshot(g.root)
+	must(t, err)
+	must(t, change(g.root, "install", p, id, nil))
+	after, err := snapshot(g.root)
+	must(t, err)
+	for _, path := range paths {
+		if path != manager && (before[path] != nil || after[path] == nil) {
+			t.Fatal("not an added file", path)
+		}
+	}
+	if same(before[manager], after[manager]) || !same(before[manager], after[backup]) {
+		t.Fatal("the copy of the changed file is missing")
+	}
+	text := screen("install", nil, g.dir).text
+	if !strings.Contains(text, filepath.Base(manager)) || !strings.Contains(text, "Збереження") {
+		t.Fatal(text)
+	}
+}
+
 func TestReport(t *testing.T) {
 	g := newInstall(t)
 	_, packageID = testPayload("first")

@@ -60,6 +60,8 @@ const (
 	shut      = "Закрити"
 	choose    = "Вибрати теку"
 	closeGame = "Спершу закрийте гру й дочекайтеся синхронізації Steam."
+	adds      = "Інсталятор додасть у теку гри файли локалізації та змінить один файл гри, globalgamemanagers. Його копія збережеться для видалення. Збереження гри лишаться як є."
+	replaces  = "Інсталятор замінить лише файли локалізації. Вибір мови та збереження гри лишаться як є."
 	working   = "Інсталятор змінює та перевіряє файли."
 	missing   = "Виберіть теку, у якій лежить файл Dread Delusion.exe.\n\n" +
 		"Щоб побачити її, у Steam клацніть гру правою кнопкою й виберіть «Керування», а потім «Переглянути локальні файли»."
@@ -76,6 +78,10 @@ func explain(err error) string {
 	switch {
 	case errors.Is(err, errNoGame):
 		return "У цій теці немає гри. Виберіть теку, у якій лежить Dread Delusion.exe."
+	case errors.Is(err, errAnother):
+		return "Версія гри підходить, але її дані змінено. Найімовірніше, це зробив інший мод або переклад. " +
+			"Інсталятор нічого не чіпатиме, щоб його не пошкодити.\n\n" +
+			"Щоб установити цю локалізацію, спершу видаліть інший мод за його інструкцією. Потім відкрийте у Steam властивості гри та перевірте цілісність файлів."
 	case errors.Is(err, errBuild):
 		return "Ця версія гри не підтримується або її файли змінено. Локалізація працює лише зі збіркою Steam 25907859.\n\n" +
 			"Якщо у вас саме ця збірка, відкрийте у Steam властивості гри та перевірте цілісність файлів."
@@ -105,9 +111,9 @@ func screen(action string, issue error, dir string) dialog {
 	d := dialog{folder: dir, secondary: another, dismiss: cancel}
 	switch {
 	case action == "install" || action == "update":
-		d.title, d.primary, d.text = "Гру знайдено й перевірено", "Встановити", closeGame
+		d.title, d.primary, d.text = "Гру знайдено й перевірено", "Встановити", adds+"\n\n"+closeGame
 		if action == "update" {
-			d.title, d.primary, d.text = "Можна оновити локалізацію", "Оновити", "Вибір мови збережеться. "+closeGame
+			d.title, d.primary, d.text = "Можна оновити локалізацію", "Оновити", replaces+"\n\n"+closeGame
 		}
 		if name := loader(dir); name != "" {
 			d.warning = true

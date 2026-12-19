@@ -75,6 +75,9 @@ var (
 	errPackage  = errors.New("package integrity check failed")
 	errPending  = errors.New("pending operation, use recover")
 	errJournal  = errors.New("the journal does not belong to this installer")
+
+	// The programs of the game match, only its data differ.
+	errAnother = fmt.Errorf("%w: game data changed, perhaps by another mod", errBuild)
 )
 
 func canUpgrade(prior, incoming string) bool {
@@ -109,6 +112,7 @@ func registerPlugin(src []byte) ([]byte, error) {
 }
 
 func checkBuild(root *os.Root) error {
+	var changed error
 	for _, path := range slices.Sorted(maps.Keys(game)) {
 		want := game[path]
 		f, err := root.Open(path)
@@ -127,11 +131,16 @@ func checkBuild(root *os.Root) error {
 		if err != nil {
 			return err
 		}
-		if fmt.Sprintf("%x", h.Sum(nil)) != want {
+		if fmt.Sprintf("%x", h.Sum(nil)) == want {
+			continue
+		}
+		// Another program file means another build, whatever the data hold.
+		if !strings.HasPrefix(path, data) {
 			return fmt.Errorf("%w: %s", errBuild, path)
 		}
+		changed = fmt.Errorf("%w: %s", errAnother, path)
 	}
-	return nil
+	return changed
 }
 
 // The Unity font indexer only accepts narrow ASCII paths. Validate the real

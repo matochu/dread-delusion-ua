@@ -220,7 +220,7 @@ func inspect(w io.Writer, r *os.Root, buildErr error) (string, error) {
 	if absent(img) && digest(img[manager]) != stock {
 		fmt.Fprintln(w, "Installed:", false)
 		if buildErr == nil {
-			buildErr = fmt.Errorf("%w: %s", errBuild, manager)
+			buildErr = fmt.Errorf("%w: %s", errAnother, manager)
 		}
 		return "", buildErr
 	}
@@ -292,6 +292,9 @@ func guide(games []string, ask func(string) string, execute func(string, string)
 		} else {
 			if name := loader(dir); name != "" && action != "remove" {
 				fmt.Printf("Found %s of another mod loader. The localization was not tested with it.\n", name)
+			}
+			if action == "install" {
+				fmt.Println("This adds the files of the mod and changes globalgamemanagers, keeping a copy of it. Saves are not touched.")
 			}
 			confirm := "y"
 			if action == "remove" {

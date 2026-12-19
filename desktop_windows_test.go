@@ -174,6 +174,7 @@ func TestWindowsDialogs(t *testing.T) {
 		{"leftovers", screen("remove", errDetached, sampleFolder)},
 		{"recover", screen("recover", errPending, sampleFolder)},
 		{"unsupported", screen("", fmt.Errorf("%w: UnityPlayer.dll", errBuild), sampleFolder)},
+		{"another-mod", screen("", fmt.Errorf("%w: %s", errAnother, manager), sampleFolder)},
 		{"unexpected", screen("", errors.New(strings.Repeat("a long technical reason ", 12)), sampleFolder)},
 	} {
 		for _, want := range []int{0, 1, 2} {
