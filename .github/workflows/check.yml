@@ -30,6 +30,9 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.compare.outputs.changed }}
+      recheck: ${{ steps.compare.outputs.recheck }}
+      archive: ${{ steps.published.outputs.archive }}
+      manifest: ${{ steps.published.outputs.manifest }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,10 +53,34 @@ jobs:
           version=$(cat VERSION)
           if [[ "$previous" == "$version" ]]; then
             echo "VERSION unchanged ($version). Skipping release."
+            # A CI-only repair can check the existing release without rebuilding it.
+            if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] &&
+               [[ "$(git diff --name-only "$BEFORE" HEAD)" == ".github/workflows/check.yml" ]] &&
+               git diff --quiet "refs/tags/v$version" HEAD -- . ':!.github/workflows/check.yml'; then
+              echo "recheck=$version" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
           echo "VERSION changed from $previous to $version."
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Read matching release checksums after a workflow-only change
+        id: published
+        if: steps.compare.outputs.recheck != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.compare.outputs.recheck }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip="DelusionUA-$VERSION-Windows-x64.zip"
+          tarball="DelusionUA-$VERSION-SteamDeck-x64.tar.gz"
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$zip" --pattern "$tarball" --pattern SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          tar -xzf "$tarball" DelusionUA
+          ./DelusionUA verify | tee embedded.sha256
+          echo "archive=$(sha256sum "$zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "manifest=$(sha256sum embedded.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
   package:
     outputs:
@@ -126,7 +153,11 @@ jobs:
           echo "[Download verified installers]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
 
   verify-windows:
-    needs: package
+    needs: [test, version, package]
+    if: >-
+      !cancelled() && needs.test.result == 'success' && needs.version.result == 'success' &&
+      (needs.package.result == 'success' ||
+       (needs.package.result == 'skipped' && needs.version.outputs.recheck != ''))
     runs-on: windows-latest
     permissions:
       contents: read
@@ -135,14 +166,15 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.package.outputs.version }}
-          ARCHIVE: ${{ needs.package.outputs.archive }}
-          MANIFEST: ${{ needs.package.outputs.manifest }}
+          VERSION: ${{ needs.package.outputs.version || needs.version.outputs.recheck }}
+          ARCHIVE: ${{ needs.package.outputs.archive || needs.version.outputs.archive }}
+          MANIFEST: ${{ needs.package.outputs.manifest || needs.version.outputs.manifest }}
         run: |
           set -euo pipefail
           zip="DelusionUA-$VERSION-Windows-x64.zip"
           gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$zip"
           printf '%s  %s\n' "$ARCHIVE" "$zip" | sha256sum --check -
-          unzip -q "$zip"
-          ./DelusionUA.exe verify | tr -d '\r' | tee embedded.sha256
+          export INSTALLER_ZIP="$zip"
+          pwsh -NoProfile -NonInteractive -Command 'Expand-Archive -LiteralPath $env:INSTALLER_ZIP -DestinationPath unpacked -ErrorAction Stop'
+          ./unpacked/DelusionUA.exe verify | tr -d '\r' | tee embedded.sha256
           printf '%s  embedded.sha256\n' "$MANIFEST" | sha256sum --check -
