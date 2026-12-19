@@ -23,4 +23,6 @@ Game files, the original text of the game, backups, logs, saves, credentials or 
 
 ## Before a commit
 
-Run `go vet ./...` and `go test ./...`. After a change to the plugin, installer or packaging, also build as BUILDING describes. These checks do not start the game: report game behaviour as tested only when it was observed.
+Follow the commit rules in [BUILDING](BUILDING.md). Commit only when the person you work for asks.
+
+Run `go vet ./...`, `go test ./...` and `go run ./cmd/uatool check`. After a change to the plugin, installer or packaging, also build as BUILDING describes. These checks do not start the game: report game behaviour as tested only when it was observed.

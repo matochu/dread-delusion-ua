@@ -2,6 +2,8 @@
 
 The build makes two archives, one for Windows and one for Steam Deck. Both hold the same plugin, translation table and font. It needs no game files and no network access.
 
+The plugin, the installer and the tools are edited in this repository. Only `content/uk.tsv` comes from the development project.
+
 ## Requirements
 
 - Go 1.25 or newer.
@@ -45,6 +47,17 @@ LLD=/path/to/rust-lld go run ./cmd/bundle
 The archives and `SHA256SUMS.txt` appear in `dist`. The archive names hold the version. The command stops if `dist` already exists. Move the old folder away first.
 
 To check that a build is reproducible, build again in a second clean clone with the same tools and compare both `SHA256SUMS.txt` files.
+
+## Commits
+
+Write `type(scope): what the commit does` in English, in lower case, as an instruction, without a full stop, up to 72 characters.
+
+- Types: `feat`, `fix`, `docs`, `test`, `ci`, `refactor`. Scopes, when one fits: `plugin`, `installer`, `tools`, `translation`.
+- Add a body of one or two sentences only when the reason is not clear from the subject.
+- Do not add lines about the tool that wrote the commit, such as `Co-Authored-By` for an AI assistant.
+- Put one finished change in a commit and stage only its files.
+- Run the checks first and do not skip a failing one.
+- Describe a change that players notice in `CHANGELOG.md`, in the same commit.
 
 ## Prepare a version
 
