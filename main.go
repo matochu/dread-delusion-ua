@@ -531,33 +531,8 @@ func run(action, dir string) error {
 		return buildErr
 	}
 	if action == "status" {
-		fmt.Println("Installer version:", version)
-		fmt.Println("Build supported:", buildErr == nil)
-		fmt.Println("Incoming package:", packageID)
-		if err := reportStages(r); err != nil {
-			return err
-		}
-		if _, err := r.Lstat(journal); !errors.Is(err, os.ErrNotExist) {
-			return errors.New("pending operation, use recover")
-		}
-		img, err := snapshot(r)
-		if err != nil {
-			return err
-		}
-		if len(img[receipt]) != 0 {
-			fmt.Println("Receipt package:", digest(img[receipt]))
-		}
-		if detached(img, packageID) {
-			return errors.New("registration replaced, matching leftover files: run remove with this package")
-		}
-		ok, err := validate(img)
-		if err == nil && ok && digest(img[receipt]) != packageID && !predecessors[digest(img[receipt])] {
-			return errors.New("unrecognized installed package")
-		}
-		if err == nil {
-			fmt.Println("Installed:", ok)
-		}
-		return errors.Join(err, buildErr)
+		_, err := inspect(r, buildErr)
+		return err
 	}
 	if err := stopped(); err != nil {
 		return err
@@ -590,11 +565,22 @@ func main() {
 	input := bufio.NewReader(os.Stdin)
 	ask := func(prompt string) string {
 		fmt.Print(prompt)
-		s, _ := input.ReadString('\n')
+		s, err := input.ReadString('\n')
+		if err != nil {
+			return ""
+		}
 		return strings.Trim(strings.TrimSpace(s), "\"")
 	}
 	if len(args) == 0 {
-		args = []string{ask("Action (status/install/update/remove/recover): "), ask("Folder containing Dread Delusion.exe: ")}
+		err := guide(discover(steamRoots()), ask, run)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+		}
+		ask("Press Enter to exit.")
+		if err != nil {
+			os.Exit(1)
+		}
+		return
 	}
 	if len(args) != 2 || args[1] == "" {
 		fmt.Fprintln(os.Stderr, "Usage: DelusionUA status|install|update|remove|recover GAME_FOLDER")
@@ -602,13 +588,7 @@ func main() {
 	}
 	if err := run(args[0], args[1]); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		if len(os.Args) == 1 {
-			ask("Press Enter to exit.")
-		}
 		os.Exit(1)
 	}
 	fmt.Println("Verified.")
-	if len(os.Args) == 1 {
-		ask("Press Enter to exit.")
-	}
 }
