@@ -129,6 +129,26 @@ jobs:
           echo "manifest=$(sha256sum embedded.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           cmp windows/README.md deck/README.md
           cmp windows/NOTICES.txt deck/NOTICES.txt
+      - name: Require an upgrade path from the latest release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 100 \
+            --json tagName --jq '[.[].tagName | select(test("^v[0-9]"))][0] // ""')
+          if [[ -z "$previous" ]]; then
+            echo "No earlier release."
+            exit 0
+          fi
+          folder=$(mktemp -d)
+          gh release download "$previous" --repo "$GITHUB_REPOSITORY" --pattern '*-SteamDeck-x64.tar.gz' --dir "$folder"
+          tar -xzf "$folder"/*.tar.gz -C "$folder" DelusionUA
+          # The package ID is the digest of the manifest that verify prints.
+          export UA_PREVIOUS_ID=$("$folder/DelusionUA" verify | sha256sum | cut -d' ' -f1)
+          export UA_PACKAGE_ID=$(sha256sum dist/embedded.sha256 | cut -d' ' -f1)
+          echo "$previous has package $UA_PREVIOUS_ID"
+          go test -count=1 -run '^TestPreviousRelease$' .
       - name: Keep verified installers in private Releases
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
         working-directory: dist

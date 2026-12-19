@@ -256,6 +256,17 @@ func TestWithoutHardLinks(t *testing.T) {
 	}
 }
 
+// TestPreviousRelease runs in CI with the package IDs of two releases.
+func TestPreviousRelease(t *testing.T) {
+	previous, next := os.Getenv("UA_PREVIOUS_ID"), os.Getenv("UA_PACKAGE_ID")
+	if previous == "" && next == "" {
+		t.Skip("runs before a release")
+	}
+	if len(previous) != 64 || len(next) != 64 || previous != next && !canUpgrade(previous, next) {
+		t.Fatalf("add the previous package %q to predecessors in main.go", previous)
+	}
+}
+
 func TestRecoverChecksJournal(t *testing.T) {
 	g := newInstall(t)
 	p, id := testPayload("first")
