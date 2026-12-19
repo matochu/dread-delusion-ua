@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"delusion.local/installer/internal/table"
 )
 
 const (
@@ -20,7 +22,7 @@ const (
 const usage = `Run from the repository root:
 
   go run ./cmd/uatool check          check the table, its markup and the font
-  go run ./cmd/uatool find TEXT [N]  find rows by key or text, with N rows around each
+  go run ./cmd/uatool find TEXT [N]  find rows by key, literal token or text, with N rows around each
   go run ./cmd/uatool baseline       record the current markup after a reviewed change`
 
 type row struct {
@@ -33,7 +35,7 @@ type row struct {
 
 func (r row) id() string { return r.table + "\t" + r.key + "\t" + r.token }
 
-func (r row) String() string { return fmt.Sprintf("line %d, %s %s", r.line, r.table, r.key) }
+func (r row) String() string { return fmt.Sprintf("line %d, %s", r.line, r.label()) }
 
 func parse(b []byte) ([]row, error) {
 	if !utf8.Valid(b) || !bytes.HasSuffix(b, []byte("\n")) || bytes.ContainsAny(b, "\x00\r") {
@@ -64,6 +66,9 @@ func parse(b []byte) ([]row, error) {
 func load() ([]row, error) {
 	b, err := os.ReadFile(tablePath)
 	if err != nil {
+		return nil, err
+	}
+	if err := table.Validate(b); err != nil {
 		return nil, err
 	}
 	return parse(b)

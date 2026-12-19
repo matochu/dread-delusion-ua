@@ -13,7 +13,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
-	"unicode/utf8"
+
+	"delusion.local/installer/internal/table"
 )
 
 func must(err error) {
@@ -31,44 +32,7 @@ func run(env []string, name string, args ...string) {
 	must(cmd.Run())
 }
 
-func validate(b []byte) error {
-	if !utf8.Valid(b) || len(b) >= 5<<20 || !bytes.HasSuffix(b, []byte("\n")) || bytes.ContainsAny(b, "\x00\r") {
-		return fmt.Errorf("invalid table encoding or length")
-	}
-	literal := regexp.MustCompile("^[0-9a-f]{16}$")
-	counts := map[string]int{"GEN": 949, "ITEM": 648, "BOOK": 58, "TASK": 390, "UILIT": 23, "dialogue": 10285}
-	seen := map[string]bool{}
-	for i, row := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
-		f := strings.Split(row, "\t")
-		if len(f) != 4 || f[0] == "" || f[1] == "" || f[3] == "" || (i < 949) != (f[0] == "GEN") ||
-			len(f[3]) > 65535 || len(f[0]) > 110 || len(f[1]) > 110 {
-			return fmt.Errorf("invalid row %d", i+1)
-		}
-		if f[0] == "UILIT" {
-			if f[1] != "*" || !literal.MatchString(f[2]) {
-				return fmt.Errorf("invalid literal row %d", i+1)
-			}
-		} else if f[2] != "_" {
-			return fmt.Errorf("unexpected source text at row %d", i+1)
-		}
-		key := strings.Join(f[:3], "\t")
-		if seen[key] {
-			return fmt.Errorf("duplicate row %d", i+1)
-		}
-		seen[key] = true
-		group := f[0]
-		if _, ok := counts[group]; !ok {
-			group = "dialogue"
-		}
-		counts[group]--
-	}
-	for group, n := range counts {
-		if n != 0 {
-			return fmt.Errorf("wrong count for %s", group)
-		}
-	}
-	return nil
-}
+func validate(b []byte) error { return table.Validate(b) }
 
 // release returns the version and requires its section in the changelog.
 func release(version, changelog []byte) (string, error) {

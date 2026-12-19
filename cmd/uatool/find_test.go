@@ -29,3 +29,32 @@ func TestArguments(t *testing.T) {
 		}
 	}
 }
+
+func TestLiteralTokens(t *testing.T) {
+	table, _, _ := project(t)
+	rows, err := parse([]byte(table))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var found []int
+	for i, r := range rows {
+		if r.table == "UILIT" {
+			found = append(found, i)
+		}
+	}
+	if len(found) != 23 {
+		t.Fatalf("found %d interface rows", len(found))
+	}
+	for _, i := range found {
+		token := rows[i].token
+		hits := find(rows, strings.ToUpper(token))
+		if len(hits) != 1 || hits[0] != i {
+			t.Fatalf("ambiguous token %s", token)
+		}
+		var b strings.Builder
+		show(&b, rows, hits, 0)
+		if !strings.Contains(b.String(), "UILIT * "+token+": ") {
+			t.Fatal(b.String())
+		}
+	}
+}
