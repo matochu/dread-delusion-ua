@@ -1,6 +1,27 @@
 # Dread Delusion Ukrainian localization
 
-Private test package for Steam build 25907859, Windows x64 or Steam Deck. Do not redistribute. The previous package passed pointer switching, restart and removal on Steam Deck at 1280 × 800. Check the test report for this package’s exact checksum. Native Windows testing is pending. Controller input, other resolutions and full translation coverage are unverified. See [NOTICES.txt](NOTICES.txt) for credits.
+[English](#quick-install) · [Українською](#про-переклад)
+
+An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: dialogue, quests, items, books and menus. Ukrainian becomes an extra option in the game's settings, and the original languages stay available.
+
+- **Supported game:** Steam build 25907859 on Windows x64 or Steam Deck.
+- **Tested:** earlier builds of this mod on Steam Deck at 1280 × 800, covering switching with a pointer, restart and removal.
+- **Not tested yet:** native Windows, controller input in the menu, other resolutions and every translated line on screen.
+- **Status:** private test version. Do not redistribute. Credits and licences are in [NOTICES.txt](NOTICES.txt).
+
+## Про переклад
+
+Це неофіційний український переклад рольової гри Dread Delusion. Перекладено діалоги, завдання, предмети, книжки й меню. Озвучення та назва гри лишаються оригінальними.
+
+Після встановлення відкрийте налаштування гри й увімкніть українську внизу праворуч. Там само можна повернутися до попередньої мови. Як встановити, оновити чи видалити переклад, описано нижче англійською.
+
+Що важливо в самому перекладі:
+
+- персонажі говорять по-різному: у деяких місцях гри чути українські говірки;
+- текст не вказує, якої статі ваш персонаж;
+- у грі є лайка, і в перекладі вона теж є.
+
+У репозиторії, в теці `docs/translation`, є словник назв, принципи перекладу й пояснення, як запропонувати правку.
 
 ## Quick install
 
