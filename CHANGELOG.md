@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
+
+Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.1.
 
 - The installer finds the game on Steam Deck, where Steam keeps it in `windows_content`. The folder above it can be selected too.
 - The mod can be removed after Steam updated or repaired the game, and by any version of the installer. The settings file from Steam stays as it is.
