@@ -22,8 +22,8 @@ body:
   - type: textarea
     id: status
     attributes:
-      label: Output of `status` / Вивід команди `status`
-      description: Run the installer with the action `status`. Remove your user name from any paths.
+      label: Report or output of `status` / Звіт або вивід команди `status`
+      description: Paste the report that «Зберегти звіт» saves, or the output of the action `status`. Check that it has no private paths. / Вставте текст звіту й перевірте, чи немає в ньому приватних шляхів.
       render: text
     validations:
       required: true

@@ -3,27 +3,40 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 )
 
 type fakeUI struct {
 	answers []int
 	path    string
-	success bool
+	shown   []dialog
+	notices []string
+	open    int
 }
 
-func (ui *fakeUI) prompt(text, primary, secondary string) (int, error) {
-	if len(ui.answers) == 0 || text == "" || primary == "" {
-		return 0, errors.New("unexpected dialog")
+func (ui *fakeUI) prompt(d dialog) (int, error) {
+	ui.shown = append(ui.shown, d)
+	if len(ui.answers) == 0 || d.text == "" || d.primary == "" || d.dismiss == "" {
+		return 0, errors.New("unexpected dialog: " + d.text)
 	}
 	answer := ui.answers[0]
 	ui.answers = ui.answers[1:]
 	return answer, nil
 }
-func (ui *fakeUI) folder() (string, error) { return ui.path, nil }
-func (ui *fakeUI) notice(text string, failed bool) error {
-	ui.success = !failed && text != ""
-	return nil
+func (ui *fakeUI) folder(string) (string, error) { return ui.path, nil }
+func (ui *fakeUI) notice(text string) error      { ui.notices = append(ui.notices, text); return nil }
+func (ui *fakeUI) busy(string) func()            { ui.open++; return func() { ui.open-- } }
+
+// text returns everything the player saw.
+func (ui *fakeUI) text() string {
+	var all []string
+	for _, d := range ui.shown {
+		all = append(all, d.text)
+	}
+	return strings.Join(append(all, ui.notices...), "\n")
 }
 
 func TestGraphicalCycle(t *testing.T) {
@@ -38,31 +51,38 @@ func TestGraphicalCycle(t *testing.T) {
 		}
 		return change(g.root, action, payload, packageID, nil)
 	}
-	check := func(games []string, confirmed bool, answers ...int) {
+	check := func(games []string, confirmed bool, answers ...int) *fakeUI {
 		t.Helper()
 		ui := &fakeUI{answers: answers, path: g.dir}
 		before := calls
 		must(t, graphical(ui, games, suggested, execute))
-		if ui.success != confirmed || (calls != before) != confirmed || len(ui.answers) != 0 {
+		if len(ui.notices) > 0 != confirmed || (calls != before) != confirmed || len(ui.answers) != 0 || ui.open != 0 {
 			t.Fatal(ui, calls, before)
 		}
+		return ui
 	}
 	check(nil, false, 0)
+	check(nil, false, 1, 0)
 	check([]string{"other", g.dir}, true, 2, 1, 1)
 	g.state(true)
 	predecessors[id] = true
 	payload, packageID = testPayload("second")
-	check([]string{g.dir}, true, 2, 1)
+	check([]string{g.dir}, true, 1)
 	g.state(true)
-	check(nil, false, 1, 0)
+	// The default answers never remove the installed version.
+	check([]string{g.dir}, false, 1, 0)
+	ui := check([]string{g.dir}, false, 2, 1, 0)
+	if !ui.shown[0].closing || !ui.shown[1].closing || strings.Contains(ui.shown[1].primary, "Так") {
+		t.Fatal("removal is a default answer", ui.shown)
+	}
 	g.state(true)
-	check(nil, true, 1, 1)
+	check([]string{g.dir}, true, 2, 2)
 	g.state(false)
 	must(t, g.root.WriteFile(journal, []byte("damaged"), 0600))
-	check(nil, false, 0)
-	ui := &fakeUI{answers: []int{1}, path: g.dir}
-	if graphical(ui, nil, suggested, execute) == nil || ui.success || calls != 4 {
-		t.Fatal("expected recovery to reject the damaged journal")
+	check([]string{g.dir}, false, 0)
+	ui = &fakeUI{answers: []int{1, 0}}
+	if err := graphical(ui, []string{g.dir}, suggested, execute); !errors.Is(err, errJournal) || len(ui.notices) != 0 {
+		t.Fatal("expected recovery to reject the damaged journal", err)
 	}
 }
 
@@ -70,11 +90,153 @@ func TestGraphicalGuards(t *testing.T) {
 	execute := func(string, string) error { t.Fatal("unexpected write"); return nil }
 	bad := func(string) (string, error) { return "", errors.New("unknown game") }
 	must(t, graphical(&fakeUI{answers: []int{0}}, []string{"unknown"}, bad, execute))
-	must(t, graphical(&fakeUI{}, nil, bad, execute))
-	ui := &fakeUI{answers: []int{1}}
+	must(t, graphical(&fakeUI{answers: []int{1}}, nil, bad, execute))
+	ui := &fakeUI{answers: []int{1, 0}}
 	scan := func(string) (string, error) { return "install", nil }
-	if graphical(ui, []string{"game"}, scan, func(string, string) error { return nil }) == nil || ui.success {
+	if graphical(ui, []string{"game"}, scan, func(string, string) error { return nil }) == nil || len(ui.notices) != 0 {
 		t.Fatal("reported success without a verified change")
+	}
+}
+
+func TestRunningGame(t *testing.T) {
+	g := newInstall(t)
+	p, id := testPayload("first")
+	packageID = id
+	running := 2
+	execute := func(action, dir string) error {
+		if running > 0 {
+			running--
+			return errRunning
+		}
+		return change(g.root, action, p, id, nil)
+	}
+	ui := &fakeUI{answers: []int{1, 0}}
+	must(t, graphical(ui, []string{g.dir}, suggested, execute))
+	g.state(false)
+	running = 2
+	ui = &fakeUI{answers: []int{1, 1, 1}}
+	must(t, graphical(ui, []string{g.dir}, suggested, execute))
+	g.state(true)
+	if strings.Contains(ui.text(), "не завершено") || ui.open != 0 {
+		t.Fatal(ui.text())
+	}
+}
+
+// A failed write is rolled back, and the player learns that nothing changed.
+func TestFailureMessages(t *testing.T) {
+	g := newInstall(t)
+	p, id := testPayload("first")
+	packageID = id
+	ui := &fakeUI{answers: []int{1, 0}}
+	err := graphical(ui, []string{g.dir}, suggested, func(action, dir string) error {
+		return change(g.root, action, p, id, failAt(3))
+	})
+	if err == nil || !strings.Contains(ui.text(), "лишилися такими, як були") {
+		t.Fatal(err, ui.text())
+	}
+	g.state(false)
+	for _, err := range []error{errNoGame, errBuild, errLocation, errRunning, errModified, errForeign, errOther, errPackage, errJournal} {
+		if strings.Contains(explain(err), "непередбачена") {
+			t.Fatal("no advice for", err)
+		}
+	}
+}
+
+// Steam updated the game, so its settings file is new and the mod is inactive.
+func TestRemoveAfterGameUpdate(t *testing.T) {
+	g := newInstall(t)
+	p, id := testPayload("first")
+	packageID = id
+	execute := func(action, dir string) error { return change(g.root, action, p, packageID, nil) }
+	const updated = "settings of the next build"
+	must(t, change(g.root, "install", p, id, nil))
+	must(t, g.root.WriteFile(manager, []byte(updated), 0644))
+	must(t, g.root.WriteFile("GameAssembly.dll", []byte("next build"), 0644))
+
+	ui := &fakeUI{answers: []int{1}}
+	must(t, graphical(ui, []string{g.dir}, suggested, execute))
+	img, err := snapshot(g.root)
+	must(t, err)
+	if !absent(img) || g.content(manager) != updated || len(ui.notices) != 1 {
+		t.Fatal("leftovers remain or the settings changed", ui.notices)
+	}
+	must(t, change(g.root, "remove", p, id, nil))
+
+	// A later installer for the next build cleans up and then installs.
+	must(t, g.root.WriteFile(manager, []byte(originalSettings), 0644))
+	must(t, change(g.root, "install", p, id, nil))
+	must(t, g.root.WriteFile(manager, []byte(updated), 0644))
+	stock = digest([]byte(updated))
+	game["GameAssembly.dll"] = digest([]byte("next build"))
+	register = func([]byte) ([]byte, error) { return []byte(changedSettings), nil }
+	p, packageID = testPayload("second")
+	ui = &fakeUI{answers: []int{1, 1}}
+	must(t, graphical(ui, []string{g.dir}, suggested, execute))
+	g.state(true)
+	if g.content(plugins+names[1]) != "second "+names[1] {
+		t.Fatal("the new version is not installed")
+	}
+}
+
+func TestReplaceUnknownVersion(t *testing.T) {
+	g := newInstall(t)
+	p, id := testPayload("newer")
+	must(t, change(g.root, "install", p, id, nil))
+	p, packageID = testPayload("this")
+	ui := &fakeUI{answers: []int{2, 2, 1}}
+	must(t, graphical(ui, []string{g.dir}, suggested, func(action, dir string) error {
+		return change(g.root, action, p, packageID, nil)
+	}))
+	g.state(true)
+	if g.content(plugins+names[1]) != "this "+names[1] || len(ui.notices) != 2 {
+		t.Fatal(ui.notices)
+	}
+}
+
+// The other files of the game changed, but the settings are still ours.
+func TestRemoveFromChangedBuild(t *testing.T) {
+	g := newInstall(t)
+	p, id := testPayload("first")
+	packageID = id
+	must(t, change(g.root, "install", p, id, nil))
+	must(t, g.root.WriteFile("GameAssembly.dll", []byte("next build"), 0644))
+	ui := &fakeUI{answers: []int{2, 2}}
+	must(t, graphical(ui, []string{g.dir}, suggested, func(action, dir string) error {
+		return change(g.root, action, p, id, nil)
+	}))
+	g.state(false)
+	if len(ui.notices) != 1 || !strings.Contains(ui.notices[0], "видалено") {
+		t.Fatal(ui.notices)
+	}
+}
+
+func TestReport(t *testing.T) {
+	g := newInstall(t)
+	_, packageID = testPayload("first")
+	home := filepath.Join(t.TempDir(), "player")
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	must(t, g.root.WriteFile("winhttp.dll", nil, 0644))
+	text := report(g.dir, errors.New("cannot open "+filepath.Join(home, "game")))
+	for _, want := range []string{packageID, "Installed: false", "winhttp.dll", manager, filepath.Join("~", "game")} {
+		if !strings.Contains(text, want) {
+			t.Fatalf("no %q in\n%s", want, text)
+		}
+	}
+	if strings.Contains(text, home) {
+		t.Fatal("the report names the home folder")
+	}
+	if !strings.Contains(screen("install", nil, g.dir).text, "winhttp.dll") {
+		t.Fatal("no warning about a mod loader")
+	}
+	old := writeReport
+	t.Cleanup(func() { writeReport = old })
+	saved := ""
+	writeReport = func(text string) (string, error) { saved = text; return "report.txt", nil }
+	ui := &fakeUI{answers: []int{2, 0}}
+	must(t, graphical(ui, []string{t.TempDir()}, suggested, nil))
+	if !strings.Contains(saved, errNoGame.Error()) || len(ui.notices) != 1 {
+		t.Fatal(saved, ui.notices)
 	}
 }
 
@@ -122,11 +284,22 @@ func TestRecoverInterruptedCleanup(t *testing.T) {
 			}
 			img, err := snapshot(g.root)
 			must(t, err)
-			if calls != 1 || !detached(img, id) {
+			if calls != 1 || !leftovers(img) {
 				t.Fatal("recovery did not preserve the verified files")
 			}
 			must(t, change(g.root, "remove", p, id, nil))
 			g.state(false)
 		})
+	}
+}
+
+func TestReportFile(t *testing.T) {
+	path, err := writeReport("text")
+	must(t, err)
+	defer os.Remove(path)
+	b, err := os.ReadFile(path)
+	must(t, err)
+	if string(b) != "text" {
+		t.Fatal(string(b))
 	}
 }

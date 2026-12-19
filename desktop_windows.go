@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"os/exec"
 	"runtime"
 	"strings"
 	"syscall"
@@ -18,16 +19,22 @@ var (
 )
 
 func nativeDesktop() desktop {
-	// Hide only a private console created for an Explorer launch.
+	// Close only a private console created for an Explorer launch. Hiding its
+	// window does not work when Windows Terminal hosts the console.
 	var pids [2]uint32
 	n, _, _ := kernel.NewProc("GetConsoleProcessList").Call(uintptr(unsafe.Pointer(&pids[0])), 2)
 	if n == 1 {
-		hwnd, _, _ := kernel.NewProc("GetConsoleWindow").Call()
-		if hwnd != 0 {
-			user32.NewProc("ShowWindow").Call(hwnd, 0)
-		}
+		kernel.NewProc("FreeConsole").Call()
 	}
+	// Without this call Windows stretches the dialogs on scaled displays.
+	user32.NewProc("SetProcessDPIAware").Call()
 	return windowsUI{}
+}
+
+// quiet stops a console helper from opening its own window.
+func quiet(cmd *exec.Cmd) {
+	const noWindow = 0x08000000 // CREATE_NO_WINDOW
+	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: noWindow}
 }
 
 func wide(text string) *uint16 {
@@ -37,11 +44,23 @@ func wide(text string) *uint16 {
 
 // Standard Win32 DLGTEMPLATE in dialog units. Each child starts on a DWORD
 // boundary. The read-only edit control lets a long path or error scroll.
-func template(text, primary, secondary string) []uint16 {
-	count := uint16(3)
-	if secondary != "" {
-		count++
+// The first button is the default and takes the focus. A dialog without any
+// button shows only its text.
+func template(d dialog) []uint16 {
+	type button struct {
+		x, w, id uint16
+		label    string
 	}
+	var buttons []button
+	for _, b := range []button{{12, 104, 1, d.primary}, {122, 104, 3, d.secondary}, {232, 86, 2, d.dismiss}} {
+		if b.label != "" {
+			buttons = append(buttons, b)
+		}
+	}
+	if last := len(buttons) - 1; d.closing && last > 0 {
+		buttons = append([]button{buttons[last]}, buttons[:last]...)
+	}
+	count := uint16(1 + len(buttons))
 	buf := []uint16{0x0840, 0x80c8, 0, 0, count, 0, 0, 330, 142, 0, 0}
 	put := func(s string) {
 		u, _ := syscall.UTF16FromString(strings.ReplaceAll(s, "\x00", ""))
@@ -58,11 +77,13 @@ func template(text, primary, secondary string) []uint16 {
 		put(label)
 		buf = append(buf, 0)
 	}
-	control(0x5020, 0x0844, 12, 12, 306, 90, 100, 0x81, strings.ReplaceAll(text, "\n", "\r\n"))
-	control(0x5001, 1, 232, 111, 86, 21, 2, 0x80, "Скасувати")
-	control(0x5001, 0, 12, 111, 104, 21, 1, 0x80, primary)
-	if secondary != "" {
-		control(0x5001, 0, 122, 111, 104, 21, 3, 0x80, secondary)
+	control(0x5020, 0x0844, 12, 12, 306, 90, 100, 0x81, strings.ReplaceAll(d.text, "\n", "\r\n"))
+	for i, b := range buttons {
+		var style uint16
+		if i == 0 {
+			style = 1 // BS_DEFPUSHBUTTON
+		}
+		control(0x5001, style, b.x, 111, b.w, 21, b.id, 0x80, b.label)
 	}
 	return buf
 }
@@ -100,11 +121,30 @@ func showDialog(buf []uint16, proc uintptr) (int, error) {
 	return 0, fmt.Errorf("DialogBoxIndirectParamW: %w", err)
 }
 
-func (windowsUI) prompt(text, primary, secondary string) (int, error) {
-	return showDialog(template(text, primary, secondary), callback)
+func (windowsUI) prompt(d dialog) (int, error) {
+	return showDialog(template(d), callback)
 }
 
-func (windowsUI) folder() (string, error) {
+// busy paints one window before the work starts. Its failure is not an error.
+func (windowsUI) busy(text string) func() {
+	module, _, _ := kernel.NewProc("GetModuleHandleW").Call(0)
+	buf := template(dialog{text: text})
+	hwnd, _, _ := user32.NewProc("CreateDialogIndirectParamW").Call(module, uintptr(unsafe.Pointer(&buf[0])), 0, waiting, 0)
+	runtime.KeepAlive(buf)
+	if hwnd == 0 {
+		return func() {}
+	}
+	user32.NewProc("ShowWindow").Call(hwnd, 5)
+	user32.NewProc("UpdateWindow").Call(hwnd)
+	return func() { user32.NewProc("DestroyWindow").Call(hwnd) }
+}
+
+// A modeless dialog must not call EndDialog, so it ignores every command.
+var waiting = syscall.NewCallback(func(hwnd, msg, w, l uintptr) uintptr { return 0 })
+
+// The old folder dialog has no simple way to set a start folder. Steam
+// libraries are not hidden on Windows.
+func (windowsUI) folder(string) (string, error) {
 	result, _, _ := ole.NewProc("OleInitialize").Call(0)
 	if int32(result) < 0 {
 		return "", fmt.Errorf("OleInitialize: %#x", result)
@@ -130,11 +170,7 @@ func (windowsUI) folder() (string, error) {
 	return syscall.UTF16ToString(path[:]), nil
 }
 
-func (windowsUI) notice(text string, failed bool) error {
-	icon := uintptr(0x40)
-	if failed {
-		icon = 0x10
-	}
-	user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(wide(text))), uintptr(unsafe.Pointer(wide(caption()))), icon)
+func (windowsUI) notice(text string) error {
+	user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(wide(text))), uintptr(unsafe.Pointer(wide(caption()))), 0x40)
 	return nil
 }

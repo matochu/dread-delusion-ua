@@ -12,10 +12,12 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 )
 
@@ -41,7 +43,7 @@ var (
 
 var game = map[string]string{
 	data + "resources.assets": "c05186b4f7402ebc436159309607e1cb4155b868843ba6f1d8443721b7c3f1e3",
-	"Dread Delusion.exe":      "0125ac741a7a31eeba0f0c17cb38076f71ec25be72c8f8dca904b04acc304356",
+	executable:                "0125ac741a7a31eeba0f0c17cb38076f71ec25be72c8f8dca904b04acc304356",
 	"UnityPlayer.dll":         "c444a4581d17e56dcc70a69aeac06c0b8335c02386c65877b0d9a59b183b4011",
 	"GameAssembly.dll":        "0d8fa5d4e25d58f47799679ca99ca84f588db9d98bc3d5cbcacf9d9305faf0d1",
 }
@@ -60,6 +62,20 @@ var predecessors = map[string]bool{
 	"6d7c428b447979185b9c4f920d9e56fdcbd765cbccaa9683d73c4352baf0fc07": true,
 	"4c30ca8a94749fb9a851ea3d30839c6c62c7419e504d320684c25c804cb5f671": true,
 }
+
+// The states a player can act on. The dialogs explain each of them.
+var (
+	errNoGame   = errors.New("no Dread Delusion.exe in this folder")
+	errBuild    = errors.New("unsupported build or modified game file")
+	errLocation = errors.New("use Steam to move the game to a shorter ASCII-only library path, then retry")
+	errRunning  = errors.New("close Dread Delusion first")
+	errModified = errors.New("unknown manager, backup, choice or modified installation")
+	errForeign  = errors.New("refusing to overwrite an existing file")
+	errOther    = errors.New("another version installed, this installer can only remove it")
+	errPackage  = errors.New("package integrity check failed")
+	errPending  = errors.New("pending operation, use recover")
+	errJournal  = errors.New("the journal does not belong to this installer")
+)
 
 func canUpgrade(prior, incoming string) bool {
 	return prior != incoming && (prior == private010 || predecessors[prior])
@@ -93,16 +109,26 @@ func registerPlugin(src []byte) ([]byte, error) {
 }
 
 func checkBuild(root *os.Root) error {
-	for path, want := range game {
+	for _, path := range slices.Sorted(maps.Keys(game)) {
+		want := game[path]
 		f, err := root.Open(path)
+		if errors.Is(err, os.ErrNotExist) {
+			if path == executable {
+				return errNoGame
+			}
+			return fmt.Errorf("%w: missing %s", errBuild, path)
+		}
 		if err != nil {
 			return err
 		}
 		h := sha256.New()
 		_, err = io.Copy(h, f)
 		f.Close()
-		if err != nil || fmt.Sprintf("%x", h.Sum(nil)) != want {
-			return fmt.Errorf("unsupported build or modified %s", path)
+		if err != nil {
+			return err
+		}
+		if fmt.Sprintf("%x", h.Sum(nil)) != want {
+			return fmt.Errorf("%w: %s", errBuild, path)
 		}
 	}
 	return nil
@@ -122,7 +148,7 @@ func checkLocation(dir string) error {
 	for _, path := range []string{abs, real} {
 		full := filepath.Join(path, plugins, names[0]+".ua-tmp-0123456789abcdef")
 		if len(full) >= 258 || strings.IndexFunc(full, func(c rune) bool { return c > 127 }) >= 0 {
-			return errors.New("use Steam to move the game to a shorter ASCII-only library path, then retry")
+			return errLocation
 		}
 	}
 	return nil
@@ -138,12 +164,13 @@ func stopped() error {
 	default:
 		return errors.New("unsupported platform")
 	}
+	quiet(cmd)
 	out, err := cmd.Output()
 	if err != nil || len(out) == 0 {
 		return errors.New("could not check running processes")
 	}
 	if strings.Contains(strings.ToLower(string(out)), "dread delusion") {
-		return errors.New("close Dread Delusion first")
+		return errRunning
 	}
 	return nil
 }
@@ -202,14 +229,14 @@ func validate(img image) (bool, error) {
 	if digest(img[manager]) == stock {
 		for _, p := range paths {
 			if p != manager && img[p] != nil {
-				return false, fmt.Errorf("existing file %s, refusing to overwrite", p)
+				return false, fmt.Errorf("%w: %s", errForeign, p)
 			}
 		}
 		return false, nil
 	}
 	if digest(img[manager]) != registered || digest(img[backup]) != stock ||
 		!bytes.Equal(img[receipt], manifest(img)) || (string(img[choice]) != "0" && string(img[choice]) != "1") {
-		return false, errors.New("unknown manager, backup, choice or modified installation")
+		return false, errModified
 	}
 	for _, n := range names {
 		if len(img[plugins+n]) == 0 {
@@ -219,12 +246,31 @@ func validate(img image) (bool, error) {
 	return true, nil
 }
 
-// Steam may have restored the manager but left the exact package files.
-// Check ownership against this binary, never against a receipt alone.
-func detached(img image, id string) bool {
-	return id != "" && digest(img[receipt]) == id && digest(img[manager]) == stock &&
-		digest(img[backup]) == stock && bytes.Equal(img[receipt], manifest(img)) &&
+// Steam replaced the settings file, by a repair or a game update, and left the
+// files of the mod. They belong to the mod when the receipt describes them
+// exactly. Settings that still name the plugin need a restore, not a cleanup.
+func leftovers(img image) bool {
+	settings := img[manager]
+	if settings == nil || digest(settings) == registered || bytes.Contains(settings, []byte(plugin)) {
+		return false
+	}
+	for _, n := range names {
+		if len(img[plugins+n]) == 0 {
+			return false
+		}
+	}
+	return img[backup] != nil && bytes.Equal(img[receipt], manifest(img)) &&
 		(string(img[choice]) == "0" || string(img[choice]) == "1")
+}
+
+// absent reports a game without any file of the mod, whatever its build.
+func absent(img image) bool {
+	for _, p := range paths {
+		if p != manager && img[p] != nil {
+			return false
+		}
+	}
+	return img[manager] != nil && !bytes.Contains(img[manager], []byte(plugin)) && digest(img[manager]) != registered
 }
 
 func plan(before image, action string, payload image, id string) (image, error) {
@@ -232,13 +278,15 @@ func plan(before image, action string, payload image, id string) (image, error) 
 	if err != nil {
 		return nil, err
 	}
-	if installed {
+	// Any intact version can be removed: validate compared the files with the
+	// receipt and the backup with the original settings.
+	if installed && action != "remove" {
 		prior := digest(before[receipt])
 		if action == "install" && canUpgrade(prior, id) {
 			return nil, errors.New("another version installed, use update")
 		}
 		if prior != id && (action != "update" || !canUpgrade(prior, id)) {
-			return nil, errors.New("unverified installed version, use its matching installer")
+			return nil, errOther
 		}
 	}
 	after := image{}
@@ -256,7 +304,7 @@ func plan(before image, action string, payload image, id string) (image, error) 
 		after[manager] = before[backup]
 	case "install", "update":
 		if digest(manifest(payload)) != id {
-			return nil, errors.New("package integrity check failed")
+			return nil, errPackage
 		}
 		if !installed {
 			if action == "update" {
@@ -283,7 +331,7 @@ func plan(before image, action string, payload image, id string) (image, error) 
 // Tests terminate a subprocess here without running deferred cleanup.
 var stageEvent = func(path, phase string) {}
 
-func reportStages(r *os.Root) error {
+func reportStages(w io.Writer, r *os.Root) error {
 	for _, dir := range []string{data, plugins} {
 		f, err := r.Open(strings.TrimSuffix(dir, "/"))
 		if err != nil {
@@ -297,7 +345,7 @@ func reportStages(r *os.Root) error {
 		for _, entry := range entries {
 			for _, path := range append([]string{journal}, paths[:]...) {
 				if strings.HasPrefix(dir+entry.Name(), path+".ua-tmp") {
-					fmt.Printf("Possible interrupted write, left untouched: %q\n", dir+entry.Name())
+					fmt.Fprintf(w, "Possible interrupted write, left untouched: %q\n", dir+entry.Name())
 				}
 			}
 		}
@@ -467,12 +515,12 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 		}
 		var tx transaction
 		if err := json.Unmarshal(raw, &tx); err != nil {
-			return err
+			return fmt.Errorf("%w: %w", errJournal, err)
 		}
 		rollback := true
 		if tx.Detached {
 			if len(tx.Before) != len(paths) || len(tx.After) != 1 ||
-				!detached(tx.Before, id) || !same(tx.Before[manager], tx.After[manager]) {
+				!leftovers(tx.Before) || !same(tx.Before[manager], tx.After[manager]) {
 				return errors.New("unverified cleanup journal")
 			}
 			for _, p := range paths {
@@ -483,7 +531,7 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 		} else {
 			op, err := transition(tx, id)
 			if err != nil {
-				return err
+				return fmt.Errorf("%w: %w", errJournal, err)
 			}
 			if op != "install" && checkBuild(r) != nil {
 				if op != "remove" {
@@ -498,13 +546,16 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 		return r.Remove(journal)
 	}
 	if _, err := r.Lstat(journal); !errors.Is(err, os.ErrNotExist) {
-		return errors.New("pending operation, use recover")
+		return errPending
 	}
 	before, err := snapshot(r)
 	if err != nil {
 		return err
 	}
-	cleanup := action == "remove" && detached(before, id)
+	if action == "remove" && absent(before) {
+		return nil
+	}
+	cleanup := action == "remove" && leftovers(before)
 	var after image
 	if cleanup {
 		after = image{manager: before[manager]}
@@ -556,7 +607,7 @@ func unpack(raw []byte, id string) (image, error) {
 		out[plugins+name] = b
 	}
 	if _, err := r.Next(); err != io.EOF || digest(manifest(out)) != id {
-		return nil, errors.New("embedded package integrity check failed")
+		return nil, fmt.Errorf("embedded files: %w", errPackage)
 	}
 	return out, nil
 }
@@ -577,17 +628,11 @@ func run(action, dir string) error {
 		return buildErr
 	}
 	if action == "status" {
-		_, err := inspect(r, buildErr)
+		_, err := inspect(os.Stdout, r, buildErr)
 		return err
 	}
 	if err := stopped(); err != nil {
 		return err
-	}
-	if buildErr != nil && action == "remove" {
-		img, err := snapshot(r)
-		if err != nil || digest(img[receipt]) != packageID {
-			return errors.New("changed build: use the exact installed package for removal")
-		}
 	}
 	payload := image{}
 	if action == "install" || action == "update" {
@@ -615,7 +660,6 @@ func main() {
 		if ui := nativeDesktop(); ui != nil {
 			if err := graphical(ui, discover(steamRoots()), suggested, run); err != nil {
 				fmt.Fprintln(os.Stderr, err)
-				_ = ui.notice(err.Error(), true)
 				os.Exit(1)
 			}
 			return

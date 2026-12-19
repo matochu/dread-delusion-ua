@@ -18,6 +18,8 @@ For changes to the plugin, installer or packaging, also follow the [build instru
 
 Both interfaces use the same inspection, transaction and verification code. Running without arguments opens Ukrainian dialogs on Windows and on Linux desktops with KDialog or Zenity. Use `--cli` for text prompts. Explicit commands and `verify` bypass the desktop code. Test cancellation, manual folder selection, an interrupted operation and removal confirmation after changes.
 
+The first button of a dialog is the default in KDialog, so it must never remove the mod. Give each error a player can meet a name in [main.go](main.go) and its Ukrainian advice in `explain` in [desktop.go](desktop.go). The terminal output stays in English because scripts read it.
+
 The Windows test creates a Win32 dialog and posts a close event. Linux tests simulate dialog responses. Test actual rendering separately. The bundle tests build an installer with synthetic embedded data on each host and run its verification command. The real DLL and translation are packaged only for version changes in CI.
 
 ## What triggers a release
@@ -30,7 +32,7 @@ CI creates a private GitHub prerelease tagged `vX.Y.Z` at the tested commit. No 
 
 1. Review the changes, the supported Steam build and the installation and recovery instructions in [README](README.md). Check the notices and keep the repository private. Public distribution is a separate decision.
 2. Check updates from the previous package. Find its `Package ID` in the previous package job log or the matching installer's `status` output. This ID identifies the DLL, translation and font together. The version, installer and archive hashes are separate. If the payload changes, review the prior ID for inclusion in `predecessors` in [main.go](main.go) and test the upgrade. A matching ID means the installed files already match. The installer skips the upgrade even if the ID is also in the compatibility list. Keep the matching old installer for recovery.
-3. Choose an unused version written as three decimal components without a leading `v` or leading zeroes. Set [VERSION](VERSION) and add a matching `## X.Y.Z` section with player-facing changes in [CHANGELOG](CHANGELOG.md). Commit these together. A missing section fails the tests.
+3. Choose an unused version written as three decimal components without a leading `v` or leading zeroes. Set [VERSION](VERSION) and rename the `## Unreleased` section of [CHANGELOG](CHANGELOG.md) to a matching `## X.Y.Z`, or add one with the player-facing changes. Commit these together. A missing section fails the tests.
 4. Run the checks above. Build twice from clean copies with the same toolchain and compare checksums. Different compilers can produce different DLLs. Use the actual CI archives for final acceptance.
 5. Deliver the version change to private `main` with the reviewed changes. Check the [Actions run](https://github.com/matochu/dread-delusion-ua/actions) for that commit. Both test jobs must pass. The package job builds the Windows DLL and two installers, checks their hashes and compares the payloads before creating the release.
 

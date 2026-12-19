@@ -131,8 +131,8 @@ func TestInstallUpdateRemove(t *testing.T) {
 	}
 	must(t, g.root.WriteFile(choice, []byte("1"), 0644))
 
-	for _, action := range []string{"install", "update", "remove"} {
-		if change(g.root, action, second, secondID, nil) == nil {
+	for _, action := range []string{"install", "update"} {
+		if !errors.Is(change(g.root, action, second, secondID, nil), errOther) {
 			t.Fatal("accepted an unknown installed version:", action)
 		}
 	}
@@ -166,9 +166,11 @@ func TestForeignFiles(t *testing.T) {
 	must(t, change(g.root, "install", p, id, nil))
 	for _, path := range paths {
 		own := g.content(path)
-		must(t, g.root.WriteFile(path, []byte("foreign"), 0644))
+		// Unknown settings that still name the plugin cannot be cleaned up.
+		const foreign = "foreign " + plugin
+		must(t, g.root.WriteFile(path, []byte(foreign), 0644))
 		for _, action := range []string{"update", "remove"} {
-			if change(g.root, action, p, id, nil) == nil || g.content(path) != "foreign" {
+			if change(g.root, action, p, id, nil) == nil || g.content(path) != foreign {
 				t.Fatal("ignored a foreign change:", action, path)
 			}
 		}

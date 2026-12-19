@@ -17,7 +17,9 @@ func steamRoots() []string {
 	var roots []string
 	if runtime.GOOS == "windows" {
 		if sys := os.Getenv("SystemRoot"); filepath.IsAbs(sys) {
-			out, err := exec.Command(filepath.Join(sys, "System32", "reg.exe"), "query", "HKCU\\Software\\Valve\\Steam", "/v", "SteamPath").Output()
+			cmd := exec.Command(filepath.Join(sys, "System32", "reg.exe"), "query", "HKCU\\Software\\Valve\\Steam", "/v", "SteamPath")
+			quiet(cmd)
+			out, err := cmd.Output()
 			if err == nil {
 				for _, line := range strings.Split(string(out), "\n") {
 					if name, value, ok := strings.Cut(line, "REG_SZ"); ok && strings.EqualFold(strings.TrimSpace(name), "SteamPath") {
@@ -108,6 +110,27 @@ func gameFolder(dir string) string {
 	return dir
 }
 
+// libraryFolder returns an existing folder to start a manual search from.
+func libraryFolder(roots []string) string {
+	for _, root := range roots {
+		path := filepath.Join(root, "steamapps", "common")
+		if info, err := os.Stat(path); localRoot(root) && err == nil && info.IsDir() {
+			return path
+		}
+	}
+	return ""
+}
+
+// loader names a file that starts another mod loader with the game.
+func loader(dir string) string {
+	for _, name := range []string{"winhttp.dll", "version.dll"} {
+		if _, err := os.Lstat(filepath.Join(dir, name)); err == nil {
+			return name
+		}
+	}
+	return ""
+}
+
 func discover(roots []string) []string {
 	var libraries, games []string
 	for _, root := range roots {
@@ -164,19 +187,22 @@ func selectGame(games []string, ask func(string) string) string {
 	return ""
 }
 
-var errDetached = errors.New("registration replaced, matching leftover files: run remove with this package")
+var errDetached = errors.New("registration replaced, leftover files of the mod: run remove")
 
 // Return an available operation separately from the CLI status error.
 // A changed build can still allow verified removal or recovery.
-func inspect(r *os.Root, buildErr error) (string, error) {
-	fmt.Println("Installer version:", version)
-	fmt.Println("Build supported:", buildErr == nil)
-	fmt.Println("Incoming package:", packageID)
-	if err := reportStages(r); err != nil {
+func inspect(w io.Writer, r *os.Root, buildErr error) (string, error) {
+	fmt.Fprintln(w, "Installer version:", version)
+	fmt.Fprintln(w, "Build supported:", buildErr == nil)
+	fmt.Fprintln(w, "Incoming package:", packageID)
+	if errors.Is(buildErr, errNoGame) {
+		return "", buildErr
+	}
+	if err := reportStages(w, r); err != nil {
 		return "", err
 	}
 	if info, err := r.Lstat(journal); err == nil && info.Mode().IsRegular() {
-		return "recover", errors.New("pending operation, use recover")
+		return "recover", errPending
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return "", errors.New("cannot verify pending operation")
 	}
@@ -186,22 +212,30 @@ func inspect(r *os.Root, buildErr error) (string, error) {
 	}
 	prior := digest(img[receipt])
 	if len(img[receipt]) != 0 {
-		fmt.Println("Receipt package:", prior)
+		fmt.Fprintln(w, "Receipt package:", prior)
 	}
-	if detached(img, packageID) {
+	if leftovers(img) {
 		return "remove", errDetached
+	}
+	if absent(img) && digest(img[manager]) != stock {
+		fmt.Fprintln(w, "Installed:", false)
+		if buildErr == nil {
+			buildErr = fmt.Errorf("%w: %s", errBuild, manager)
+		}
+		return "", buildErr
 	}
 	ok, err := validate(img)
 	if err != nil {
 		return "", err
 	}
-	if ok && prior != packageID && !canUpgrade(prior, packageID) {
-		return "", errors.New("unrecognized installed package")
-	}
-	fmt.Println("Installed:", ok)
+	fmt.Fprintln(w, "Installed:", ok)
 	switch {
-	case ok && prior == packageID:
+	case ok && buildErr != nil:
 		return "remove", buildErr
+	case ok && prior == packageID:
+		return "remove", nil
+	case ok && !canUpgrade(prior, packageID):
+		return "remove", errOther
 	case buildErr != nil:
 		return "", buildErr
 	case ok:
@@ -217,13 +251,30 @@ func suggested(dir string) (string, error) {
 		return "", err
 	}
 	defer r.Close()
-	action, err := inspect(r, checkBuild(r))
+	action, err := inspect(os.Stdout, r, checkBuild(r))
 	if action == "install" || action == "update" {
 		if locationErr := checkLocation(dir); locationErr != nil {
 			return "", locationErr
 		}
 	}
 	return action, err
+}
+
+// completed checks the state after an operation. A removal succeeds also in a
+// game that cannot take the mod again.
+func completed(action, next string, issue error) error {
+	if action == "remove" && next == "" && (errors.Is(issue, errBuild) || errors.Is(issue, errLocation)) {
+		return nil
+	}
+	if issue != nil {
+		return fmt.Errorf("%s completed, follow-up check: %w", action, issue)
+	}
+	if ((action == "install" || action == "update") && next != "remove") ||
+		(action == "remove" && next != "install") ||
+		(action == "recover" && next != "install" && next != "remove" && next != "update") {
+		return fmt.Errorf("unexpected installation state after %s", action)
+	}
+	return nil
 }
 
 func guide(games []string, ask func(string) string, execute func(string, string) error) error {
@@ -239,6 +290,9 @@ func guide(games []string, ask func(string) string, execute func(string, string)
 				return err
 			}
 		} else {
+			if name := loader(dir); name != "" && action != "remove" {
+				fmt.Printf("Found %s of another mod loader. The localization was not tested with it.\n", name)
+			}
 			confirm := "y"
 			if action == "remove" {
 				fmt.Println("Removal also deletes your language choice.")
@@ -254,10 +308,7 @@ func guide(games []string, ask func(string) string, execute func(string, string)
 					fmt.Println("Recovery complete. Confirm removal again to clean up the remaining files.")
 					continue
 				}
-				if err != nil {
-					return fmt.Errorf("%s completed, follow-up check: %w", action, err)
-				}
-				if err := verifyTransition(action, next); err != nil {
+				if err := completed(action, next, err); err != nil {
 					return err
 				}
 				fmt.Println("Verified.")

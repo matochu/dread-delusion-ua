@@ -3,7 +3,10 @@
 ## Unreleased
 
 - The installer finds the game on Steam Deck, where Steam keeps it in `windows_content`. The folder above it can be selected too.
-- The installer works on drives without hard links, such as exFAT.
+- The mod can be removed after Steam updated or repaired the game, and by any version of the installer. The settings file from Steam stays as it is.
+- An installed version is reported as installed. Pressing Enter no longer removes it.
+- Problems are explained in Ukrainian. A running game can be closed without starting again, and a report can be saved.
+- The installer warns about another mod loader and works on drives without hard links, such as exFAT.
 
 ## 0.1.1
 

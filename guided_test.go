@@ -46,6 +46,9 @@ func TestSteamLibraries(t *testing.T) {
 			t.Fatal("the game is not found from", selected)
 		}
 	}
+	if libraryFolder([]string{"relative", filepath.Join(root, "absent"), card}) != common || gameFolder(root) != root {
+		t.Fatal("wrong start folder")
+	}
 	for _, bad := range []string{manifest + "{", strings.Replace(manifest, "1574240", "7", 1), strings.Replace(manifest, "Dread Delusion", "../common/Dread Delusion", 1)} {
 		write(filepath.Join(card, acf), bad)
 		if len(discover([]string{root})) != 1 {
