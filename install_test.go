@@ -237,6 +237,23 @@ func TestInterrupted(t *testing.T) {
 	}
 }
 
+// exFAT and some network drives have no hard links.
+func TestWithoutHardLinks(t *testing.T) {
+	g := newInstall(t)
+	old := link
+	t.Cleanup(func() { link = old })
+	link = func(*os.Root, string, string) error { return errors.New("not supported") }
+	p, id := testPayload("first")
+	must(t, change(g.root, "install", p, id, nil))
+	g.state(true)
+	must(t, change(g.root, "remove", p, id, nil))
+	g.state(false)
+	must(t, g.root.WriteFile("taken", []byte("foreign"), 0644))
+	if replace(g.root, "taken", nil, []byte("new")) == nil || g.content("taken") != "foreign" {
+		t.Fatal("overwrote a file")
+	}
+}
+
 func TestRecoverChecksJournal(t *testing.T) {
 	g := newInstall(t)
 	p, id := testPayload("first")

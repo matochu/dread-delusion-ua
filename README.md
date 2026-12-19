@@ -22,7 +22,7 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 ### Перед встановленням
 
-Закрийте гру, дочекайтеся синхронізації Steam Cloud і зробіть резервні копії гри та збережень. Потрібні оригінальні файли гри, порожні параметри запуску й відсутність завантажувачів модів. Шлях до гри має бути коротким, лише із символами ASCII. Пробіли допустимі. Потрібні права запису та підтримка жорстких посилань.
+Закрийте гру, дочекайтеся синхронізації Steam Cloud і зробіть резервні копії гри та збережень. Потрібні оригінальні файли гри, порожні параметри запуску й відсутність завантажувачів модів. Шлях до гри має бути коротким, лише із символами ASCII. Пробіли допустимі. Потрібні права запису.
 
 ### Встановлення
 
@@ -48,7 +48,7 @@ Use a short ASCII-only Steam library path. Spaces are fine. If the installer rej
 ## Quick install
 
 1. Close the game and let Steam finish syncing. Back up your game and saves. If you need the game path, browse local files in Steam and locate the folder containing `Dread Delusion.exe`.
-2. Check the archive SHA-256 against the checksum from the trusted provider. Extract the whole archive into a new folder outside the game. The installer contains the DLL, translation and font. Use a writable game filesystem that supports hard links. Run one installer at a time as your normal user.
+2. Check the archive SHA-256 against the checksum from the trusted provider. Extract the whole archive into a new folder outside the game. The installer contains the DLL, translation and font. The game folder must be writable. Run one installer at a time as your normal user.
 3. Open `DelusionUA.exe` on Windows. On Steam Deck use Desktop Mode and run `DelusionUA` from Dolphin. Allow execution in file properties if necessary. Check the detected folder or click «Інша тека» to select the folder containing `Dread Delusion.exe`. Click «Встановити» to install and wait for file verification.
 4. Start the game through Steam. Open Options and enable Ukrainian in the lower right. Check the menu, then restart and check that the choice persists. Turn the option off to return to your original language.
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The installer finds the game on Steam Deck, where Steam keeps it in `windows_content`. The folder above it can be selected too.
+- The installer works on drives without hard links, such as exFAT.
 
 ## 0.1.1
 

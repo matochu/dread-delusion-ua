@@ -305,6 +305,9 @@ func reportStages(r *os.Root) error {
 	return nil
 }
 
+// Tests replace this to act as a filesystem without hard links.
+var link = (*os.Root).Link
+
 func replace(r *os.Root, p string, old, next []byte) error {
 	current, err := read(r, p)
 	if err != nil {
@@ -350,9 +353,17 @@ func replace(r *os.Root, p string, old, next []byte) error {
 	}
 	// Do not replace a newly appeared file between staging and committing.
 	if old == nil {
-		err = r.Link(tmp, p)
+		err = link(r, tmp, p)
 		if err == nil {
 			stageEvent(p, "link")
+			return nil
+		}
+		// exFAT has no hard links. Check again that the name is free.
+		if _, missing := r.Lstat(p); !errors.Is(missing, os.ErrNotExist) {
+			return err
+		}
+		if err = r.Rename(tmp, p); err == nil {
+			stageEvent(p, "rename")
 		}
 		return err
 	}
