@@ -59,18 +59,9 @@ Write `type(scope): what the commit does` in English, in lower case, as an instr
 - Run the checks first and do not skip a failing one.
 - Describe a change that players notice in `CHANGELOG.md`, in the same commit.
 
-## Prepare a version
+## Releases
 
-1. Set the new number in `VERSION` and describe the changes in a section of `CHANGELOG.md` with the same number. The build stops without it.
-2. Add the package ID of the previous published version to `predecessors` in `main.go`. Without it players cannot update. The build prints the ID of each new package.
-3. Test, build twice from clean clones and compare the checksums.
-4. Check installing, updating and removing in the game before publishing.
-
-## Continuous integration
-
-Pushes and pull requests run the Go checks on Linux and Windows. Once both pass, Linux builds the Windows DLL and both archives, checks SHA-256 and compares their payloads. The workflow does not start the game.
-
-For each successful private main push, CI saves both verified archives and SHA256SUMS.txt in [Releases](https://github.com/matochu/dread-delusion-ua/releases) under a distinct test tag for the run and attempt. The workflow sets no expiration and never overwrites earlier builds. Match the commit and platform, verify the archive checksum and keep the installer for removal. Pull requests only run checks.
+Follow [DEVELOPMENT](DEVELOPMENT.md) for the version change, automatic CI release, upgrade checks and download verification. Ordinary pushes run checks without creating releases.
 
 ## Supported game
 

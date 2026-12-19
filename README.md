@@ -64,6 +64,8 @@ Close the game first. Keep the original extracted package. Reopen the appropriat
 
 ## Contributing
 
+[Development and release guide](https://github.com/matochu/dread-delusion-ua/blob/main/DEVELOPMENT.md)
+
 In the repository, `docs/translation/corrections.md` explains how to suggest a correction of the text, and `BUILDING.md` how to build, test and commit.
 
 ## If an assistant is helping you
