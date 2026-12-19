@@ -61,6 +61,7 @@ var predecessors = map[string]bool{
 	"08516e64a625a657a1c58333a40324eae7d7a67be397f9d4cba16c593ec841fe": true,
 	"6d7c428b447979185b9c4f920d9e56fdcbd765cbccaa9683d73c4352baf0fc07": true,
 	"4c30ca8a94749fb9a851ea3d30839c6c62c7419e504d320684c25c804cb5f671": true,
+	"0e1176a8d1e6f50e7f7296aeec74a90d268c98b9f463463a91eedb7acd5c4ce1": true, // Release 0.1.3.
 }
 
 // The states a player can act on. The dialogs explain each of them.

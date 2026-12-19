@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.4
+
+Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3.
 
 - The dialogs ask in the heading and answer with the button. The game folder stands right below the heading.
 - After an installation the installer lists the steps that turn Ukrainian on. Advice on a game changed by another mod is a list of steps too.
