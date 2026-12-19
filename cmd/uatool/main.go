@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 )
@@ -18,8 +19,9 @@ const (
 
 const usage = `Run from the repository root:
 
-  go run ./cmd/uatool check     check the table, its markup and the font
-  go run ./cmd/uatool baseline  record the current markup after a reviewed change`
+  go run ./cmd/uatool check          check the table, its markup and the font
+  go run ./cmd/uatool find TEXT [N]  find rows by key or text, with N rows around each
+  go run ./cmd/uatool baseline       record the current markup after a reviewed change`
 
 type row struct {
 	line  int
@@ -68,6 +70,26 @@ func load() ([]row, error) {
 }
 
 func run(args []string) error {
+	if len(args) > 1 && len(args) < 4 && args[0] == "find" && args[1] != "" {
+		around := 0
+		if len(args) == 3 {
+			n, err := strconv.ParseUint(args[2], 10, 8)
+			if err != nil {
+				return errors.New(usage)
+			}
+			around = int(n)
+		}
+		rows, err := load()
+		if err != nil {
+			return err
+		}
+		found := find(rows, args[1])
+		if len(found) == 0 {
+			return errors.New("nothing found")
+		}
+		show(os.Stdout, rows, found, around)
+		return nil
+	}
 	if len(args) != 1 {
 		return errors.New(usage)
 	}
