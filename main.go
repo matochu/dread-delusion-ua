@@ -223,6 +223,9 @@ func plan(before image, action string, payload image, id string) (image, error) 
 	}
 	if installed {
 		prior := digest(before[receipt])
+		if action == "install" && predecessors[prior] {
+			return nil, errors.New("another version installed, use update")
+		}
 		if prior != id && (action != "update" || !predecessors[prior]) {
 			return nil, errors.New("unverified installed version, use its matching installer")
 		}
@@ -243,9 +246,6 @@ func plan(before image, action string, payload image, id string) (image, error) 
 	case "install", "update":
 		if digest(manifest(payload)) != id {
 			return nil, errors.New("package integrity check failed")
-		}
-		if installed && action == "install" && !bytes.Equal(before[receipt], manifest(payload)) {
-			return nil, errors.New("another version installed, use update")
 		}
 		if !installed {
 			if action == "update" {

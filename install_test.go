@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -134,8 +135,8 @@ func TestInstallUpdateRemove(t *testing.T) {
 		}
 	}
 	predecessors[firstID] = true
-	if change(g.root, "install", second, secondID, nil) == nil {
-		t.Fatal("install replaced another version")
+	if err := change(g.root, "install", second, secondID, nil); err == nil || !strings.Contains(err.Error(), "use update") {
+		t.Fatal("install over another version:", err)
 	}
 	must(t, change(g.root, "update", second, secondID, nil))
 	g.state(true)
