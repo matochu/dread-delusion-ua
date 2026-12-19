@@ -2,6 +2,7 @@ name: Check
 
 on:
   push:
+    branches: ["**"]
   pull_request:
 
 permissions:
@@ -24,10 +25,41 @@ jobs:
       - run: go test ./...
       - run: go run ./cmd/uatool check
 
+  version:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare VERSION across the entire push
+        id: compare
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" == "0000000000000000000000000000000000000000" ]]; then
+            echo "No previous main revision to compare."
+            exit 0
+          fi
+          previous=$(git show "$BEFORE:VERSION")
+          version=$(cat VERSION)
+          if [[ "$previous" == "$version" ]]; then
+            echo "VERSION unchanged ($version). Skipping release."
+            exit 0
+          fi
+          echo "VERSION changed from $previous to $version."
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
   package:
+    needs: [test, version]
+    if: needs.version.outputs.changed == 'true'
     permissions:
       contents: write
-    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -72,10 +104,15 @@ jobs:
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
           version=$(cat ../VERSION)
-          tag="ci-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          tag="v$version"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$existing"; then
+            echo "::error::Tag $tag already exists. No release was overwritten."
+            exit 1
+          fi
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --prerelease \
-            --title "DelusionUA $version · CI $GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" \
-            --notes "Private test build from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Verify the archive against SHA256SUMS.txt. Keep the matching installer for removal. Do not redistribute." \
+            --title "DelusionUA $version" \
+            --notes "Private test build for $tag from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Verify the archive against SHA256SUMS.txt. Keep the matching installer for removal. Do not redistribute." \
             "DelusionUA-$version-Windows-x64.zip" "DelusionUA-$version-SteamDeck-x64.tar.gz" SHA256SUMS.txt
           echo "[Download verified installers]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
