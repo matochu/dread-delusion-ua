@@ -147,6 +147,8 @@ func selectGame(games []string, ask func(string) string) string {
 	return ""
 }
 
+var errDetached = errors.New("registration replaced, matching leftover files: run remove with this package")
+
 // Return an available operation separately from the CLI status error.
 // A changed build can still allow verified removal or recovery.
 func inspect(r *os.Root, buildErr error) (string, error) {
@@ -170,13 +172,13 @@ func inspect(r *os.Root, buildErr error) (string, error) {
 		fmt.Println("Receipt package:", prior)
 	}
 	if detached(img, packageID) {
-		return "remove", errors.New("registration replaced, matching leftover files: run remove with this package")
+		return "remove", errDetached
 	}
 	ok, err := validate(img)
 	if err != nil {
 		return "", err
 	}
-	if ok && prior != packageID && !predecessors[prior] {
+	if ok && prior != packageID && !canUpgrade(prior, packageID) {
 		return "", errors.New("unrecognized installed package")
 	}
 	fmt.Println("Installed:", ok)
@@ -231,6 +233,10 @@ func guide(games []string, ask func(string) string, execute func(string, string)
 					return err
 				}
 				next, err := suggested(dir)
+				if action == "recover" && next == "remove" && errors.Is(err, errDetached) {
+					fmt.Println("Recovery complete. Confirm removal again to clean up the remaining files.")
+					continue
+				}
 				if err != nil {
 					return fmt.Errorf("%s completed, follow-up check: %w", action, err)
 				}

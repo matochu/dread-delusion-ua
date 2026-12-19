@@ -311,3 +311,14 @@ func TestEmbeddedIntegrity(t *testing.T) {
 		}
 	}
 }
+
+func TestPrivate010Compatibility(t *testing.T) {
+	// Digests of the DLL, translation and font downloaded from both 0.1.0 releases.
+	manifest := "b48486dd66c251ea6fa091e9cb00b8231d7887a0838a76c91b6261537e4cdcac  DelusionLanguageProbe.dll\n" +
+		"a7fece91b86d2ccdee5d0943ebfa243fda58786acccb5870984f7092c55cf216  DelusionMenu.tsv\n" +
+		"ab12f37480884124f37228d2a3693a66a6f29b46af6b568b433787a74a7f4707  AlagardUA.ttf\n"
+	old := digest([]byte(manifest))
+	if !canUpgrade(old, digest([]byte("next"))) || canUpgrade(old, old) || canUpgrade("unknown", old) {
+		t.Fatal("wrong upgrade decision for private 0.1.0")
+	}
+}

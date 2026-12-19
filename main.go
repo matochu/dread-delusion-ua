@@ -48,11 +48,19 @@ var paths = []string{backup, plugins + names[0], plugins + names[1], plugins + n
 var packageID string // Set at link time. No unverified install from a developer build.
 var version = "development"
 
+// Both 0.1.0 private builds installed this payload. Compiler changes may
+// change the DLL hash even when only the installer source changed.
+const private010 = "568930fc918e5ea0a8d5cc244021b379939d697223c510cb926b3b0e3bdfe675"
+
 // Only these reviewed predecessors can be upgraded into the linked package.
 var predecessors = map[string]bool{
 	"08516e64a625a657a1c58333a40324eae7d7a67be397f9d4cba16c593ec841fe": true,
 	"6d7c428b447979185b9c4f920d9e56fdcbd765cbccaa9683d73c4352baf0fc07": true,
 	"4c30ca8a94749fb9a851ea3d30839c6c62c7419e504d320684c25c804cb5f671": true,
+}
+
+func canUpgrade(prior, incoming string) bool {
+	return prior != incoming && (prior == private010 || predecessors[prior])
 }
 
 func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
@@ -224,10 +232,10 @@ func plan(before image, action string, payload image, id string) (image, error) 
 	}
 	if installed {
 		prior := digest(before[receipt])
-		if action == "install" && predecessors[prior] {
+		if action == "install" && canUpgrade(prior, id) {
 			return nil, errors.New("another version installed, use update")
 		}
-		if prior != id && (action != "update" || !predecessors[prior]) {
+		if prior != id && (action != "update" || !canUpgrade(prior, id)) {
 			return nil, errors.New("unverified installed version, use its matching installer")
 		}
 	}

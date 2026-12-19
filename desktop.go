@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 )
@@ -56,7 +57,9 @@ func graphical(ui desktop, games []string, scan func(string) (string, error), ex
 			op = operation{button: "Вибрати теку", detail: "Не вдалося перевірити гру. Зміни не внесено."}
 		}
 		info := []string{op.detail, dir}
-		if issue != nil {
+		if errors.Is(issue, errDetached) {
+			info = append(info, "Steam уже відновив оригінальні налаштування гри. Можна видалити перевірені залишки локалізації.")
+		} else if issue != nil {
 			info = append(info, issue.Error())
 		}
 		other := ""
@@ -82,6 +85,12 @@ func graphical(ui desktop, games []string, scan func(string) (string, error), ex
 			return fmt.Errorf("Операцію не завершено. Збережіть журнал і резервну копію.\n\n%w", err)
 		}
 		next, err := scan(dir)
+		if action == "recover" && next == "remove" && errors.Is(err, errDetached) {
+			if err := ui.notice("Відновлення завершено. Щоб прибрати залишки локалізації, підтвердьте видалення ще раз.", false); err != nil {
+				return err
+			}
+			continue
+		}
 		if err != nil {
 			return fmt.Errorf("%s\n\nПовторна перевірка виявила проблему.\n%w", op.success, err)
 		}

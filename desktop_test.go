@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"testing"
 )
@@ -74,5 +75,58 @@ func TestGraphicalGuards(t *testing.T) {
 	scan := func(string) (string, error) { return "install", nil }
 	if graphical(ui, []string{"game"}, scan, func(string, string) error { return nil }) == nil || ui.success {
 		t.Fatal("reported success without a verified change")
+	}
+}
+
+func TestRecoverInterruptedCleanup(t *testing.T) {
+	for _, mode := range []string{"desktop", "terminal"} {
+		t.Run(mode, func(t *testing.T) {
+			g := newInstall(t)
+			p, id := testPayload("installed")
+			packageID = id
+			must(t, change(g.root, "install", p, id, nil))
+			must(t, g.root.WriteFile(manager, []byte(originalSettings), 0644))
+			before, err := snapshot(g.root)
+			must(t, err)
+			tx := transaction{Before: before, After: image{manager: before[manager]}, Detached: true}
+			raw, err := json.Marshal(tx)
+			must(t, err)
+			must(t, g.root.WriteFile(journal, raw, 0600))
+			must(t, g.root.Remove(receipt))
+			calls := 0
+			execute := func(action, dir string) error {
+				calls++
+				if action != "recover" || dir != g.dir {
+					t.Fatal("unexpected automatic operation", action)
+				}
+				return change(g.root, action, p, id, nil)
+			}
+			if mode == "desktop" {
+				ui := &fakeUI{answers: []int{1, 0}}
+				must(t, graphical(ui, []string{g.dir}, suggested, execute))
+				if len(ui.answers) != 0 {
+					t.Fatal("no retry offered")
+				}
+			} else {
+				prompts := 0
+				must(t, guide([]string{g.dir}, func(string) string {
+					prompts++
+					if prompts == 1 {
+						return "y"
+					}
+					return ""
+				}, execute))
+				if prompts != 2 {
+					t.Fatal("no retry offered")
+				}
+			}
+			img, err := snapshot(g.root)
+			must(t, err)
+			if calls != 1 || !detached(img, id) {
+				t.Fatal("recovery did not preserve the verified files")
+			}
+			must(t, change(g.root, "remove", p, id, nil))
+			g.state(false)
+		})
 	}
 }
