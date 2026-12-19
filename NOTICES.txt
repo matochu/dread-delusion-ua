@@ -1,0 +1,35 @@
+Unofficial Ukrainian localization for Dread Delusion. Private test material.
+No endorsement by Lovely Hellplace or DreadXP is claimed. Rights in the original game remain with their respective owners. Translation distribution and project licensing are pending review.
+
+Alagard by Hewett Tsoi (Pix3M)
+https://opengameart.org/content/pixel-fonts-by-pix3m
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+Modified to include Cyrillic, Ukrainian characters, redrawn glyphs and punctuation.
+
+Cyrillic additions from RailCollaps by Tearevo
+https://github.com/DobriyDc/RailCollaps/tree/033c4f1a1b94e04eee1f718481cce8107dd3ae37
+MIT License
+
+Copyright (c) 2026 Tearevo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Go runtime and standard library
+cat: /opt/homebrew/Cellar/go/1.27.5/libexec/LICENSE: No such file or directory

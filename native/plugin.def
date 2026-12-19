@@ -1,0 +1,14 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+    GetModuleFileNameW
+    GetModuleHandleW
+    GetProcAddress
+    GetCurrentProcessId
+    GetCurrentThreadId
+    GetTickCount64
+    CreateFileW
+    ReadFile
+    WriteFile
+    CloseHandle
+    OutputDebugStringW
+    ExitProcess
