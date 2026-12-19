@@ -1,6 +1,6 @@
 # Building
 
-The build makes two archives, one for Windows and one for Steam Deck. Both hold the same plugin, translation table and font. It needs no game files and no network access.
+The build makes two archives, one for Windows and one for Steam Deck. Both executables embed the same plugin, translation table and font with Go embed. A temporary module holds the uncompressed asset archive during compilation. Run the packaged executable with the single argument `verify` to validate the embedded files and print their SHA-256 values without opening a game directory. It needs no game files and no network access.
 
 The plugin, the installer and the tools are edited in this repository. Only `content/uk.tsv` comes from the development project.
 
