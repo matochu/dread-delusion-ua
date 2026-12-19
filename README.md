@@ -25,11 +25,11 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 ### Встановлення
 
 1. Звірте SHA-256 архіву з контрольною сумою від довіреного джерела. Розпакуйте весь архів в окрему теку поза грою. DLL, переклад і шрифт уже вбудовані в інсталятор.
-2. У Windows запустіть `DelusionUA.exe`. На Steam Deck перейдіть у режим робочого столу й у терміналі з теки архіву виконайте `./DelusionUA`. Запускайте лише один інсталятор зі звичайними правами.
-3. Перевірте знайдену теку. Якщо копій кілька, виберіть номер. Якщо гру не знайдено, введіть повний шлях до теки з `Dread Delusion.exe`. Для зміни теки введіть `m`. Коли бачите `Build supported: true`, `Installed: false` і пропозицію `install`, введіть `y`. Дочекайтеся `Installed: true` і `Verified.`. Порожній Enter скасовує дію.
+2. У Windows відкрийте `DelusionUA.exe`. На Steam Deck перейдіть у режим робочого столу, відкрийте розпаковану теку в Dolphin і запустіть `DelusionUA`. Якщо потрібно, у властивостях файлу дозвольте виконання. Запускайте один інсталятор зі звичайними правами.
+3. Перевірте теку гри. Якщо потрібно, натисніть «Інша тека» та виберіть теку з `Dread Delusion.exe`. Натисніть «Встановити» й дочекайтеся підтвердження перевірки файлів. Якщо на Linux вікно не з’явилося, відкрийте термінал у розпакованій теці та виконайте `./DelusionUA --cli`.
 4. Запустіть гру через Steam. У налаштуваннях унизу праворуч увімкніть «Українська». Перезапустіть гру й перевірте вибір. Зніміть позначку, щоб повернути попередню мову.
 
-Збережіть інсталятор. Перед оновленням гри закрийте її та знову відкрийте інсталятор і підтвердьте видалення словом `remove`. Якщо перевірка повідомляє про помилку, збережіть резервну копію і журнал операції. Дивіться [оновлення й відновлення](#update-remove-or-recover).
+Збережіть інсталятор. Перед оновленням гри закрийте її та знову відкрийте інсталятор і виберіть «Видалити», потім «Так, видалити». Якщо перевірка повідомляє про помилку, збережіть резервну копію і журнал операції. Дивіться [оновлення й відновлення](#update-remove-or-recover).
 
 Що важливо в самому перекладі:
 
@@ -47,14 +47,16 @@ Use a short ASCII-only Steam library path. Spaces are fine. If the installer rej
 
 1. Close the game and let Steam finish syncing. Back up your game and saves. If you need the game path, browse local files in Steam and locate the folder containing `Dread Delusion.exe`.
 2. Check the archive SHA-256 against the checksum from the trusted provider. Extract the whole archive into a new folder outside the game. The installer contains the DLL, translation and font. Use a writable game filesystem that supports hard links. Run one installer at a time as your normal user.
-3. On Windows open `DelusionUA.exe`. On Steam Deck use Desktop Mode, open a terminal in the extracted folder and run `./DelusionUA`. Check the detected folder. Choose a number if multiple copies appear, or enter the full path if none appear. Type `m` to change folders. When the build is supported and the installer offers `install`, type `y`. Wait for `Installed: true` and `Verified.`. An empty Enter cancels.
+3. Open `DelusionUA.exe` on Windows. On Steam Deck use Desktop Mode and run `DelusionUA` from Dolphin. Allow execution in file properties if necessary. Check the detected folder or click «Інша тека» to select the folder containing `Dread Delusion.exe`. Click «Встановити» to install and wait for file verification.
 4. Start the game through Steam. Open Options and enable Ukrainian in the lower right. Check the menu, then restart and check that the choice persists. Turn the option off to return to your original language.
+
+The graphical dialogs are in Ukrainian. Windows uses native controls. Linux uses KDialog or Zenity when available in a graphical session. For text prompts, run `./DelusionUA --cli` in a terminal or `DelusionUA.exe --cli` on Windows. In text mode, `m` changes the folder, `y` confirms installation, update or recovery, `remove` confirms removal and an empty Enter cancels.
 
 The installer backs up Unity's plugin registration file and registers the bundled plugin. It does not need a mod loader, a separate font install, changes to Steam launch options or a development environment. Remove the mod before updating the game.
 
 ## Update, remove or recover
 
-Close the game first. Keep the original extracted package. Reopen the appropriate installer and check the folder and proposed action. Type `y` for an intended update or recovery, or `remove` to confirm removal. The installer checks the result automatically. For explicit commands use the syntax in [the command guide](#if-an-assistant-is-helping-you).
+Close the game first. Keep the original extracted package. Reopen the appropriate installer and check the folder and proposed action. Choose «Оновити» to update, «Відновити» for an interrupted operation or «Видалити» followed by «Так, видалити» to remove. The installer checks the result automatically. For explicit commands use the syntax in [the command guide](#if-an-assistant-is-helping-you).
 
 - For an update, run `status` from the new package. Compare the receipt and incoming package IDs. Matching IDs mean the plugin, translation and font are identical. If status succeeded and the IDs differ, run `update` and check both IDs now match. Your language choice should persist after restarting the game.
 - To uninstall, run `remove` with the installed package, then `status`. Expect the original registration and `Installed: false`. Removal also deletes this mod's language choice.

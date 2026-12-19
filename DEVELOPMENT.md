@@ -14,6 +14,12 @@ go run ./cmd/uatool check
 
 For changes to the plugin, installer or packaging, also follow the [build instructions](BUILDING.md#build). The tests use disposable fixtures. They do not prove in-game behavior.
 
+## Installer interfaces
+
+Both interfaces use the same inspection, transaction and verification code. Running without arguments opens Ukrainian dialogs on Windows and on Linux desktops with KDialog or Zenity. Use `--cli` for text prompts. Explicit commands and `verify` bypass the desktop code. Test cancellation, manual folder selection, an interrupted operation and removal confirmation after changes.
+
+The Windows test creates a Win32 dialog and posts a close event. Linux tests simulate dialog responses. Test actual rendering separately. The bundle tests build an installer with synthetic embedded data on each host and run its verification command. The real DLL and translation are packaged only for version changes in CI.
+
 ## What triggers a release
 
 The [workflow](.github/workflows/check.yml) runs checks on Linux and Windows for branch pushes and pull requests. Only a push to private `main` that changes the value of [VERSION](VERSION) between the previous and final commits builds release archives. A merge counts as a push. Editing the changelog alone, pushing a tag or reverting a version change within the same push does not release anything.
