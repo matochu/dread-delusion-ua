@@ -19,16 +19,21 @@ import (
 )
 
 const (
-	data       = "Dread Delusion_Data/"
-	plugins    = data + "Plugins/x86_64/"
-	manager    = data + "globalgamemanagers"
-	backup     = data + "DelusionUA.original"
-	receipt    = data + "DelusionUA.install"
-	journal    = data + "DelusionUA.pending"
-	choice     = plugins + "DelusionUA.choice"
+	data    = "Dread Delusion_Data/"
+	plugins = data + "Plugins/x86_64/"
+	manager = data + "globalgamemanagers"
+	backup  = data + "DelusionUA.original"
+	receipt = data + "DelusionUA.install"
+	journal = data + "DelusionUA.pending"
+	choice  = plugins + "DelusionUA.choice"
+	plugin  = "DelusionLanguageProbe"
+)
+
+// The supported game build. Tests replace these values with a synthetic one.
+var (
 	stock      = "943fba3f2b88893d44355063b801f17a366244985486549cb893917e41aa0835"
 	registered = "e0ec1b0aa4ebf630ce543ec63d9c15a94eb0972f6492370e16d0088b5a55ec9f"
-	plugin     = "DelusionLanguageProbe"
+	register   = registerPlugin
 )
 
 var game = map[string]string{
@@ -53,7 +58,7 @@ func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
 // The exact stock digest pins all offsets. Object 11 grows by 28 bytes,
 // consuming four alignment bytes before object 12. Verify against the
 // independently serialized reference before writing anything.
-func register(src []byte) ([]byte, error) {
+func registerPlugin(src []byte) ([]byte, error) {
 	if digest(src) != stock {
 		return nil, errors.New("unsupported or modified Unity settings")
 	}
