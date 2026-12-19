@@ -983,9 +983,28 @@ static bool setupSelector(void* settings, bool initial = false) {
     void* error = nullptr;
     api.invoke(ctor, fresh, nullptr, &error);
     if (error) return false;
-    void* args[] = {source, parent, &off};
-    auto slot = fontCall(api.method(fonts.object, "Internal_CloneSingleWithParent", 3), nullptr, args);
-    if (!slot || slot == source || property(slot, "get_parent") != parent ||
+    auto destroy = api.method(fonts.object, "Destroy", 1);
+    if (!destroy) return atlasError("no-clone-cleanup");
+    auto original = property(source, "get_gameObject");
+    if (!original) return atlasError("slot-object-error");
+    void* args[] = {original, parent, &off};
+    auto object = fontCall(api.method(fonts.object, "Internal_CloneSingleWithParent", 3), nullptr, args);
+    if (!object || object == original) return atlasError("slot-clone-error");
+    struct PendingSlot {
+        void* object;
+        const void* destroy;
+        ~PendingSlot() {
+            if (!object) return;
+            bool inactive = false;
+            writeProperty(object, "SetActive", &inactive);
+            void* args[] = {object};
+            if (!execute(destroy, nullptr, args))
+                OutputDebugStringW(L"DelusionUA: selector cleanup failed.");
+        }
+    } pending{object, destroy};
+    if (!writeProperty(object, "SetActive", &off)) return atlasError("slot-inactive-error");
+    auto slot = property(object, "get_transform");
+    if (!slot || property(slot, "get_parent") != parent ||
         !writeProperty(slot, "set_name", api.string("DelusionUA")) ||
         child(parent, "DelusionUA") != slot) return atlasError("slot-clone-error");
     auto copy = component(slot, toggleType);
@@ -1000,11 +1019,44 @@ static bool setupSelector(void* settings, bool initial = false) {
     auto label = component(child(slot, "Text-Res"), uiText);
     if (!label || !writeProperty(label, "set_text", api.string(u8"Українська")))
         return atlasError("slot-label-error");
+    bool activate = true;
+    if (!writeProperty(pending.object, "SetActive", &activate)) return atlasError("slot-activation-error");
+    pending.object = nullptr;
     selection.makeString = utf16;
     return record("selector-ready");
 }
+static bool failed;
+template<class Restore, class Save, class Notify>
+static bool recoverSelector(Restore restore, Save save, Notify notify) {
+    failed = true;
+    bool restored = !selection.enabled || restore();
+    bool saved = restored && !selection.enabled && save();
+    bool shown = notify();
+    OutputDebugStringW(L"DelusionUA: selector error. Verify package and restart.");
+    if (!saved || !shown || selection.blocked) {
+        selection.blocked = true;
+        return false;
+    }
+    return true;
+}
+static bool recoverActiveChoice() {
+    void *settings = nullptr, *texts = nullptr;
+    api.readStatic(settingsField, &settings);
+    api.readStatic(textField, &texts);
+    return recoverSelector([&] { return texts && selectWorld(texts, false); }, [] {
+        bool off = false, saved = true;
+        return preference(off, true) && preference(saved, false) && !saved;
+    }, [&] {
+        auto row = componentField(settings, "languageParent");
+        auto grid = property(property(row, "get_transform"), "get_parent");
+        auto slot = child(child(grid, "CameraMotion"), "DelusionUA");
+        auto copy = component(slot, toggleType);
+        auto label = component(child(slot, "Text-Res"), uiText);
+        bool reset = writeProperty(copy, "SetIsOnWithoutNotify", &selection.enabled);
+        return writeProperty(label, "set_text", api.string(u8"Помилка UA")) && reset;
+    });
+}
 static bool pollSelector() {
-    static bool failed;
     void *settings = nullptr, *texts = nullptr;
     api.readStatic(settingsField, &settings);
     api.readStatic(textField, &texts);
@@ -1831,7 +1883,7 @@ static bool sample() {
         return true;
     }
     if (uk && (!selectWorld(texts, true) || !worldTick(texts, false))) {
-        if (selection.enabled && !selectWorld(texts, false)) selection.blocked = true;
+        if (!recoverActiveChoice()) selection.blocked = true;
         record("selector-init-error");
         OutputDebugStringW(L"DelusionUA: saved choice failed. Check installation.");
         if (selection.blocked) return true;
@@ -1864,7 +1916,11 @@ static void tick(void*, U32, U64 id, U32) {
     if (!timer || timer != id || busy) return;
     busy = true;
     if (selectorLive) {
-        if (GetCurrentThreadId() != owner || !api.current() || !pollSelector()) {
+        bool attached = GetCurrentThreadId() == owner && api.current();
+        bool ok = attached && pollSelector();
+        if (!ok && attached && selection.enabled && !selection.blocked)
+            ok = recoverActiveChoice();
+        if (!ok) {
             cancelTimer();
             record("selector-error");
         }

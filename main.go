@@ -41,6 +41,12 @@ var names = []string{plugin + ".dll", "DelusionMenu.tsv", "AlagardUA.ttf"}
 var paths = []string{backup, plugins + names[0], plugins + names[1], plugins + names[2], choice, receipt, manager}
 var packageID string // Set at link time. No unverified install from a developer build.
 
+// Only these reviewed predecessors can be upgraded into the linked package.
+var predecessors = map[string]bool{
+	"08516e64a625a657a1c58333a40324eae7d7a67be397f9d4cba16c593ec841fe": true,
+	"6d7c428b447979185b9c4f920d9e56fdcbd765cbccaa9683d73c4352baf0fc07": true,
+}
+
 func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
 
 // The exact stock digest pins all offsets. Object 11 grows by 28 bytes,
@@ -207,6 +213,12 @@ func plan(before image, action string, payload image, id string) (image, error) 
 	installed, err := validate(before)
 	if err != nil {
 		return nil, err
+	}
+	if installed {
+		prior := digest(before[receipt])
+		if prior != id && (action != "update" || !predecessors[prior]) {
+			return nil, errors.New("unverified installed version, use its matching installer")
+		}
 	}
 	after := image{}
 	for _, p := range paths {
@@ -378,6 +390,36 @@ func apply(r *os.Root, tx transaction, rollback bool, hook func(int) error) erro
 	return nil
 }
 
+func transition(tx transaction, id string) (string, error) {
+	old, err := validate(tx.Before)
+	if err != nil {
+		return "", err
+	}
+	next, err := validate(tx.After)
+	if err != nil {
+		return "", err
+	}
+	action := "install"
+	if old && next {
+		action = "update"
+	} else if old {
+		action = "remove"
+	}
+	if (!old && !next) || same(tx.Before[receipt], tx.After[receipt]) {
+		return "", errors.New("invalid journal transition")
+	}
+	expected, err := plan(tx.Before, action, tx.After, id)
+	if err != nil {
+		return "", err
+	}
+	for _, path := range paths {
+		if !same(expected[path], tx.After[path]) {
+			return "", errors.New("journal does not match package operation")
+		}
+	}
+	return action, nil
+}
+
 func change(r *os.Root, action string, payload image, id string, hook func(int) error) error {
 	for _, d := range []string{"Dread Delusion_Data", data + "Plugins", data + "Plugins/x86_64"} {
 		info, err := r.Lstat(d)
@@ -398,8 +440,10 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 		if err := json.Unmarshal(raw, &tx); err != nil {
 			return err
 		}
+		rollback := true
 		if tx.Detached {
-			if !detached(tx.Before, id) || !same(tx.Before[manager], tx.After[manager]) {
+			if len(tx.Before) != len(paths) || len(tx.After) != 1 ||
+				!detached(tx.Before, id) || !same(tx.Before[manager], tx.After[manager]) {
 				return errors.New("unverified cleanup journal")
 			}
 			for _, p := range paths {
@@ -408,17 +452,18 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 				}
 			}
 		} else {
-			if _, err := validate(tx.Before); err != nil {
+			op, err := transition(tx, id)
+			if err != nil {
 				return err
 			}
-			if _, err := validate(tx.After); err != nil {
-				return err
-			}
-			if digest(tx.Before[manager]) == registered && checkBuild(r) != nil {
-				return errors.New("changed build: recovery would enable an unverified plugin, keep backup")
+			if op != "install" && checkBuild(r) != nil {
+				if op != "remove" {
+					return errors.New("game changed during upgrade, keep the journal and backup and request help")
+				}
+				rollback = false // Finish verified removal without reactivating the plugin.
 			}
 		}
-		if err := apply(r, tx, true, nil); err != nil {
+		if err := apply(r, tx, rollback, nil); err != nil {
 			return err
 		}
 		return r.Remove(journal)
@@ -495,6 +540,9 @@ func run(action, dir string) error {
 			return errors.New("registration replaced, matching leftover files: run remove with this package")
 		}
 		ok, err := validate(img)
+		if err == nil && ok && digest(img[receipt]) != packageID && !predecessors[digest(img[receipt])] {
+			return errors.New("unrecognized installed package")
+		}
 		if err == nil {
 			fmt.Println("Installed:", ok)
 		}

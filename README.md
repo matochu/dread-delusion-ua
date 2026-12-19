@@ -1,6 +1,6 @@
 # Dread Delusion Ukrainian localization
 
-Private test package for Steam build 25907859, Windows x64 or Steam Deck. Do not redistribute. An earlier version passed a Steam Deck pointer test, restart and removal. This revision still needs in-game tests on both platforms. Controller input, other resolutions and full translation coverage are unverified. See [NOTICES.txt](NOTICES.txt) for credits.
+Private test package for Steam build 25907859, Windows x64 or Steam Deck. Do not redistribute. The previous package passed pointer switching, restart and removal on Steam Deck at 1280 × 800. Check the test report for this package’s exact checksum. Native Windows testing is pending. Controller input, other resolutions and full translation coverage are unverified. See [NOTICES.txt](NOTICES.txt) for credits.
 
 ## Quick install
 
@@ -21,7 +21,7 @@ Close the game first. Use the same prompts and game folder as above. Keep the or
 
 - For an update, run `status` from the new package. Compare the receipt and incoming package IDs. Matching IDs mean the plugin, translation and font are identical. Otherwise run `update` and check both IDs now match. Your language choice should persist after restarting the game.
 - To uninstall, run `remove` with the installed package, then `status`. Expect the original registration and `Installed: false`. Removal also deletes this mod's language choice.
-- If interrupted, use `status`. When a pending operation is reported, run `recover` with the same package and check again. It rolls back the operation. Temporary files reported without a pending operation are left alone. Retry only from a verified state.
+- If interrupted, use `status`. When a pending operation is reported, run `recover` with the same package and check again. It normally rolls back the operation. If the game changed during removal, recovery completes verified removal instead. If an upgrade was interrupted and Steam changed the game, keep the game closed, preserve the journal and backup and request help. Never delete a pending journal manually. Temporary files reported without a pending operation are left alone. Retry only from a verified state.
 - If Steam changed the build, keep the game closed. Use the matching installer to remove verified files even if Steam has restored the original registration. Status can still report an unsupported build after removal. If the registration is unfamiliar or files are modified, keep the backup and ask for help. Never force a restore.
 - If the selector shows an error, exit without saving, verify the installation and report the game build and error.
 
@@ -55,7 +55,7 @@ Replace only the action word in the command above. Require exit code 0 and `Veri
 | `install` | Absent and installation requested | Installed, Ukrainian initially off |
 | `update` | Installed and update requested, using the new package | Installed, existing choice retained |
 | `remove` | Installed and removal requested | Absent, original registration restored, local language choice removed |
-| `recover` | Only for a known interrupted operation, with player approval | Previous state restored, check status again |
+| `recover` | Only for a known interrupted operation, with player approval | Check status for rollback or completed removal after a game update |
 
 If already in the requested state, leave it alone. On a version mismatch, modified files, missing backup, pending operation or other error, stop and show the exact message. Keep the backup and pending files. Never force a replacement or restore files from another build.
 
