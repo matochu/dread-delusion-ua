@@ -17,7 +17,18 @@ go vet ./...
 go test ./...
 ```
 
-These tests check the shape of the translation table, the archives and parts of the installer. They do not start the game.
+These tests check the translation table, the archives and parts of the installer. They do not start the game.
+
+## Translation tools
+
+```sh
+go run ./cmd/uatool check
+go run ./cmd/uatool find care44 2
+```
+
+`check` reports lost markup and placeholders, Russian letters, Latin letters inside Ukrainian words and characters the font lacks. `find` shows rows by key or by a part of the text, here with two rows on each side.
+
+`content/markup.tsv` records the markup each row must have. After a reviewed change of markup, update it with `go run ./cmd/uatool baseline` and check the difference in Git.
 
 ## Build
 
