@@ -497,6 +497,9 @@ func change(r *os.Root, action string, payload image, id string, hook func(int) 
 		return err
 	}
 	if err := apply(r, tx, false, hook); err != nil {
+		if digest(tx.Before[manager]) == registered && checkBuild(r) != nil {
+			return fmt.Errorf("%w, game build changed, journal retained for recovery", err)
+		}
 		if back := apply(r, tx, true, nil); back != nil {
 			return fmt.Errorf("%w, recovery required: %v", err, back)
 		}

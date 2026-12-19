@@ -920,6 +920,7 @@ static bool selectorLive;
 static bool testFifth(void* texts);
 static bool selectWorld(void*, bool);
 static bool worldTick(void*, bool);
+static bool restoreBaseIndex();
 static Selection selection;
 static void (*assignObject)(void*, void*, void*);
 static Class* toggleType;
@@ -985,26 +986,23 @@ static bool setupSelector(void* settings, bool initial = false) {
     if (error) return false;
     auto destroy = api.method(fonts.object, "Destroy", 1);
     if (!destroy) return atlasError("no-clone-cleanup");
-    auto original = property(source, "get_gameObject");
-    if (!original) return atlasError("slot-object-error");
-    void* args[] = {original, parent, &off};
-    auto object = fontCall(api.method(fonts.object, "Internal_CloneSingleWithParent", 3), nullptr, args);
-    if (!object || object == original) return atlasError("slot-clone-error");
+    void* args[] = {source, parent, &off};
+    auto slot = fontCall(api.method(fonts.object, "Internal_CloneSingleWithParent", 3), nullptr, args);
+    if (!slot || slot == source) return atlasError("slot-clone-error");
     struct PendingSlot {
-        void* object;
+        void* slot;
         const void* destroy;
         ~PendingSlot() {
-            if (!object) return;
+            if (!slot) return;
+            auto object = property(slot, "get_gameObject");
             bool inactive = false;
             writeProperty(object, "SetActive", &inactive);
             void* args[] = {object};
             if (!execute(destroy, nullptr, args))
                 OutputDebugStringW(L"DelusionUA: selector cleanup failed.");
         }
-    } pending{object, destroy};
-    if (!writeProperty(object, "SetActive", &off)) return atlasError("slot-inactive-error");
-    auto slot = property(object, "get_transform");
-    if (!slot || property(slot, "get_parent") != parent ||
+    } pending{slot, destroy};
+    if (property(slot, "get_parent") != parent ||
         !writeProperty(slot, "set_name", api.string("DelusionUA")) ||
         child(parent, "DelusionUA") != slot) return atlasError("slot-clone-error");
     auto copy = component(slot, toggleType);
@@ -1019,9 +1017,9 @@ static bool setupSelector(void* settings, bool initial = false) {
     auto label = component(child(slot, "Text-Res"), uiText);
     if (!label || !writeProperty(label, "set_text", api.string(u8"Українська")))
         return atlasError("slot-label-error");
-    bool activate = true;
-    if (!writeProperty(pending.object, "SetActive", &activate)) return atlasError("slot-activation-error");
-    pending.object = nullptr;
+    if (property(slot, "get_parent") != parent || componentField(model, "onValueChanged") != old)
+        return atlasError("slot-binding-error");
+    pending.slot = nullptr;
     selection.makeString = utf16;
     return record("selector-ready");
 }
@@ -1039,10 +1037,17 @@ static bool recoverSelector(Restore restore, Save save, Notify notify) {
     }
     return true;
 }
+static bool recoveryPending;
 static bool recoverActiveChoice() {
     void *settings = nullptr, *texts = nullptr;
     api.readStatic(settingsField, &settings);
     api.readStatic(textField, &texts);
+    if (selection.enabled && (!restoreBaseIndex() || !texts)) {
+        if (!recoveryPending) OutputDebugStringW(L"DelusionUA: waiting for language context.");
+        recoveryPending = true;
+        return true;
+    }
+    recoveryPending = false;
     return recoverSelector([&] { return texts && selectWorld(texts, false); }, [] {
         bool off = false, saved = true;
         return preference(off, true) && preference(saved, false) && !saved;
@@ -1702,14 +1707,14 @@ static bool stockCheck(void* texts, bool capture) {
     return selection.enabled ? record("stock-four-ok") : record("stock-all-ok");
 }
 }
-static bool worldTick(void* texts, bool visible) {
+static bool setWorldIndex(bool visible) {
     using namespace full;
     void* settings = nullptr;
     api.readStatic(settingsField, &settings);
     auto data = read(settings, "settings");
     auto field = data ? api.field(api.type(data), "currentLanguage") : nullptr;
     int index = -1, desired = visible ? baseLanguage : targetIndex;
-    if (!field || !texts) return false;
+    if (!field || !setInteger) return false;
     api.read(data, field, &index);
     if (index != baseLanguage && index != targetIndex) return atlasError("unexpected-language");
     if (index != desired) {
@@ -1718,7 +1723,14 @@ static bool worldTick(void* texts, bool visible) {
         if (index != desired) return false;
         measure("world-index", index);
     }
+    return true;
+}
+static bool restoreBaseIndex() { return setWorldIndex(true); }
+static bool worldTick(void* texts, bool visible) {
+    using namespace full;
+    if (!setWorldIndex(visible || !texts) || !texts) return false;
     if (visible) return true;
+    int desired = targetIndex;
     auto db = singleton(itemType);
     if (!db) return false;
     auto a = get(read(db, "itemNameLocalizations"), &desired);
@@ -1917,9 +1929,13 @@ static void tick(void*, U32, U64 id, U32) {
     busy = true;
     if (selectorLive) {
         bool attached = GetCurrentThreadId() == owner && api.current();
-        bool ok = attached && pollSelector();
-        if (!ok && attached && selection.enabled && !selection.blocked)
-            ok = recoverActiveChoice();
+        if (!attached) {
+            if (selection.enabled) recoveryPending = true;
+            busy = false;
+            return;
+        }
+        bool ok = recoveryPending ? recoverActiveChoice() : pollSelector();
+        if (!ok && selection.enabled && !selection.blocked) ok = recoverActiveChoice();
         if (!ok) {
             cancelTimer();
             record("selector-error");
