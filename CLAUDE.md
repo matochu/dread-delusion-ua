@@ -15,7 +15,7 @@ Do not configure remotes, push, publish, send messages or upload builds without 
 - Support only Steam build 25907859. Preserve the hash checks of the game files in [main.go](main.go). Stop on an unknown build.
 - Keep Ukrainian optional and independent of the four original languages. Preserve the option in the bottom right, the saved choice, the original layout and automatic font fitting.
 - Do not add a mod loader, change Steam settings or require a system font. Keep the bundled font and its notices together.
-- `native/plugin.cpp` is generated. A change made only here is lost at the next export.
+- [native/plugin.cpp](native/plugin.cpp) lists the parts of the plugin. Edit them here: this is their source. The plugin has no C runtime and one thread. Never keep a managed pointer between timer callbacks.
 
 ## Never commit
 
