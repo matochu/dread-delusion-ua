@@ -23,3 +23,40 @@ jobs:
       - run: go vet ./...
       - run: go test ./...
       - run: go run ./cmd/uatool check
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Compile the Windows plugin and build both installers
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v lld-link >/dev/null; then
+            host=$(rustc -vV | awk '/^host:/ {print $2}')
+            export LLD="$(rustc --print sysroot)/lib/rustlib/$host/bin/rust-lld"
+            test -x "$LLD"
+          fi
+          go run ./cmd/bundle
+      - name: Verify the two archives and compare their payloads
+        working-directory: dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS.txt
+          unzip -q DelusionUA-*-Windows-x64.zip -d windows
+          mkdir deck
+          tar -xzf DelusionUA-*-SteamDeck-x64.tar.gz -C deck
+          test -s windows/DelusionUA.exe
+          test -x deck/DelusionUA
+          test -s deck/payload/DelusionLanguageProbe.dll
+          diff -r windows/payload deck/payload
+          cmp windows/README.md deck/README.md
+          cmp windows/NOTICES.txt deck/NOTICES.txt
