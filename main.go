@@ -28,6 +28,8 @@ const (
 	journal = data + "DelusionUA.pending"
 	choice  = plugins + "DelusionUA.choice"
 	plugin  = "DelusionLanguageProbe"
+
+	executable = "Dread Delusion.exe"
 )
 
 // The supported game build. Tests replace these values with a synthetic one.
@@ -636,7 +638,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Usage: DelusionUA status|install|update|remove|recover GAME_FOLDER")
 		os.Exit(2)
 	}
-	if err := run(args[0], args[1]); err != nil {
+	if err := run(args[0], gameFolder(args[1])); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

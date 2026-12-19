@@ -31,6 +31,21 @@ func TestSteamLibraries(t *testing.T) {
 		selectGame(nil, func(string) string { return root }) != root {
 		t.Fatal("folder selection")
 	}
+	// Steam on the Deck keeps the game one level deeper.
+	common := filepath.Join(card, "steamapps/common")
+	deep := filepath.Join(common, "Dread Delusion/windows_content")
+	must(t, os.Remove(filepath.Join(common, "Dread Delusion/Dread Delusion.exe")))
+	write(filepath.Join(deep, executable), "fixture")
+	real, err := filepath.EvalSymlinks(deep)
+	must(t, err)
+	if dirs := discover([]string{root}); len(dirs) != 2 || dirs[1] != real {
+		t.Fatal(dirs)
+	}
+	for _, selected := range []string{common, filepath.Dir(deep), deep} {
+		if gameFolder(selected) != deep {
+			t.Fatal("the game is not found from", selected)
+		}
+	}
 	for _, bad := range []string{manifest + "{", strings.Replace(manifest, "1574240", "7", 1), strings.Replace(manifest, "Dread Delusion", "../common/Dread Delusion", 1)} {
 		write(filepath.Join(card, acf), bad)
 		if len(discover([]string{root})) != 1 {

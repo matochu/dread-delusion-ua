@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The installer finds the game on Steam Deck, where Steam keeps it in `windows_content`. The folder above it can be selected too.
+
 ## 0.1.1
 
 Private test build for Steam build 25907859.

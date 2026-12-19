@@ -91,6 +91,23 @@ func localRoot(path string) bool {
 	return filepath.IsAbs(path) && !strings.HasPrefix(filepath.ToSlash(path), "//")
 }
 
+func hasGame(dir string) bool {
+	info, err := os.Stat(filepath.Join(dir, executable))
+	return err == nil && info.Mode().IsRegular()
+}
+
+// Steam keeps the Windows files in windows_content. Accept the folder around
+// them, so a player can also select the one Steam shows or the library itself.
+func gameFolder(dir string) string {
+	const steam, content = "Dread Delusion", "windows_content"
+	for _, inner := range []string{"", content, steam, filepath.Join(steam, content)} {
+		if path := filepath.Join(dir, inner); hasGame(path) {
+			return path
+		}
+	}
+	return dir
+}
+
 func discover(roots []string) []string {
 	var libraries, games []string
 	for _, root := range roots {
@@ -114,7 +131,7 @@ func discover(roots []string) []string {
 		if len(ids) != 1 || ids[0] != "1574240" || len(dirs) != 1 || !filepath.IsLocal(dirs[0]) || dirs[0] == "." || strings.ContainsAny(dirs[0], "/\\:") {
 			continue
 		}
-		dir, err := filepath.EvalSymlinks(filepath.Join(apps, "common", dirs[0]))
+		dir, err := filepath.EvalSymlinks(gameFolder(filepath.Join(apps, "common", dirs[0])))
 		if err != nil || !localRoot(dir) {
 			continue
 		}
@@ -122,7 +139,7 @@ func discover(roots []string) []string {
 		if runtime.GOOS == "windows" {
 			key = strings.ToLower(key)
 		}
-		if info, err := os.Stat(filepath.Join(dir, "Dread Delusion.exe")); err == nil && info.Mode().IsRegular() && !seen[key] {
+		if hasGame(dir) && !seen[key] {
 			games = append(games, dir)
 			seen[key] = true
 		}
@@ -142,7 +159,7 @@ func selectGame(games []string, ask func(string) string) string {
 		return games[n-1]
 	}
 	if filepath.IsAbs(answer) {
-		return answer
+		return gameFolder(answer)
 	}
 	return ""
 }

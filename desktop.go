@@ -49,7 +49,7 @@ func graphical(ui desktop, games []string, scan func(string) (string, error), ex
 			if err != nil || path == "" {
 				return err
 			}
-			dir = path
+			dir = gameFolder(path)
 		}
 		action, issue := scan(dir)
 		op, ok := operations[action]
