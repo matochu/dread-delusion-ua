@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+Private test build for Steam build 25907859. The plugin changed, the translation and the font did not.
+
+- Ukrainian no longer switches off with «Помилка UA» when a long session shows very many interface labels.
+- Before an installation the installer says which files it adds and changes.
+- When another mod changed the game, the installer says so and leaves everything as it is.
+
 ## 0.1.2
 
 Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.1.
