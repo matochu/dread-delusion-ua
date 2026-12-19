@@ -62,19 +62,26 @@ func background(cmd *exec.Cmd) func() {
 func (ui linuxUI) rich(d dialog) string {
 	var b strings.Builder
 	if !ui.kde {
-		fmt.Fprintf(&b, "<big><b>%s</b></big>\n\n%s", html.EscapeString(d.title), html.EscapeString(d.text))
-		for _, line := range d.notes() {
-			fmt.Fprintf(&b, "\n\n<small>%s</small>", html.EscapeString(line))
+		fmt.Fprintf(&b, "<big><b>%s</b></big>", html.EscapeString(d.title))
+		if d.folder != "" {
+			fmt.Fprintf(&b, "\n<small><span alpha=\"65%%\">%s</span></small>", html.EscapeString(d.place()))
+		}
+		fmt.Fprintf(&b, "\n\n%s", html.EscapeString(d.text))
+		if d.problem != nil {
+			fmt.Fprintf(&b, "\n\n<small><span alpha=\"65%%\">%s: %s</span></small>", technical, html.EscapeString(d.reason()))
 		}
 		return b.String()
 	}
 	// KDialog has no width option. The table keeps all windows alike.
-	fmt.Fprintf(&b, `<html><table width="460"><tr><td><h3>%s</h3>`, html.EscapeString(d.title))
+	fmt.Fprintf(&b, `<html><table width="460"><tr><td><h3 style="margin-bottom:2px">%s</h3>`, html.EscapeString(d.title))
+	if d.folder != "" {
+		fmt.Fprintf(&b, `<p style="margin-top:0"><small><font color="gray">%s</font></small></p>`, html.EscapeString(d.place()))
+	}
 	for _, part := range strings.Split(d.text, "\n\n") {
 		fmt.Fprintf(&b, "<p>%s</p>", html.EscapeString(part))
 	}
-	for _, line := range d.notes() {
-		fmt.Fprintf(&b, "<p><small>%s</small></p>", html.EscapeString(line))
+	if d.problem != nil {
+		fmt.Fprintf(&b, `<p><small><font color="gray">%s: %s</font></small></p>`, technical, html.EscapeString(d.reason()))
 	}
 	// KDialog turns a backslash with a letter into a control character.
 	return strings.ReplaceAll(b.String()+"</td></tr></table></html>", `\`, "&#92;")

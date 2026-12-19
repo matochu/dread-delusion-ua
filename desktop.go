@@ -19,26 +19,28 @@ import (
 // answer. KDialog always uses the first, so it must not be a removal either.
 type dialog struct {
 	title, text                 string
-	folder                      string // Shown small, with a short home folder.
-	problem                     error  // The technical reason, shown small.
+	folder                      string
+	problem                     error
 	primary, secondary, dismiss string
 	warning, closing            bool
 }
 
-// notes returns the small lines below the text.
-func (d dialog) notes() []string {
-	var lines []string
-	if d.folder != "" {
-		path := d.folder
-		if home, err := os.UserHomeDir(); err == nil && runtime.GOOS != "windows" && strings.HasPrefix(path, home+"/") {
-			path = "~" + path[len(home):]
-		}
-		lines = append(lines, "Тека: "+path)
+// place returns the folder with a short home folder. It belongs right below the
+// title, because it tells which game the dialog is about.
+func (d dialog) place() string {
+	home, err := os.UserHomeDir()
+	if err == nil && runtime.GOOS != "windows" && strings.HasPrefix(d.folder, home+"/") {
+		return "~" + d.folder[len(home):]
 	}
-	if d.problem != nil {
-		lines = append(lines, "Подробиці: "+d.problem.Error())
+	return d.folder
+}
+
+// reason returns the technical reason, which most players can ignore.
+func (d dialog) reason() string {
+	if d.problem == nil {
+		return ""
 	}
-	return lines
+	return d.problem.Error()
 }
 
 // No UI writes game files directly.
@@ -59,6 +61,7 @@ const (
 	cancel    = "Скасувати"
 	shut      = "Закрити"
 	choose    = "Вибрати теку"
+	technical = "Подробиці"
 	closeGame = "Спершу закрийте гру й дочекайтеся синхронізації Steam."
 	adds      = "Інсталятор додасть у теку гри файли локалізації та змінить один файл гри, globalgamemanagers. Його копія збережеться для видалення. Збереження гри лишаться як є."
 	replaces  = "Інсталятор замінить лише файли локалізації. Вибір мови та збереження гри лишаться як є."

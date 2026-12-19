@@ -47,6 +47,10 @@ func TestDesktopText(t *testing.T) {
 				t.Fatalf("no %q in %s", want, text)
 			}
 		}
+		// The folder says which game it is, so it comes before the text.
+		if title, folder, body, reason := strings.Index(text, "A &amp; B"), strings.Index(text, "~/"), strings.Index(text, "one"), strings.Index(text, "bad"); !(title < folder && folder < body && body < reason) {
+			t.Fatal("wrong order", text)
+		}
 		if kde && strings.Contains(text, `\`) {
 			t.Fatal("KDialog would change", text)
 		}

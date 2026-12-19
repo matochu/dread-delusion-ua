@@ -159,9 +159,17 @@ func (ui windowsUI) taskDialog(d dialog, moving bool) (int, error) {
 		}
 	}
 	const none, zero = uint64(0), uint32(0)
-	put(uint32(160), none, none, flags, zero, text(caption()), icon, text(d.title), text(d.text),
+	// The reason stays folded until the player opens it.
+	content, show, hide := d.text, "", ""
+	if d.folder != "" {
+		content = d.place() + "\n\n" + content
+	}
+	if d.problem != nil {
+		show, hide = technical, "Сховати подробиці"
+	}
+	put(uint32(160), none, none, flags, zero, text(caption()), icon, text(d.title), text(content),
 		count, uint64(uintptr(unsafe.Pointer(&buttons[0]))), standard, zero, none, zero,
-		none, none, none, none, none, text(strings.Join(d.notes(), "\n")), uint64(hook), none, uint32(300))
+		none, text(d.reason()), text(hide), text(show), none, none, uint64(hook), none, uint32(300))
 	defer ui.activate()()
 	var pressed int32
 	result, _, _ := common.NewProc("TaskDialogIndirect").Call(uintptr(unsafe.Pointer(&config[0])), uintptr(unsafe.Pointer(&pressed)), 0, 0)

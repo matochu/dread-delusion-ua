@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The dialogs show the game folder right below the heading. On Windows the technical reason of a problem is folded under «Подробиці».
+
 ## 0.1.3
 
 Private test build for Steam build 25907859. The plugin changed, the translation and the font did not.
