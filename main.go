@@ -45,6 +45,7 @@ var game = map[string]string{
 var names = []string{plugin + ".dll", "DelusionMenu.tsv", "AlagardUA.ttf"}
 var paths = []string{backup, plugins + names[0], plugins + names[1], plugins + names[2], choice, receipt, manager}
 var packageID string // Set at link time. No unverified install from a developer build.
+var version = "development"
 
 // Only these reviewed predecessors can be upgraded into the linked package.
 var predecessors = map[string]bool{
@@ -530,6 +531,7 @@ func run(action, dir string) error {
 		return buildErr
 	}
 	if action == "status" {
+		fmt.Println("Installer version:", version)
 		fmt.Println("Build supported:", buildErr == nil)
 		fmt.Println("Incoming package:", packageID)
 		if err := reportStages(r); err != nil {

@@ -42,9 +42,16 @@ With `rust-lld`, use its full path:
 LLD=/path/to/rust-lld go run ./cmd/bundle
 ```
 
-The archives and `SHA256SUMS.txt` appear in `dist`. The command stops if `dist` already exists. Move the old folder away first.
+The archives and `SHA256SUMS.txt` appear in `dist`. The archive names hold the version. The command stops if `dist` already exists. Move the old folder away first.
 
 To check that a build is reproducible, build again in a second clean clone with the same tools and compare both `SHA256SUMS.txt` files.
+
+## Prepare a version
+
+1. Set the new number in `VERSION` and describe the changes in a section of `CHANGELOG.md` with the same number. The build stops without it.
+2. Add the package ID of the previous published version to `predecessors` in `main.go`. Without it players cannot update. The build prints the ID of each new package.
+3. Test, build twice from clean clones and compare the checksums.
+4. Check installing, updating and removing in the game before publishing.
 
 ## Supported game
 

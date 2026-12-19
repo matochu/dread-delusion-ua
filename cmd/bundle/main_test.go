@@ -29,6 +29,25 @@ func TestTable(t *testing.T) {
 	}
 }
 
+func TestRelease(t *testing.T) {
+	v, err := release(file("../../VERSION"), file("../../CHANGELOG.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if archiveName(v, "windows") == archiveName(v, "linux") || !strings.Contains(archiveName(v, "linux"), v) {
+		t.Fatal("archive names")
+	}
+	log := []byte("# Changelog\n\n## 1.2.3\n")
+	if v, err := release([]byte("1.2.3\n"), log); err != nil || v != "1.2.3" {
+		t.Fatal(v, err)
+	}
+	for _, bad := range []string{"", "1.2\n", "v1.2.3\n", "1.2.3 x\n", "01.2.3\n", "1.2.4\n"} {
+		if _, err := release([]byte(bad), log); err == nil {
+			t.Errorf("accepted %q", bad)
+		}
+	}
+}
+
 func TestArchives(t *testing.T) {
 	list := []entry{{"installer", []byte("binary"), 0755}, {"payload/data", []byte("data"), 0644}}
 	for _, win := range []bool{false, true} {

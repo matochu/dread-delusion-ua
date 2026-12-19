@@ -1,4 +1,4 @@
-// Build offline desktop packages from the private source tree.
+// Builds the offline packages for Windows and Steam Deck.
 package main
 
 import (
@@ -70,6 +70,25 @@ func validate(b []byte) error {
 	return nil
 }
 
+// release returns the version and requires its section in the changelog.
+func release(version, changelog []byte) (string, error) {
+	v := strings.TrimSuffix(string(version), "\n")
+	if !regexp.MustCompile(`^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`).MatchString(v) {
+		return "", fmt.Errorf("VERSION must hold a number such as 0.1.0")
+	}
+	if !strings.Contains(string(changelog), "\n## "+v+"\n") {
+		return "", fmt.Errorf("CHANGELOG.md has no section for %s", v)
+	}
+	return v, nil
+}
+
+func archiveName(version, platform string) string {
+	if platform == "windows" {
+		return "DelusionUA-" + version + "-Windows-x64.zip"
+	}
+	return "DelusionUA-" + version + "-SteamDeck-x64.tar.gz"
+}
+
 type entry struct {
 	path string
 	b    []byte
@@ -105,9 +124,15 @@ func pack(windows bool, list []entry) []byte {
 
 func main() {
 	if len(os.Args) != 1 {
-		fmt.Println("go run ./cmd/bundle (requires prepared private sources, clang++ and LLD)")
+		fmt.Println("go run ./cmd/bundle (requires clang++ and LLD, see BUILDING.md)")
 		return
 	}
+	if _, err := os.Lstat("dist"); !os.IsNotExist(err) {
+		fmt.Fprintln(os.Stderr, "dist already exists, move it away first")
+		os.Exit(1)
+	}
+	version, err := release(file("VERSION"), file("CHANGELOG.md"))
+	must(err)
 	notices := file("NOTICES.txt")
 	if hash(notices) != "8e1107d4f038ee6758cac6bb241f56a6f8fd7eb524db4c9d2f6f8debb9c45a8c" {
 		panic("review notices and their toolchain license before bundling")
@@ -143,15 +168,16 @@ func main() {
 	}
 	fmt.Print(manifest)
 	id := hash([]byte(manifest))
+	fmt.Println("Version:", version)
+	fmt.Println("Package ID:", id)
 	checks := ""
 	for _, platform := range []string{"windows", "linux"} {
-		name, archive := "DelusionUA", "DelusionUA-SteamDeck-x64.tar.gz"
+		name, archive := "DelusionUA", archiveName(version, platform)
 		if platform == "windows" {
 			name += ".exe"
-			archive = "DelusionUA-Windows-x64.zip"
 		}
 		exe := filepath.Join(tmp, name)
-		run([]string{"GOOS=" + platform, "GOARCH=amd64", "CGO_ENABLED=0", "GOPROXY=off", "GOWORK=off"}, "go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w -buildid= -X main.packageID="+id, "-o", exe, ".")
+		run([]string{"GOOS=" + platform, "GOARCH=amd64", "CGO_ENABLED=0", "GOPROXY=off", "GOWORK=off"}, "go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w -buildid= -X main.packageID="+id+" -X main.version="+version, "-o", exe, ".")
 		entries := []entry{{name, file(exe), 0755}, {"README.md", file("README.md"), 0644}, {"NOTICES.txt", notices, 0644}}
 		b := pack(platform == "windows", append(entries, payload...))
 		must(os.WriteFile(filepath.Join(tmp, archive), b, 0644))
