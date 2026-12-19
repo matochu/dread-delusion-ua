@@ -8,7 +8,13 @@ Do not configure remotes, push, publish, send messages or upload builds without 
 
 - `content/uk.tsv` is synchronized from the development project by its tool. Do not edit it by hand: the next synchronization rejects or replaces the edit. Describe a correction as [corrections](docs/translation/corrections.md) explains.
 - Keep the 12,353 rows, their keys and order, and all 23 literal lookups. Keep placeholders, markup and special tokens in every line.
-- Follow the [glossary](docs/translation/glossary.md) and the [principles](docs/translation/principles.md).
+- Follow the [glossary](docs/translation/glossary.md), the [principles](docs/translation/principles.md) and the [voices](docs/translation/dialects.md).
+- Before proposing a line, read its scene: `go run ./cmd/uatool find KEY 5`. The English is not here. If the meaning is unclear, say so and do not guess.
+- The player has no gender, also in lines said to the player: no past tense, adjective or participle that shows it. A character called "they" in English takes the plural and no gender.
+- The player speaks plain modern Ukrainian in short sentences. Not in the player's lines: «щодо», «наразі», «вельми», «здійснити», «надати», «окей», «капець», «круто».
+- Addresses with «душа» stay in the nominative: «смертна душа».
+- Avoid calques such as «в порядку» and «я маю на увазі», participles in -учий and -ючий, and pronouns that point to the wrong noun.
+- No dialect, joke or stronger swearing in lines about grief, famine or sacrifice. Propose a new dialect word, meme or swear word separately, with the reason.
 
 ## Code
 
