@@ -28,7 +28,7 @@ go run ./cmd/uatool check
 go run ./cmd/uatool find care44 2
 ```
 
-`check` reports lost markup and placeholders, Russian letters, Latin letters inside Ukrainian words and characters the font lacks. `find` shows rows by key or by a part of the text, here with two rows on each side.
+`check` reports lost markup and placeholders, Russian letters, Latin letters inside Ukrainian words and characters the font lacks. `find` shows rows by key, literal token or part of the text, here with two rows on each side. For an interface label, copy the token after `UILIT *` and run `go run ./cmd/uatool find 0f9e4393bf029c7a` with that token.
 
 `content/markup.tsv` records the markup each row must have. After a reviewed change of markup, update it with `go run ./cmd/uatool baseline` and check the difference in Git.
 
@@ -65,6 +65,10 @@ Write `type(scope): what the commit does` in English, in lower case, as an instr
 2. Add the package ID of the previous published version to `predecessors` in `main.go`. Without it players cannot update. The build prints the ID of each new package.
 3. Test, build twice from clean clones and compare the checksums.
 4. Check installing, updating and removing in the game before publishing.
+
+## Continuous integration
+
+Pushes and pull requests run the Go checks on Linux and Windows. Once both pass, Linux builds the Windows DLL and both archives, checks SHA-256 and compares their payloads. The workflow does not publish artifacts or start the game.
 
 ## Supported game
 

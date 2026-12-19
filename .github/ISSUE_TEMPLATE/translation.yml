@@ -24,5 +24,5 @@ body:
     id: key
     attributes:
       label: Таблиця й ключ
-      description: Якщо знайшли рядок в uk.tsv.
+      description: Якщо знайшли рядок в uk.tsv, вкажіть таблицю й ключ. Для UILIT додайте також 16 символів третього поля.
       placeholder: HallowQD care44

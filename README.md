@@ -1,12 +1,12 @@
 # Dread Delusion Ukrainian localization
 
-[English](#quick-install) · [Українською](#про-переклад)
+[English](#before-installing) · [Українською](#про-переклад)
 
 An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: dialogue, quests, items, books and menus. Ukrainian becomes an extra option in the game's settings, and the original languages stay available.
 
-- **Supported game:** Steam build 25907859 on Windows x64 or Steam Deck.
-- **Tested:** earlier builds of this mod on Steam Deck at 1280 × 800, covering switching with a pointer, restart and removal.
-- **Not tested yet:** native Windows, controller input in the menu, other resolutions and every translated line on screen.
+- **Target:** Steam build 25907859. Packages are built for Windows x64 and Steam Deck.
+- **Earlier Steam Deck builds:** at 1280 × 800 we checked pointer switching, restart, inventory, stats, quests and removal. A tester also confirmed selecting Ukrainian with the D-pad and A.
+- **Still unverified:** this version in game, native Windows, other resolutions and full on-screen coverage. Automated checks do not launch the game.
 - **Status:** not released yet. Please do not share the packages: permission for the translated text of the game is pending.
 - **Licence:** the project's own work is under the MIT License. It does not cover the original game or its text. The font has its own licences. See [NOTICES.txt](NOTICES.txt).
 
@@ -14,9 +14,20 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 Це неофіційний український переклад рольової гри Dread Delusion. Перекладено діалоги, завдання, предмети, книжки й меню. Озвучення та назва гри лишаються оригінальними.
 
-Коротко про встановлення: закрийте гру, розпакуйте архів в окрему теку й запустіть `DelusionUA`. Введіть `status` і шлях до теки гри, потім так само `install`. Перед оновленням гри видаліть переклад командою `remove`. Докладно все описано нижче англійською.
+**Версія для тестування.** Потрібна збірка Steam 25907859. Цю версію моду ще не перевіряли в грі. На попередній версії на Steam Deck працювали хрестовина й кнопка A. Поки чекаємо на дозвіл на поширення перекладу, не передавайте архіви іншим.
 
-Після встановлення відкрийте налаштування гри й увімкніть українську внизу праворуч. Там само можна повернутися до попередньої мови.
+### Перед встановленням
+
+Закрийте гру, дочекайтеся синхронізації Steam Cloud і зробіть резервні копії гри та збережень. Потрібні оригінальні файли гри, порожні параметри запуску й відсутність завантажувачів модів. Шлях до гри має бути коротким, лише із символами ASCII. Пробіли допустимі. Потрібні права запису та підтримка жорстких посилань.
+
+### Встановлення
+
+1. Звірте SHA-256 архіву з контрольною сумою від довіреного джерела. Розпакуйте весь архів в окрему теку поза грою. Залиште `payload` поруч з інсталятором.
+2. У Windows запустіть `DelusionUA.exe`. На Steam Deck перейдіть у режим робочого столу й у терміналі з теки архіву виконайте `./DelusionUA`. Запускайте лише один інсталятор зі звичайними правами.
+3. Введіть `status`, потім шлях до теки з `Dread Delusion.exe`. Лише якщо бачите `Build supported: true`, `Installed: false` і `Verified.`, повторіть запуск із командою `install`. Повторна перевірка `status` має показати `Installed: true` та `Verified.`.
+4. Запустіть гру через Steam. У налаштуваннях унизу праворуч увімкніть «Українська». Перезапустіть гру й перевірте вибір. Зніміть позначку, щоб повернути попередню мову.
+
+Збережіть інсталятор. Перед оновленням гри закрийте її та видаліть мод командою `remove`. Якщо перевірка повідомляє про помилку, збережіть резервну копію і журнал операції. Дивіться [оновлення й відновлення](#update-remove-or-recover).
 
 Що важливо в самому перекладі:
 
@@ -26,24 +37,24 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 У репозиторії, в теці `docs/translation`, є словник назв, принципи перекладу й пояснення, як запропонувати правку.
 
+## Before installing
+
+Use a short ASCII-only Steam library path. Spaces are fine. If the installer rejects the location, move the game through Steam. The font cannot be indexed reliably from a Cyrillic path. Use the original game resources, no mod loader and empty launch options. The installer checks the original UI resource and three game binaries. Check the loader, launch options and Steam Cloud yourself. A verified installation confirms files only.
+
 ## Quick install
 
 1. Close the game and let Steam finish syncing. Back up your game and saves. In Steam, browse the local files for Dread Delusion. Use the folder containing `Dread Delusion.exe`, not the data folder.
 2. Check the archive SHA-256 against the checksum from the trusted provider. Extract the whole archive into a new folder outside the game. Keep the payload folder beside the installer. Use a writable game filesystem that supports hard links. Run one installer at a time as your normal user.
-3. On Windows open `DelusionUA.exe`. On Steam Deck use Desktop Mode, open a terminal in the extracted folder and run `./DelusionUA`. Enter `status` and the game folder. If it says `Installed: false` and `Verified.`, run it again with `install` and the same folder. Repeat `status` and expect `Installed: true` and `Verified.`.
+3. On Windows open `DelusionUA.exe`. On Steam Deck use Desktop Mode, open a terminal in the extracted folder and run `./DelusionUA`. Enter `status` and the game folder. If it says `Build supported: true`, `Installed: false` and `Verified.`, run it again with `install` and the same folder. Repeat `status` and expect `Installed: true` and `Verified.`.
 4. Start the game through Steam. Open Options and enable Ukrainian in the lower right. Check the menu, then restart and check that the choice persists. Turn the option off to return to your original language.
 
 The installer backs up Unity's plugin registration file and registers the bundled plugin. It does not need a mod loader, a separate font install, changes to Steam launch options or a development environment. Remove the mod before updating the game.
-
-## Before installing
-
-Use a short ASCII-only Steam library path. Spaces are fine. If the installer rejects the location, move the game through Steam. The font cannot be indexed reliably from a Cyrillic path. Use the original game resources, no mod loader and empty launch options. The installer checks the original UI resource and three game binaries. Check the loader, launch options and Steam Cloud yourself. A verified installation confirms files only.
 
 ## Update, remove or recover
 
 Close the game first. Use the same prompts and game folder as above. Keep the original extracted package.
 
-- For an update, run `status` from the new package. Compare the receipt and incoming package IDs. Matching IDs mean the plugin, translation and font are identical. Otherwise run `update` and check both IDs now match. Your language choice should persist after restarting the game.
+- For an update, run `status` from the new package. Compare the receipt and incoming package IDs. Matching IDs mean the plugin, translation and font are identical. If status succeeded and the IDs differ, run `update` and check both IDs now match. Your language choice should persist after restarting the game.
 - To uninstall, run `remove` with the installed package, then `status`. Expect the original registration and `Installed: false`. Removal also deletes this mod's language choice.
 - If interrupted, use `status`. When a pending operation is reported, run `recover` with the same package and check again. It normally rolls back the operation. If the game changed during removal, recovery completes verified removal instead. If an upgrade was interrupted and Steam changed the game, keep the game closed, preserve the journal and backup and request help. Never delete a pending journal manually. Temporary files reported without a pending operation are left alone. Retry only from a verified state.
 - If Steam changed the build, keep the game closed. Use the matching installer to remove verified files even if Steam has restored the original registration. Status can still report an unsupported build after removal. If the registration is unfamiliar or files are modified, keep the backup and ask for help. Never force a restore.
