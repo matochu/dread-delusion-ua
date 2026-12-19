@@ -27,7 +27,7 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 1. Звірте SHA-256 архіву з контрольною сумою від довіреного джерела. Розпакуйте весь архів в окрему теку поза грою. DLL, переклад і шрифт уже вбудовані в інсталятор.
 2. У Windows відкрийте `DelusionUA.exe`. На Steam Deck перейдіть у режим робочого столу, відкрийте розпаковану теку в Dolphin і запустіть `DelusionUA`. Якщо потрібно, у властивостях файлу дозвольте виконання. Запускайте один інсталятор зі звичайними правами. Програма не має цифрового підпису, тому Windows може показати попередження SmartScreen. Якщо контрольна сума архіву збіглася, натисніть «Докладніше», а потім «Усе одно виконати».
 3. Перевірте теку гри. Якщо потрібно, натисніть «Змінити теку…» та виберіть теку з `Dread Delusion.exe`. Натисніть «Встановити» й дочекайтеся підтвердження перевірки файлів. Якщо на Linux вікно не з’явилося, відкрийте термінал у розпакованій теці та виконайте `./DelusionUA --cli`.
-4. Запустіть гру через Steam. У налаштуваннях унизу праворуч увімкніть «Українська». Перезапустіть гру й перевірте вибір. Зніміть позначку, щоб повернути попередню мову.
+4. Запустіть гру через Steam. Вона одразу буде українською. Щоб повернути попередню мову, зніміть позначку «Українська» внизу праворуч у налаштуваннях. Гра запам’ятає вибір.
 
 ### Видалення й проблеми
 
@@ -55,7 +55,7 @@ Use a short ASCII-only Steam library path. Spaces are fine. If the installer rej
 1. Close the game and let Steam finish syncing. Back up your game and saves. If you need the game path, browse local files in Steam and locate the folder containing `Dread Delusion.exe`.
 2. Check the archive SHA-256 against the checksum from the trusted provider. Extract the whole archive into a new folder outside the game. The installer contains the DLL, translation and font. The game folder must be writable. Run one installer at a time as your normal user.
 3. Open `DelusionUA.exe` on Windows. The program is not signed, so SmartScreen may warn about it. If the checksum matched, choose "More info" and then "Run anyway". On Steam Deck use Desktop Mode and run `DelusionUA` from Dolphin. Allow execution in file properties if necessary. Check the detected folder or click «Змінити теку…» to select the folder containing `Dread Delusion.exe`. Click «Встановити» to install and wait for file verification.
-4. Start the game through Steam. Open Options and enable Ukrainian in the lower right. Check the menu, then restart and check that the choice persists. Turn the option off to return to your original language.
+4. Start the game through Steam. It is in Ukrainian from the first start. To return to your original language, turn off «Українська» in the lower right of the game's Options. The choice persists after a restart.
 
 The graphical dialogs are in Ukrainian. Windows uses native controls. Linux uses KDialog or Zenity when available in a graphical session. For text prompts, run `./DelusionUA --cli` in a terminal or `DelusionUA.exe --cli` on Windows. In text mode, `m` changes the folder, `y` confirms installation, update or recovery, `remove` confirms removal and an empty Enter cancels.
 
@@ -104,7 +104,7 @@ Replace only the action word in the command above. Require exit code 0 and `Veri
 | Requested action | When to run | Expected result |
 |---|---|---|
 | `status` | First, and after each operation | `Installed: false` or `Installed: true` |
-| `install` | Absent and installation requested | Installed, Ukrainian initially off |
+| `install` | Absent and installation requested | Installed, Ukrainian initially on |
 | `update` | Installed and update requested, using the new package | Installed, existing choice retained |
 | `remove` | Installed and removal requested | Absent, original registration restored, local language choice removed |
 | `recover` | Only for a known interrupted operation, with player approval | Check status for rollback or completed removal after a game update |

@@ -325,7 +325,9 @@ func plan(before image, action string, payload image, id string) (image, error) 
 			if err != nil {
 				return nil, err
 			}
-			after[choice] = []byte("0")
+			// Who installs the translation wants to see it. An update and the
+			// option in the game keep the choice of the player.
+			after[choice] = []byte("1")
 		}
 		for _, n := range names {
 			after[plugins+n] = payload[plugins+n]
@@ -498,6 +500,11 @@ func transition(tx transaction, id string) (string, error) {
 	expected, err := plan(tx.Before, action, tx.After, id)
 	if err != nil {
 		return "", err
+	}
+	if action == "install" {
+		// Installers up to 0.1.4 started with Ukrainian off and can hold the
+		// same package. The state above accepts only a valid choice.
+		expected[choice] = tx.After[choice]
 	}
 	for _, path := range paths {
 		if !same(expected[path], tx.After[path]) {

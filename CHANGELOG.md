@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A new installation starts the game in Ukrainian. The option in the settings still turns it off, and an update keeps the choice.
+
 ## 0.1.4
 
 Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3.

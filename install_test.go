@@ -126,10 +126,11 @@ func TestInstallUpdateRemove(t *testing.T) {
 	must(t, change(g.root, "install", first, firstID, nil))
 	must(t, change(g.root, "install", first, firstID, nil))
 	g.state(true)
-	if g.content(choice) != "0" {
-		t.Fatal("Ukrainian is on after the first install")
+	if g.content(choice) != "1" {
+		t.Fatal("Ukrainian is off after the first install")
 	}
-	must(t, g.root.WriteFile(choice, []byte("1"), 0644))
+	must(t, g.root.WriteFile(choice, []byte("0"), 0644))
+	must(t, change(g.root, "install", first, firstID, nil))
 
 	for _, action := range []string{"install", "update"} {
 		if !errors.Is(change(g.root, action, second, secondID, nil), errOther) {
@@ -142,7 +143,7 @@ func TestInstallUpdateRemove(t *testing.T) {
 	}
 	must(t, change(g.root, "update", second, secondID, nil))
 	g.state(true)
-	if g.content(choice) != "1" || g.content(plugins+names[1]) != "second "+names[1] {
+	if g.content(choice) != "0" || g.content(plugins+names[1]) != "second "+names[1] {
 		t.Fatal("the update lost the choice or the new text")
 	}
 	must(t, change(g.root, "remove", second, secondID, nil))
@@ -264,6 +265,29 @@ func TestPreviousRelease(t *testing.T) {
 	}
 	if len(previous) != 64 || len(next) != 64 || previous != next && !canUpgrade(previous, next) {
 		t.Fatalf("add the previous package %q to predecessors in main.go", previous)
+	}
+}
+
+// An installation that 0.1.4 began and did not finish has the choice 0.
+func TestRecoverOlderChoice(t *testing.T) {
+	g := newInstall(t)
+	p, id := testPayload("first")
+	before, err := snapshot(g.root)
+	must(t, err)
+	for _, value := range []string{"0", "2"} {
+		after, err := plan(before, "install", p, id)
+		must(t, err)
+		after[choice] = []byte(value)
+		raw, err := json.Marshal(transaction{Before: before, After: after})
+		must(t, err)
+		must(t, g.root.WriteFile(journal, raw, 0600))
+		must(t, g.root.WriteFile(choice, after[choice], 0644))
+		if err := change(g.root, "recover", p, id, nil); (err == nil) != (value == "0") {
+			t.Fatal(value, err)
+		}
+		if value == "0" {
+			g.state(false)
+		}
 	}
 }
 
