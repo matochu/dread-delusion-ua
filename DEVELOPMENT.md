@@ -20,7 +20,7 @@ Both interfaces use the same inspection, transaction and verification code. Runn
 
 The first button of a dialog is the default in KDialog, so it must never remove the mod. Give each error a player can meet a name in [main.go](main.go) and its Ukrainian advice in `explain` in [desktop.go](desktop.go). The terminal output stays in English because scripts read it.
 
-The Windows test creates a Win32 dialog and posts a close event. Linux tests simulate dialog responses. Test actual rendering separately. The bundle tests build an installer with synthetic embedded data on each host and run its verification command. The real DLL and translation are packaged only for version changes in CI.
+The Windows tests open the real dialogs and press their buttons. CI keeps their pictures in the `windows-dialogs` artifact of each run. Check them after a change of a text or a dialog. Linux tests simulate dialog responses. Test actual rendering separately. The bundle tests build an installer with synthetic embedded data on each host and run its verification command. The real DLL and translation are packaged only for version changes in CI.
 
 ## What triggers a release
 

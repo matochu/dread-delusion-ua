@@ -23,7 +23,15 @@ jobs:
           cache: false
       - run: go vet ./...
       - run: go test ./...
+        env:
+          UA_SHOTS: ${{ runner.os == 'Windows' && runner.temp || '' }}
       - run: go run ./cmd/uatool check
+      - name: Keep pictures of the Windows dialogs
+        if: runner.os == 'Windows' && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-dialogs
+          path: ${{ runner.temp }}/*.png
 
   version:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
