@@ -1,22 +1,26 @@
 # Working on the Ukrainian localization
 
-Read [README](README.md) and [NOTICES.txt](NOTICES.txt) first. Use English for development notes and Ukrainian for the translation. Preserve unrelated work. Keep this checkout private. Do not configure remotes, publish, send messages or upload builds without explicit owner approval.
+Read [README](README.md), [BUILDING](BUILDING.md) and [NOTICES.txt](NOTICES.txt) first. Write development notes in English and the translation in Ukrainian. Preserve unrelated work. Keep this file and its Claude counterpart identical.
 
-## Source and compatibility
+Do not configure remotes, push, publish, send messages or upload builds without explicit owner approval.
 
-- This export is prepared from the development project. Make durable changes upstream and regenerate into a fresh directory. Compare changes before replacing any local work. Keep this guide and its Claude counterpart identical.
-- Target Steam build 25907859. Preserve the executable, player, assembly and registration hash checks in [main.go](main.go). Stop on an unknown build. Never distribute game files, original tables, backups, logs, saves, credentials or private paths.
-- Keep Ukrainian optional and independent of all four stock languages. Preserve the bottom right control, saved selection, stock layout and automatic font fitting. Keep the bundled font and notices together. Do not add a loader, change Steam settings or require a system font.
-- Preserve the 12,353 keyed rows, all 23 literal lookups, placeholders, markup and special tokens. The exported table omits the original column content. Review unchanged translations before distribution. Treat generated native code and content as outputs.
+## Translation text
 
-## Offline verification
+- `content/uk.tsv` is synchronized from the development project by its tool. Do not edit it by hand: the next synchronization rejects or replaces the edit. Describe a correction as [corrections](docs/translation/corrections.md) explains.
+- Keep the 12,353 rows, their keys and order, and all 23 literal lookups. Keep placeholders, markup and special tokens in every line.
+- Follow the [glossary](docs/translation/glossary.md) and the [principles](docs/translation/principles.md).
 
-1. Use a clean checkout with no dist directory, Go 1.25 or newer, clang++ targeting Windows x64 and lld-link on PATH. Alternatively set LLD to the absolute path of rust-lld. Run `GOPROXY=off GOWORK=off go test -count=1 ./...` and `GOPROXY=off GOWORK=off go run ./cmd/bundle`. Never delete an existing build to make room.
-2. Compare SHA-256 for both archives with an independent clean build using the same toolchain. Inspect both archives for the same DLL, table and font. Keep developer instructions in this checkout. The README is the single guide for players and their assistants.
-3. Run the development project's private fixture tests separately. Cover modified files, wrong version, interrupted writes, recovery, update with selection retained and exact uninstall. Standalone Go tests do not cover the installed game.
+## Code
 
-## Device acceptance
+- Support only Steam build 25907859. Preserve the hash checks of the game files in [main.go](main.go). Stop on an unknown build.
+- Keep Ukrainian optional and independent of the four original languages. Preserve the option in the bottom right, the saved choice, the original layout and automatic font fitting.
+- Do not add a mod loader, change Steam settings or require a system font. Keep the bundled font and its notices together.
+- `native/plugin.cpp` is generated. A change made only here is lost at the next export.
 
-Use only the owner's released device procedure. Record the archive hash, platform, game version, original file hashes, sync state and backups before changes. Require clean stock resources and a stopped game for installation. Run the packaged installer itself. Do not substitute manual DLL placement or a diagnostic build.
+## Never commit
 
-Check normal Steam launch, Options with pointer and controller, original languages, Ukrainian glyphs and automatic scaling. Verify selection after restart and after update. Only load a verified test copy in slot three when authorized. Preserve screenshots and logs privately. Stop on uncertainty. Verify removal and restoration of every original hash including saves. Report failures and untested platforms separately. A Deck result cannot qualify native Windows.
+Game files, the original text of the game, backups, logs, saves, credentials or private paths.
+
+## Before a commit
+
+Run `go vet ./...` and `go test ./...`. After a change to the plugin, installer or packaging, also build as BUILDING describes. These checks do not start the game: report game behaviour as tested only when it was observed.
