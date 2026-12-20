@@ -26,9 +26,10 @@ These tests check the translation table, the archives and parts of the installer
 ```sh
 go run ./cmd/uatool check
 go run ./cmd/uatool find care44 2
+go run ./cmd/uatool changes HEAD
 ```
 
-`check` reports lost markup and placeholders, Russian letters, Latin letters inside Ukrainian words and characters the font lacks. `find` shows rows by key, literal token or part of the text, here with two rows on each side. For an interface label, copy the token after `UILIT *` and run `go run ./cmd/uatool find 0f9e4393bf029c7a` with that token.
+`check` reports lost markup and placeholders, Russian letters, Latin letters inside Ukrainian words and characters the font lacks. `find` shows rows by key, literal token or part of the text, here with two rows on each side. For an interface label, copy the token after `UILIT *` and run `go run ./cmd/uatool find 0f9e4393bf029c7a` with that token. `changes` lists the rows that differ from a Git revision, with the old text after a minus and the new one after a plus. A release carries this list as `changes.txt`.
 
 `content/markup.tsv` records the markup each row must have. After a reviewed change of markup, update it with `go run ./cmd/uatool baseline` and check the difference in Git.
 

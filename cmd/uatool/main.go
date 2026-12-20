@@ -23,6 +23,7 @@ const usage = `Run from the repository root:
 
   go run ./cmd/uatool check          check the table, its markup and the font
   go run ./cmd/uatool find TEXT [N]  find rows by key, literal token or text, with N rows around each
+  go run ./cmd/uatool changes REV    list the rows changed since a Git revision, such as a release tag
   go run ./cmd/uatool baseline       record the current markup after a reviewed change`
 
 type row struct {
@@ -93,6 +94,19 @@ func run(args []string) error {
 			return errors.New("nothing found")
 		}
 		show(os.Stdout, rows, found, around)
+		return nil
+	}
+	if len(args) == 2 && args[0] == "changes" && args[1] != "" {
+		before, err := published(args[1])
+		if err != nil {
+			return err
+		}
+		after, err := load()
+		if err != nil {
+			return err
+		}
+		n := changes(os.Stdout, before, after)
+		fmt.Fprintf(os.Stderr, "%d changed rows\n", n)
 		return nil
 	}
 	if len(args) != 1 {
