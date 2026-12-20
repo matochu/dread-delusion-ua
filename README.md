@@ -4,19 +4,29 @@
 
 An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: dialogue, quests, items, books and menus. Ukrainian becomes an extra option in the game's settings, and the original languages stay available.
 
-- **Target:** Steam build 25907859. Packages are built for Windows x64 and Steam Deck.
-- **Earlier Steam Deck builds:** at 1280 × 800 we checked pointer switching, restart, inventory, stats, quests and removal. A tester also confirmed selecting Ukrainian with the D-pad and A.
-- **Still unverified:** this version in game, native Windows, other resolutions and full on-screen coverage. Automated checks do not launch the game.
-- **Status:** not released yet. Please do not share the packages: permission for the translated text of the game is pending.
-- **Licence:** the project's own work is under the MIT License. It does not cover the original game or its text. The font has its own licences. See [NOTICES.txt](NOTICES.txt).
+**[Download](https://github.com/matochu/dread-delusion-ua/releases/latest)** · **[Завантажити](https://github.com/matochu/dread-delusion-ua/releases/latest)**
 
-[Download private test builds](https://github.com/matochu/dread-delusion-ua/releases) · [Завантажити тестові збірки](https://github.com/matochu/dread-delusion-ua/releases)
+| | |
+|---|---|
+| ![The intro in Ukrainian](docs/pictures/intro.jpg) | ![The Ukrainian option in the settings](docs/pictures/options.jpg) |
+| ![Attributes](docs/pictures/stats.jpg) | ![The quest journal](docs/pictures/quests.jpg) |
+
+- **Game version:** 1.3.7, Steam build 25907859. Packages are built for Windows x64 and Steam Deck.
+- **Checked in the game on Steam Deck:** installation, first start, settings, inventory, attributes, quests and removal, at 1280 × 800.
+- **Not checked yet:** the game on a Windows PC, other resolutions and every line on screen. The installer itself was tested on Windows.
+- **How it was made:** the translation was prepared with the help of AI, with the terms, voices and corrections decided by the author. If a line sounds wrong, [tell us](https://github.com/matochu/dread-delusion-ua/issues/new/choose).
+- **Licence:** the project's own work is under the MIT License. It does not cover the original game or its text. The font has its own licences. See [NOTICES.txt](NOTICES.txt).
 
 ## Про переклад
 
 Це неофіційний український переклад рольової гри Dread Delusion. Перекладено діалоги, завдання, предмети, книжки й меню. Озвучення та назва гри лишаються оригінальними.
 
-**Версія для тестування.** Потрібна збірка Steam 25907859. Цю версію моду ще не перевіряли в грі. На попередній версії на Steam Deck працювали хрестовина й кнопка A. Поки чекаємо на дозвіл на поширення перекладу, не передавайте архіви іншим.
+**[Завантажити останню версію](https://github.com/matochu/dread-delusion-ua/releases/latest)**
+
+- **Версія гри:** 1.3.7, збірка Steam 25907859. Номер версії видно в головному меню вгорі ліворуч.
+- **Перевірено в грі на Steam Deck:** встановлення, перший запуск, налаштування, речі, здібності, завдання й видалення.
+- **Ще не перевірено:** гру на комп’ютері з Windows, інші роздільності екрана й кожен рядок тексту. Сам інсталятор у Windows перевірено.
+- **Як зроблено:** переклад підготовлено за допомогою ШІ. Назви, голоси персонажів і правки визначає автор. Якщо рядок звучить не так, [напишіть нам](https://github.com/matochu/dread-delusion-ua/issues/new/choose).
 
 ### Перед встановленням
 
@@ -24,7 +34,7 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 ### Встановлення
 
-1. Звірте SHA-256 архіву з контрольною сумою від довіреного джерела. Розпакуйте весь архів в окрему теку поза грою. DLL, переклад і шрифт уже вбудовані в інсталятор.
+1. Завантажте архів для Windows або Steam Deck зі [сторінки випуску](https://github.com/matochu/dread-delusion-ua/releases/latest). За бажання звірте його SHA-256 з файлом `SHA256SUMS.txt` на тій самій сторінці. Розпакуйте весь архів в окрему теку поза грою. DLL, переклад і шрифт уже вбудовані в інсталятор.
 2. У Windows відкрийте `DelusionUA.exe`. На Steam Deck перейдіть у режим робочого столу, відкрийте розпаковану теку в Dolphin і запустіть `DelusionUA`. Якщо потрібно, у властивостях файлу дозвольте виконання. Запускайте один інсталятор зі звичайними правами. Програма не має цифрового підпису, тому Windows може показати попередження SmartScreen. Якщо контрольна сума архіву збіглася, натисніть «Докладніше», а потім «Усе одно виконати».
 3. Перевірте теку гри. Якщо потрібно, натисніть «Змінити теку…» та виберіть теку з `Dread Delusion.exe`. Натисніть «Встановити» й дочекайтеся підтвердження перевірки файлів. Якщо на Linux вікно не з’явилося, відкрийте термінал у розпакованій теці та виконайте `./DelusionUA --cli`.
 4. Запустіть гру через Steam. Вона одразу буде українською. Щоб повернути попередню мову, зніміть позначку «Українська» внизу праворуч у налаштуваннях. Гра запам’ятає вибір.
@@ -33,7 +43,7 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 - **Видалити мод:** закрийте гру, відкрийте інсталятор і виберіть «Видалити», потім «Так, видалити». Зробіть це перед оновленням гри.
 - **Українська зникла після оновлення чи перевірки файлів у Steam або після встановлення іншого мода:** відкрийте інсталятор і виберіть «Повернути». Вибір мови збережеться. Якщо ця версія гри не підтримується, інсталятор запропонує лише «Прибрати залишки».
-- **Інші моди:** інсталятор додає у файл гри `globalgamemanagers` лише свій рядок, а під час видалення забирає тільки його. Зміни інших модів у налаштуваннях гри лишаються. Якщо інший мод змінив список плагінів або будову файлу, інсталятор відмовиться його змінювати. Роботу гри разом з іншими модами не перевірено.
+- **Інші моди:** інсталятор додає у файл гри `globalgamemanagers` лише свій рядок, а під час видалення забирає тільки його. Зміни інших модів у налаштуваннях гри лишаються. Якщо інший мод змінив список плагінів або будову файлу, інсталятор відмовиться його змінювати. У грі перевірено лише запуск і меню зі зміненою дальністю деталей, як у моді Extended LOD.
 - **Операцію перервано:** відкрийте той самий інсталятор і виберіть «Відновити». Не видаляйте файли мода вручну.
 - **Помилка:** натисніть «Зберегти звіт». Файл з’явиться поруч з інсталятором або в домашній теці. Перегляньте його й додайте до повідомлення про проблему.
 
@@ -54,7 +64,7 @@ Use a short ASCII-only Steam library path. Spaces are fine. If the installer rej
 ## Quick install
 
 1. Close the game and let Steam finish syncing. Back up your game and saves. If you need the game path, browse local files in Steam and locate the folder containing `Dread Delusion.exe`.
-2. Check the archive SHA-256 against the checksum from the trusted provider. Extract the whole archive into a new folder outside the game. The installer contains the DLL, translation and font. The game folder must be writable. Run one installer at a time as your normal user.
+2. Download the archive for Windows or Steam Deck from the [release page](https://github.com/matochu/dread-delusion-ua/releases/latest) and check its SHA-256 against `SHA256SUMS.txt` there. Extract the whole archive into a new folder outside the game. The installer contains the DLL, translation and font. The game folder must be writable. Run one installer at a time as your normal user.
 3. Open `DelusionUA.exe` on Windows. The program is not signed, so SmartScreen may warn about it. If the checksum matched, choose "More info" and then "Run anyway". On Steam Deck use Desktop Mode and run `DelusionUA` from Dolphin. Allow execution in file properties if necessary. Check the detected folder or click «Змінити теку…» to select the folder containing `Dread Delusion.exe`. Click «Встановити» to install and wait for file verification.
 4. Start the game through Steam. It is in Ukrainian from the first start. To return to your original language, turn off «Українська» in the lower right of the game's Options. The choice persists after a restart.
 
@@ -62,7 +72,7 @@ The graphical dialogs are in Ukrainian. Windows uses native controls. Linux uses
 
 The installer backs up Unity's plugin registration file and registers the bundled plugin. It does not need a mod loader, a separate font install, changes to Steam launch options or a development environment. Remove the mod before updating the game.
 
-The installer adds one line to `globalgamemanagers` and removes only that line. Changes that another mod made to other settings in this file stay. If the other mod replaces the whole file later, open the installer again and choose «Повернути». The installer refuses a file whose plugin list or layout was changed. Playing with other mods was not tested.
+The installer adds one line to `globalgamemanagers` and removes only that line. Changes that another mod made to other settings in this file stay. If the other mod replaces the whole file later, open the installer again and choose «Повернути». The installer refuses a file whose plugin list or layout was changed. In the game only the start and the menus were checked, with the detail distance changed as Extended LOD does.
 
 ## Update, remove or recover
 

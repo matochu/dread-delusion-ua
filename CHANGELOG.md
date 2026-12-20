@@ -1,21 +1,28 @@
 # Changelog
 
+Versions before 0.2.0 were test builds and are not available for download.
+
+## Unreleased
+
+- The first public version.
+- Each release lists the lines of the translation that changed since the previous one.
+
 ## 0.1.6
 
-Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3, 0.1.4 and 0.1.5.
+Test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3, 0.1.4 and 0.1.5.
 
 - The installer accepts `globalgamemanagers` with the changes of another mod, adds only its own line and removes only that line. It still refuses a changed plugin list or layout.
 - When Steam or another mod has replaced this file, the installer offers «Повернути». It repairs the localization in one step and keeps the language choice.
 
 ## 0.1.5
 
-Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3 and 0.1.4.
+Test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3 and 0.1.4.
 
 - A new installation starts the game in Ukrainian. The option in the settings still turns it off, and an update keeps the choice.
 
 ## 0.1.4
 
-Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3.
+Test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.3.
 
 - The dialogs ask in the heading and answer with the button. The game folder stands right below the heading.
 - After an installation the installer lists the steps that turn Ukrainian on. Advice on a game changed by another mod is a list of steps too.
@@ -23,7 +30,7 @@ Private test build for Steam build 25907859. The plugin, translation and font ar
 
 ## 0.1.3
 
-Private test build for Steam build 25907859. The plugin changed, the translation and the font did not.
+Test build for Steam build 25907859. The plugin changed, the translation and the font did not.
 
 - Ukrainian no longer switches off with «Помилка UA» when a long session shows very many interface labels.
 - Before an installation the installer says which files it adds and changes.
@@ -31,7 +38,7 @@ Private test build for Steam build 25907859. The plugin changed, the translation
 
 ## 0.1.2
 
-Private test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.1.
+Test build for Steam build 25907859. The plugin, translation and font are the same as in 0.1.1.
 
 - The installer finds the game on Steam Deck, where Steam keeps it in `windows_content`. The folder above it can be selected too.
 - The mod can be removed after Steam updated or repaired the game, and by any version of the installer. The settings file from Steam stays as it is.
@@ -43,7 +50,7 @@ Private test build for Steam build 25907859. The plugin, translation and font ar
 
 ## 0.1.1
 
-Private test build for Steam build 25907859.
+Test build for Steam build 25907859.
 
 - Both installers include the plugin, translation and font. No separate payload directory is needed.
 - Ukrainian desktop dialogs guide setup on Windows and Linux. Use `--cli` for terminal prompts.
@@ -52,7 +59,7 @@ Private test build for Steam build 25907859.
 
 ## 0.1.0
 
-Private test builds for Steam build 25907859.
+Test builds for Steam build 25907859.
 
 - Ukrainian text for dialogue, quests, items, books and menus.
 - An «Українська» option in the game's settings. The choice is kept after a restart.
