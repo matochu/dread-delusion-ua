@@ -15,7 +15,7 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 - **Checked in the game on Steam Deck:** installation, first start, settings, inventory, attributes, quests and removal, at 1280 × 800.
 - **Not checked yet:** the game on a Windows PC, other resolutions and every line on screen. The installer itself was tested on Windows.
 - **How it was made:** the translation was prepared with the help of AI, with the terms, voices and corrections decided by the author. If a line sounds wrong, [tell us](https://github.com/matochu/dread-delusion-ua/issues/new/choose).
-- **Licence:** the project's own work is under the MIT License. It does not cover the original game or its text. The font has its own licences. See [NOTICES.txt](NOTICES.txt).
+- **Licence:** the code is under the [MIT License](LICENSE), the Ukrainian text under [CC BY-NC-SA 4.0](LICENSE-TRANSLATION.txt): share and change it with credit, without selling it, under the same licence. Neither covers the original game or its text. The font has its own licences. See [NOTICES.txt](NOTICES.txt).
 
 ## Про переклад
 
@@ -27,6 +27,7 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 - **Перевірено в грі на Steam Deck:** встановлення, перший запуск, налаштування, речі, здібності, завдання й видалення.
 - **Ще не перевірено:** гру на комп’ютері з Windows, інші роздільності екрана й кожен рядок тексту. Сам інсталятор у Windows перевірено.
 - **Як зроблено:** переклад підготовлено за допомогою ШІ. Назви, голоси персонажів і правки визначає автор. Якщо рядок звучить не так, [напишіть нам](https://github.com/matochu/dread-delusion-ua/issues/new/choose).
+- **Ліцензія:** український текст можна поширювати й змінювати за умовами [CC BY-NC-SA 4.0](LICENSE-TRANSLATION.txt): вказуйте авторство, не продавайте й лишайте ту саму ліцензію. Код відкрито за ліцензією MIT.
 
 ### Перед встановленням
 

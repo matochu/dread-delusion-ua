@@ -119,7 +119,7 @@ func main() {
 	version, err := release(file("VERSION"), file("CHANGELOG.md"))
 	must(err)
 	notices := file("NOTICES.txt")
-	if hash(notices) != "611c0affaedae6ed6f47d13f5b5e353b9e327db2e40ed925195968bdb6bed934" {
+	if hash(notices) != "86eb0a1b13e45de49271e5702fa9a9202edffc0a2064f37fd4b608dcd17e4bff" {
 		panic("review notices and their toolchain license before bundling")
 	}
 	table := file("content/uk.tsv")
