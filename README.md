@@ -43,7 +43,7 @@ An unofficial mod that adds Ukrainian to the role-playing game Dread Delusion: d
 
 - **Видалити мод:** закрийте гру, відкрийте інсталятор і виберіть «Видалити», потім «Так, видалити». Зробіть це перед оновленням гри.
 - **Українська зникла після оновлення чи перевірки файлів у Steam або після встановлення іншого мода:** відкрийте інсталятор і виберіть «Повернути». Вибір мови збережеться. Якщо ця версія гри не підтримується, інсталятор запропонує лише «Прибрати залишки».
-- **Інші моди:** інсталятор додає у файл гри `globalgamemanagers` лише свій рядок, а під час видалення забирає тільки його. Зміни інших модів у налаштуваннях гри лишаються. Якщо інший мод змінив список плагінів або будову файлу, інсталятор відмовиться його змінювати. У грі перевірено лише запуск і меню зі зміненою дальністю деталей, як у моді Extended LOD.
+- **Інші моди:** інсталятор додає у файл гри `globalgamemanagers` лише свій рядок, а під час видалення забирає тільки його. Зміни інших модів у налаштуваннях гри лишаються. Якщо інший мод змінив список плагінів або будову файлу, інсталятор відмовиться його змінювати. З модом [Extended LOD](https://www.nexusmods.com/dreaddelusion/mods/15) на Steam Deck перевірено запуск і меню. Інших модів не перевіряли.
 - **Операцію перервано:** відкрийте той самий інсталятор і виберіть «Відновити». Не видаляйте файли мода вручну.
 - **Помилка:** натисніть «Зберегти звіт». Файл з’явиться поруч з інсталятором або в домашній теці. Перегляньте його й додайте до повідомлення про проблему.
 
@@ -72,7 +72,7 @@ The graphical dialogs are in Ukrainian. Windows uses native controls. Linux uses
 
 The installer backs up Unity's plugin registration file and registers the bundled plugin. It does not need a mod loader, a separate font install, changes to Steam launch options or a development environment. Remove the mod before updating the game.
 
-The installer adds one line to `globalgamemanagers` and removes only that line. Changes that another mod made to other settings in this file stay. If the other mod replaces the whole file later, open the installer again and choose «Повернути». The installer refuses a file whose plugin list or layout was changed. In the game only the start and the menus were checked, with the detail distance changed as Extended LOD does.
+The installer adds one line to `globalgamemanagers` and removes only that line. Changes that another mod made to other settings in this file stay. If the other mod replaces the whole file later, open the installer again and choose «Повернути». The installer refuses a file whose plugin list or layout was changed. With [Extended LOD](https://www.nexusmods.com/dreaddelusion/mods/15) the start and the menus were checked on Steam Deck. No other mod was tested.
 
 ## Update, remove or recover
 
