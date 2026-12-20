@@ -2,9 +2,11 @@
 
 Versions before 0.2.0 were test builds and are not available for download.
 
-## Unreleased
+## 0.2.0
 
-- The first public version.
+The first public version, for the game 1.3.7 (Steam build 25907859). The plugin, translation and font are the same as in the last test build.
+
+- The Ukrainian text is under CC BY-NC-SA 4.0, the code under the MIT License.
 - Each release lists the lines of the translation that changed since the previous one.
 
 ## 0.1.6
