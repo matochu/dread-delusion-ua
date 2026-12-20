@@ -34,7 +34,8 @@ jobs:
           path: ${{ runner.temp }}/*.png
 
   version:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
+    # A fork runs the checks and makes no releases.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'matochu/dread-delusion-ua'
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.compare.outputs.changed }}
@@ -103,6 +104,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@v5
         with:
@@ -157,15 +159,17 @@ jobs:
           export UA_PACKAGE_ID=$(sha256sum dist/embedded.sha256 | cut -d' ' -f1)
           echo "$previous has package $UA_PREVIOUS_ID"
           go test -count=1 -run '^TestPreviousRelease$' .
-      - name: Keep verified installers in private Releases
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
+          go run ./cmd/uatool changes "$previous" > "$folder/changes.txt"
+          if [[ -s "$folder/changes.txt" ]]; then
+            cp "$folder/changes.txt" dist/changes.txt
+          fi
+      - name: Publish the verified installers
         working-directory: dist
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
           version=$(cat ../VERSION)
           tag="v$version"
           existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
@@ -173,11 +177,15 @@ jobs:
             echo "::error::Tag $tag already exists. No release was overwritten."
             exit 1
           fi
+          # The notes are the fixed instructions and the changelog of this version.
+          notes=$(mktemp)
+          cat ../.github/release.md > "$notes"
+          awk -v v="## $version" '$0 == v {on=1; print "\n" $0; next} /^## / {on=0} on' ../CHANGELOG.md >> "$notes"
+          grep -Fxq "## $version" "$notes"
+          files=("DelusionUA-$version-Windows-x64.zip" "DelusionUA-$version-SteamDeck-x64.tar.gz" SHA256SUMS.txt)
+          if [[ -f changes.txt ]]; then files+=(changes.txt); fi
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --prerelease \
-            --title "DelusionUA $version" \
-            --notes "Private test build for $tag from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Verify the archive against SHA256SUMS.txt. Keep the matching installer for removal. Do not redistribute." \
-            "DelusionUA-$version-Windows-x64.zip" "DelusionUA-$version-SteamDeck-x64.tar.gz" SHA256SUMS.txt
+            --target "$GITHUB_SHA" --title "DelusionUA $version" --notes-file "$notes" "${files[@]}"
           echo "[Download verified installers]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
 
   verify-windows:

@@ -2,7 +2,7 @@
 
 ## Everyday changes
 
-Use [BUILDING](BUILDING.md) for the toolchain, offline builds and commit format. Keep unrelated installer, translation and documentation changes in separate commits. Leave [VERSION](VERSION) unchanged until a build is ready for private testing. The version belongs to the whole package.
+Use [BUILDING](BUILDING.md) for the toolchain, offline builds and commit format. Keep unrelated installer, translation and documentation changes in separate commits. Leave [VERSION](VERSION) unchanged until a build is ready for players. The version belongs to the whole package.
 
 Run these checks at the repository root before committing.
 
@@ -24,17 +24,17 @@ The Windows tests open the real dialogs and press their buttons. CI keeps their 
 
 ## What triggers a release
 
-The [workflow](.github/workflows/check.yml) runs checks on Linux and Windows for branch pushes and pull requests. Only a push to private `main` that changes the value of [VERSION](VERSION) between the previous and final commits builds release archives. A merge counts as a push. Editing the changelog alone, pushing a tag or reverting a version change within the same push does not release anything.
+The [workflow](.github/workflows/check.yml) runs checks on Linux and Windows for branch pushes and pull requests. Only a push to `main` of this repository that changes the value of [VERSION](VERSION) between the previous and final commits builds release archives. A merge counts as a push. Editing the changelog alone, pushing a tag or reverting a version change within the same push does not release anything.
 
-CI creates a private GitHub prerelease tagged `vX.Y.Z` at the tested commit. No manual job, tag or upload is needed. After publication, a Windows runner checks the actual ZIP checksum, runs the packaged installer with `verify` and compares its embedded manifest with the Linux result. Check this job before sharing a build. The workflow does not expire or replace release assets. Existing `ci-…` tags are historical test builds. For 0.1.0, [the guided installer](https://github.com/matochu/dread-delusion-ua/releases/tag/ci-50490333419-1) supersedes the earlier command-prompt build.
+CI creates a GitHub release tagged `vX.Y.Z` at the tested commit, and players can download it at once. No manual job, tag or upload is needed. Its notes are [release.md](.github/release.md) and the section of this version in [CHANGELOG](CHANGELOG.md). When the translation changed since the latest release, `changes.txt` lists every changed line. After publication, a Windows runner checks the actual ZIP checksum, runs the packaged installer with `verify` and compares its embedded manifest with the Linux result. Check this job before sharing a link. The workflow does not expire or replace release assets. Forks run the checks and make no releases.
 
 ## Prepare a version
 
-1. Review the changes, the supported Steam build and the installation and recovery instructions in [README](README.md). Check the notices and keep the repository private. Public distribution is a separate decision.
+1. Review the changes, the supported Steam build and the installation and recovery instructions in [README](README.md). Check the notices.
 2. Check updates from the previous package. Find its `Package ID` in the previous package job log or the matching installer's `status` output. This ID identifies the DLL, translation and font together. The version, installer and archive hashes are separate. If the payload changes, review the prior ID for inclusion in `predecessors` in [main.go](main.go) and test the upgrade. The package job compares the new build with the latest `v…` release and stops if its ID is missing. A matching ID means the installed files already match. The installer skips the upgrade even if the ID is also in the compatibility list. Keep the matching old installer for recovery.
 3. Choose an unused version written as three decimal components without a leading `v` or leading zeroes. Set [VERSION](VERSION) and rename the `## Unreleased` section of [CHANGELOG](CHANGELOG.md) to a matching `## X.Y.Z`, or add one with the player-facing changes. Commit these together. A missing section fails the tests.
 4. Run the checks above. Build twice from clean copies with the same toolchain and compare checksums. Different compilers can produce different DLLs. Use the actual CI archives for final acceptance.
-5. Deliver the version change to private `main` with the reviewed changes. Check the [Actions run](https://github.com/matochu/dread-delusion-ua/actions) for that commit. Both test jobs must pass. The package job builds the Windows DLL and two installers, checks their hashes and compares the payloads before creating the release.
+5. Deliver the version change to `main` with the reviewed changes. Check the [Actions run](https://github.com/matochu/dread-delusion-ua/actions) for that commit. Both test jobs must pass. The package job builds the Windows DLL and two installers, checks their hashes and compares the payloads before creating the release.
 
 ## Verify the published files
 
@@ -46,6 +46,6 @@ Before promoting a build, check fresh installation, upgrade with the language ch
 
 ## If a release is missing
 
-- Check whether the push changed the final version on private main. A skipped package job is expected for ordinary changes.
+- Check whether the push changed the final version on `main`. A skipped package job is expected for ordinary changes.
 - For a failed check, inspect the first failing step. A fix pushed with an unchanged version runs checks only. Use a fresh version for a new candidate.
 - If the tag, draft or release already exists, inspect its commit and files before proceeding. Never overwrite an earlier build. If downloads disagree with the job log, stop using that package and keep the previous verified release available.
