@@ -2,7 +2,9 @@
 
 Versions before 0.2.0 were test builds and are not available for download.
 
-## Unreleased
+## 0.2.1
+
+For the game 1.3.7 (Steam build 25907859). The plugin and the font are the same as in 0.2.0. Run the new installer over 0.2.0 and press «Оновити». The language choice is kept.
 
 - 88 lines of the translation are clearer or closer to the original: dialogue, the quest journal, items, books and one faction description.
 
