@@ -2,6 +2,10 @@
 
 Versions before 0.2.0 were test builds and are not available for download.
 
+## Unreleased
+
+- 88 lines of the translation are clearer or closer to the original: dialogue, the quest journal, items, books and one faction description.
+
 ## 0.2.0
 
 The first public version, for the game 1.3.7 (Steam build 25907859). The plugin, translation and font are the same as in the last test build.
